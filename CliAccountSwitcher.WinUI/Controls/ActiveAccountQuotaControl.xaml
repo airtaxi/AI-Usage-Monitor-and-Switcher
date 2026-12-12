@@ -119,7 +119,7 @@
                                 Grid.Column="1"
                                 FontWeight="SemiBold"
                                 MaxLines="1"
-                                Text="{x:Bind ViewModel.ActiveAccountPrimaryUsageRemainingText, Mode=OneWay}"
+                                Text="{x:Bind ViewModel.ActiveAccountPrimaryUsageDisplayText, Mode=OneWay}"
                                 TextTrimming="WordEllipsis" />
                         </Grid>
                         <TextBlock
@@ -131,16 +131,16 @@
                             TextTrimming="WordEllipsis" />
                         <Grid>
                             <ProgressBar
-                                Canvas.ZIndex="{x:Bind ViewModel.ActiveAccountPrimaryUsageRemainingProgressBarZIndex, Mode=OneWay}"
+                                Canvas.ZIndex="{x:Bind ViewModel.ActiveAccountPrimaryUsageProgressBarZIndex, Mode=OneWay}"
                                 Foreground="{ThemeResource ReverseThemeColor}"
                                 Maximum="100"
-                                Value="{x:Bind ViewModel.ActiveAccountPrimaryUsageRemainingPercentage, Mode=OneWay}" />
+                                Value="{x:Bind ViewModel.ActiveAccountPrimaryUsageDisplayPercentage, Mode=OneWay}" />
                             <ProgressBar
                                 Canvas.ZIndex="{x:Bind ViewModel.ActiveAccountPrimaryUsagePacemakerProgressBarZIndex, Mode=OneWay}"
                                 Foreground="{x:Bind ViewModel.IsActiveAccountPrimaryUsageBelowPacemaker, Mode=OneWay, Converter={StaticResource UsagePacemakerForegroundBrushConverter}}"
                                 Maximum="100"
                                 Visibility="{x:Bind ViewModel.IsActiveAccountPrimaryUsagePacemakerVisible, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}"
-                                Value="{x:Bind ViewModel.ActiveAccountPrimaryUsagePacemakerPercentage, Mode=OneWay}" />
+                                Value="{x:Bind ViewModel.ActiveAccountPrimaryUsagePacemakerDisplayPercentage, Mode=OneWay}" />
                         </Grid>
                         <TextBlock
                             FontSize="12"
@@ -184,7 +184,7 @@
                                 Grid.Column="1"
                                 FontWeight="SemiBold"
                                 MaxLines="1"
-                                Text="{x:Bind ViewModel.ActiveAccountSecondaryUsageRemainingText, Mode=OneWay}"
+                                Text="{x:Bind ViewModel.ActiveAccountSecondaryUsageDisplayText, Mode=OneWay}"
                                 TextTrimming="WordEllipsis" />
                         </Grid>
                         <TextBlock
@@ -196,15 +196,15 @@
                             TextTrimming="WordEllipsis" />
                         <Grid>
                             <ProgressBar
-                                Canvas.ZIndex="{x:Bind ViewModel.ActiveAccountSecondaryUsageRemainingProgressBarZIndex, Mode=OneWay}"
+                                Canvas.ZIndex="{x:Bind ViewModel.ActiveAccountSecondaryUsageProgressBarZIndex, Mode=OneWay}"
                                 Foreground="{ThemeResource ReverseThemeColor}"
                                 Maximum="100"
-                                Value="{x:Bind ViewModel.ActiveAccountSecondaryUsageRemainingPercentage, Mode=OneWay}" />
+                                Value="{x:Bind ViewModel.ActiveAccountSecondaryUsageDisplayPercentage, Mode=OneWay}" />
                             <ProgressBar
                                 Canvas.ZIndex="{x:Bind ViewModel.ActiveAccountSecondaryUsagePacemakerProgressBarZIndex, Mode=OneWay}"
                                 Foreground="{x:Bind ViewModel.IsActiveAccountSecondaryUsageBelowPacemaker, Mode=OneWay, Converter={StaticResource UsagePacemakerForegroundBrushConverter}}"
                                 Maximum="100"
-                                Value="{x:Bind ViewModel.ActiveAccountSecondaryUsagePacemakerPercentage, Mode=OneWay}" />
+                                Value="{x:Bind ViewModel.ActiveAccountSecondaryUsagePacemakerDisplayPercentage, Mode=OneWay}" />
                         </Grid>
                         <TextBlock
                             FontSize="12"

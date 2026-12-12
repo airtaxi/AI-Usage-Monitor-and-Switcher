@@ -65,6 +65,7 @@ public sealed class ApplicationSettingsService
         applicationSettings.SchemaVersion = ApplicationSettings.CurrentSchemaVersion;
         applicationSettings.Theme = applicationSettings.Theme is ElementTheme.Default or ElementTheme.Light or ElementTheme.Dark ? applicationSettings.Theme : ElementTheme.Default;
         applicationSettings.LanguageOverride = NormalizeLanguageOverride(applicationSettings.LanguageOverride);
+        applicationSettings.UsageDisplayMode = applicationSettings.UsageDisplayMode is UsageDisplayMode.Remaining or UsageDisplayMode.Used ? applicationSettings.UsageDisplayMode : UsageDisplayMode.Remaining;
         applicationSettings.SelectedProviderKind = NormalizeSelectedProviderKind(applicationSettings.SelectedProviderKind);
         applicationSettings.ActiveAccountUsageRefreshIntervalSeconds = NormalizeRefreshIntervalSeconds(applicationSettings.ActiveAccountUsageRefreshIntervalSeconds, ApplicationSettings.DefaultActiveAccountUsageRefreshIntervalSeconds);
         applicationSettings.InactiveAccountUsageRefreshIntervalSeconds = NormalizeRefreshIntervalSeconds(applicationSettings.InactiveAccountUsageRefreshIntervalSeconds, ApplicationSettings.DefaultInactiveAccountUsageRefreshIntervalSeconds);
@@ -80,6 +81,7 @@ public sealed class ApplicationSettingsService
         destinationApplicationSettings.SchemaVersion = sourceApplicationSettings.SchemaVersion;
         destinationApplicationSettings.Theme = sourceApplicationSettings.Theme;
         destinationApplicationSettings.LanguageOverride = sourceApplicationSettings.LanguageOverride;
+        destinationApplicationSettings.UsageDisplayMode = sourceApplicationSettings.UsageDisplayMode;
         destinationApplicationSettings.SelectedProviderKind = sourceApplicationSettings.SelectedProviderKind;
         destinationApplicationSettings.IsAutomaticUpdateCheckEnabled = sourceApplicationSettings.IsAutomaticUpdateCheckEnabled;
         destinationApplicationSettings.IsStartupLaunchEnabled = sourceApplicationSettings.IsStartupLaunchEnabled;

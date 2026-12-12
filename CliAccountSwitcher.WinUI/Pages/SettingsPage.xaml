@@ -56,6 +56,20 @@
                         </ComboBox>
                     </dev:SettingsCard>
 
+                    <dev:SettingsCard x:Uid="SettingsPage_UsageDisplayModeSettingsCard">
+                        <dev:SettingsCard.HeaderIcon>
+                            <FontIcon Glyph="&#xEB05;" />
+                        </dev:SettingsCard.HeaderIcon>
+                        <ComboBox
+                            x:Name="UsageDisplayModeComboBox"
+                            MinWidth="220"
+                            SelectedIndex="{x:Bind ViewModel.UsageDisplayModeSelectedIndex, Mode=TwoWay}"
+                            SelectionChanged="OnUsageDisplayModeComboBoxSelectionChanged">
+                            <ComboBoxItem x:Uid="SettingsPage_RemainingUsageDisplayModeComboBoxItem" />
+                            <ComboBoxItem x:Uid="SettingsPage_UsedUsageDisplayModeComboBoxItem" />
+                        </ComboBox>
+                    </dev:SettingsCard>
+
                     <dev:SettingsCard x:Uid="SettingsPage_UpdateCheckSettingsCard">
                         <dev:SettingsCard.HeaderIcon>
                             <FontIcon Glyph="&#xE895;" />

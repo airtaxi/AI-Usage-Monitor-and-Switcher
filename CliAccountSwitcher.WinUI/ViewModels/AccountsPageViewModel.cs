@@ -305,6 +305,13 @@ public sealed partial class AccountsPageViewModel : ObservableObject, IDisposabl
 
     private void OnApplicationSettingsPropertyChanged(object sender, PropertyChangedEventArgs propertyChangedEventArguments)
     {
+        if (propertyChangedEventArguments.PropertyName is nameof(ApplicationSettings.UsageDisplayMode))
+        {
+            if (_dispatcherQueue.HasThreadAccess) RefreshUsageDisplayProperties();
+            else _dispatcherQueue.TryEnqueue(RefreshUsageDisplayProperties);
+            return;
+        }
+
         if (propertyChangedEventArguments.PropertyName is not nameof(ApplicationSettings.PrimaryUsageWarningThresholdPercentage) and not nameof(ApplicationSettings.SecondaryUsageWarningThresholdPercentage)) return;
         if (_dispatcherQueue.HasThreadAccess) RefreshUsageWarningThresholdProperties();
         else _dispatcherQueue.TryEnqueue(RefreshUsageWarningThresholdProperties);
@@ -428,6 +435,14 @@ public sealed partial class AccountsPageViewModel : ObservableObject, IDisposabl
 
         var selectedFilteredAccountCount = FilteredAccounts.Count(accountViewModel => accountViewModel.IsSelected);
         FilteredAccountsSelectionState = selectedFilteredAccountCount == 0 ? false : selectedFilteredAccountCount == FilteredAccounts.Count ? true : null;
+    }
+
+    private void RefreshUsageDisplayProperties()
+    {
+        foreach (var accountViewModel in Accounts)
+        {
+            accountViewModel.RefreshAccountProperties();
+        }
     }
 
     private void RefreshUsageWarningThresholdProperties()

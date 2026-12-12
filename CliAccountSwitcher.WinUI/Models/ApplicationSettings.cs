@@ -34,6 +34,9 @@ public sealed partial class ApplicationSettings : ObservableObject
     public partial string LanguageOverride { get; set; } = "";
 
     [ObservableProperty]
+    public partial UsageDisplayMode UsageDisplayMode { get; set; } = UsageDisplayMode.Remaining;
+
+    [ObservableProperty]
     [JsonConverter(typeof(JsonStringEnumConverter<CliProviderKind>))]
     public partial CliProviderKind SelectedProviderKind { get; set; } = CliProviderKind.Codex;
 

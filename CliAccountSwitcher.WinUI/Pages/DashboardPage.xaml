@@ -205,9 +205,9 @@
                                     FontSize="24"
                                     FontWeight="SemiBold"
                                     MaxLines="1"
-                                    Text="{x:Bind ViewModel.PrimaryAverageUsageRemainingText, Mode=OneWay}"
+                                    Text="{x:Bind ViewModel.PrimaryAverageUsageDisplayText, Mode=OneWay}"
                                     TextTrimming="WordEllipsis" />
-                                <ProgressBar Maximum="100" Value="{x:Bind ViewModel.PrimaryAverageUsageRemainingPercentage, Mode=OneWay}" />
+                                <ProgressBar Maximum="100" Value="{x:Bind ViewModel.PrimaryAverageUsageDisplayPercentage, Mode=OneWay}" />
                             </StackPanel>
                         </Border>
 
@@ -226,9 +226,9 @@
                                     FontSize="24"
                                     FontWeight="SemiBold"
                                     MaxLines="1"
-                                    Text="{x:Bind ViewModel.SecondaryAverageUsageRemainingText, Mode=OneWay}"
+                                    Text="{x:Bind ViewModel.SecondaryAverageUsageDisplayText, Mode=OneWay}"
                                     TextTrimming="WordEllipsis" />
-                                <ProgressBar Maximum="100" Value="{x:Bind ViewModel.SecondaryAverageUsageRemainingPercentage, Mode=OneWay}" />
+                                <ProgressBar Maximum="100" Value="{x:Bind ViewModel.SecondaryAverageUsageDisplayPercentage, Mode=OneWay}" />
                             </StackPanel>
                         </Border>
                     </Grid>
@@ -258,8 +258,8 @@
                                 <TextBlock
                                     FontSize="24"
                                     FontWeight="SemiBold"
-                                    Text="{x:Bind ViewModel.MonthlyAverageUsageRemainingText, Mode=OneWay}" />
-                                <ProgressBar Maximum="100" Value="{x:Bind ViewModel.MonthlyAverageUsageRemainingPercentage, Mode=OneWay}" />
+                                    Text="{x:Bind ViewModel.MonthlyAverageUsageDisplayText, Mode=OneWay}" />
+                                <ProgressBar Maximum="100" Value="{x:Bind ViewModel.MonthlyAverageUsageDisplayPercentage, Mode=OneWay}" />
                             </StackPanel>
                         </Border>
                     </Grid>
@@ -346,7 +346,7 @@
                                                     <ProgressBar
                                                         Foreground="{ThemeResource UsageWarningProgressBarForegroundBrush}"
                                                         Maximum="100"
-                                                        Value="{x:Bind PrimaryUsageRemainingPercentage}" />
+                                                        Value="{x:Bind PrimaryUsageDisplayPercentage}" />
                                                 </StackPanel>
                                                 <StackPanel Spacing="4" Visibility="{x:Bind IsSecondaryUsageWarningVisible, Converter={StaticResource BoolToVisibilityConverter}}">
                                                     <TextBlock
@@ -356,7 +356,7 @@
                                                     <ProgressBar
                                                         Foreground="{ThemeResource UsageWarningProgressBarForegroundBrush}"
                                                         Maximum="100"
-                                                        Value="{x:Bind SecondaryUsageRemainingPercentage}" />
+                                                        Value="{x:Bind SecondaryUsageDisplayPercentage}" />
                                                 </StackPanel>
                                                 <StackPanel Spacing="4" Visibility="{x:Bind IsMonthlyUsageWarningVisible, Converter={StaticResource BoolToVisibilityConverter}}">
                                                     <TextBlock
@@ -366,7 +366,7 @@
                                                     <ProgressBar
                                                         Foreground="{ThemeResource UsageWarningProgressBarForegroundBrush}"
                                                         Maximum="100"
-                                                        Value="{x:Bind MonthlyUsageRemainingPercentage}" />
+                                                        Value="{x:Bind MonthlyUsageDisplayPercentage}" />
                                                 </StackPanel>
                                             </StackPanel>
 

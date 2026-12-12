@@ -372,7 +372,7 @@
                                                 </Grid.ColumnDefinitions>
                                                 <TextBlock
                                                     FontWeight="SemiBold"
-                                                    Text="{x:Bind PrimaryUsageRemainingText, Mode=OneWay}"
+                                                    Text="{x:Bind PrimaryUsageDisplayText, Mode=OneWay}"
                                                     TextTrimming="CharacterEllipsis" />
                                                 <TextBlock
                                                     Grid.Column="1"
@@ -384,15 +384,15 @@
                                             </Grid>
                                             <Grid>
                                                 <ProgressBar
-                                                    Canvas.ZIndex="{x:Bind PrimaryUsageRemainingProgressBarZIndex, Mode=OneWay}"
+                                                    Canvas.ZIndex="{x:Bind PrimaryUsageProgressBarZIndex, Mode=OneWay}"
                                                     Foreground="{ThemeResource ReverseThemeColor}"
                                                     Maximum="100"
-                                                    Value="{x:Bind PrimaryUsageRemainingPercentage, Mode=OneWay}" />
+                                                    Value="{x:Bind PrimaryUsageDisplayPercentage, Mode=OneWay}" />
                                                 <ProgressBar
                                                     Canvas.ZIndex="{x:Bind PrimaryUsagePacemakerProgressBarZIndex, Mode=OneWay}"
                                                     Foreground="{x:Bind IsPrimaryUsageBelowPacemaker, Mode=OneWay, Converter={StaticResource UsagePacemakerForegroundBrushConverter}}"
                                                     Maximum="100"
-                                                    Value="{x:Bind PrimaryUsagePacemakerPercentage, Mode=OneWay}" />
+                                                    Value="{x:Bind PrimaryUsagePacemakerDisplayPercentage, Mode=OneWay}" />
                                             </Grid>
                                             <TextBlock
                                                 FontSize="12"
@@ -444,7 +444,7 @@
                                                 </Grid.ColumnDefinitions>
                                                 <TextBlock
                                                     FontWeight="SemiBold"
-                                                    Text="{x:Bind SecondaryUsageRemainingText, Mode=OneWay}"
+                                                    Text="{x:Bind SecondaryUsageDisplayText, Mode=OneWay}"
                                                     TextTrimming="CharacterEllipsis" />
                                                 <TextBlock
                                                     Grid.Column="1"
@@ -456,15 +456,15 @@
                                             </Grid>
                                             <Grid>
                                                 <ProgressBar
-                                                    Canvas.ZIndex="{x:Bind SecondaryUsageRemainingProgressBarZIndex, Mode=OneWay}"
+                                                    Canvas.ZIndex="{x:Bind SecondaryUsageProgressBarZIndex, Mode=OneWay}"
                                                     Foreground="{ThemeResource ReverseThemeColor}"
                                                     Maximum="100"
-                                                    Value="{x:Bind SecondaryUsageRemainingPercentage, Mode=OneWay}" />
+                                                    Value="{x:Bind SecondaryUsageDisplayPercentage, Mode=OneWay}" />
                                                 <ProgressBar
                                                     Canvas.ZIndex="{x:Bind SecondaryUsagePacemakerProgressBarZIndex, Mode=OneWay}"
                                                     Foreground="{x:Bind IsSecondaryUsageBelowPacemaker, Mode=OneWay, Converter={StaticResource UsagePacemakerForegroundBrushConverter}}"
                                                     Maximum="100"
-                                                    Value="{x:Bind SecondaryUsagePacemakerPercentage, Mode=OneWay}" />
+                                                    Value="{x:Bind SecondaryUsagePacemakerDisplayPercentage, Mode=OneWay}" />
                                             </Grid>
                                             <TextBlock
                                                 FontSize="12"
@@ -516,7 +516,7 @@
                                                 </Grid.ColumnDefinitions>
                                                 <TextBlock
                                                     FontWeight="SemiBold"
-                                                    Text="{x:Bind MonthlyUsageRemainingText, Mode=OneWay}"
+                                                    Text="{x:Bind MonthlyUsageDisplayText, Mode=OneWay}"
                                                     TextTrimming="CharacterEllipsis" />
                                                 <TextBlock
                                                     Grid.Column="1"
@@ -528,15 +528,15 @@
                                             </Grid>
                                             <Grid>
                                                 <ProgressBar
-                                                    Canvas.ZIndex="{x:Bind MonthlyUsageRemainingProgressBarZIndex, Mode=OneWay}"
+                                                    Canvas.ZIndex="{x:Bind MonthlyUsageProgressBarZIndex, Mode=OneWay}"
                                                     Foreground="{ThemeResource ReverseThemeColor}"
                                                     Maximum="100"
-                                                    Value="{x:Bind MonthlyUsageRemainingPercentage, Mode=OneWay}" />
+                                                    Value="{x:Bind MonthlyUsageDisplayPercentage, Mode=OneWay}" />
                                                 <ProgressBar
                                                     Canvas.ZIndex="{x:Bind MonthlyUsagePacemakerProgressBarZIndex, Mode=OneWay}"
                                                     Foreground="{x:Bind IsMonthlyUsageBelowPacemaker, Mode=OneWay, Converter={StaticResource UsagePacemakerForegroundBrushConverter}}"
                                                     Maximum="100"
-                                                    Value="{x:Bind MonthlyUsagePacemakerPercentage, Mode=OneWay}" />
+                                                    Value="{x:Bind MonthlyUsagePacemakerDisplayPercentage, Mode=OneWay}" />
                                             </Grid>
                                             <TextBlock
                                                 FontSize="12"

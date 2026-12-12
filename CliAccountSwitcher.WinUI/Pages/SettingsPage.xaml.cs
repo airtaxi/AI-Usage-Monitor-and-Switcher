@@ -120,6 +120,12 @@ public sealed partial class SettingsPage : Page
         await ShowDialogIfNeededAsync(await StartWithControlSynchronization(() => ViewModel.ApplyThemeSelectedIndexAsync(ThemeComboBox.SelectedIndex)));
     }
 
+    private async void OnUsageDisplayModeComboBoxSelectionChanged(object sender, SelectionChangedEventArgs routedEventArguments)
+    {
+        if (_isSynchronizingControls) return;
+        await ShowDialogIfNeededAsync(await StartWithControlSynchronization(() => ViewModel.ApplyUsageDisplayModeSelectedIndexAsync(UsageDisplayModeComboBox.SelectedIndex)));
+    }
+
     private async void OnAutomaticUpdateToggleSwitchToggled(object sender, RoutedEventArgs routedEventArguments)
     {
         if (_isSynchronizingControls) return;

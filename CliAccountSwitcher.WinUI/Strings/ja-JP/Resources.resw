@@ -1021,6 +1021,9 @@
   <data name="ProviderAccountViewModel_MonthlyUsdCreditsUsedFormat" xml:space="preserve">
     <value>{0} / {1} 使用</value>
   </data>
+  <data name="ProviderAccountViewModel_MonthlyUsdCreditsUsedPercentageFormat" xml:space="preserve">
+    <value>使用 {0}（{1}%）</value>
+  </data>
   <data name="ProviderAccountViewModel_MonthlyUsdCreditsWindowLabel" xml:space="preserve">
     <value>月間クレジット</value>
   </data>
@@ -1065,6 +1068,12 @@
   </data>
   <data name="ProviderAccountViewModel_UsageRemainingOnlyFormat" xml:space="preserve">
     <value>残り {0}%</value>
+  </data>
+  <data name="ProviderAccountViewModel_UsageUsedFormat" xml:space="preserve">
+    <value>使用 {0}% · {1}</value>
+  </data>
+  <data name="ProviderAccountViewModel_UsageUsedOnlyFormat" xml:space="preserve">
+    <value>使用 {0}%</value>
   </data>
   <data name="ProviderAccountViewModel_WaitingStatus" xml:space="preserve">
     <value>待機中</value>
@@ -1391,6 +1400,9 @@
   <data name="SettingsPage_RemainingTimeWithDaysFormat" xml:space="preserve">
     <value>{0} 日 {1}</value>
   </data>
+  <data name="SettingsPage_RemainingUsageDisplayModeComboBoxItem.Content" xml:space="preserve">
+    <value>残量</value>
+  </data>
   <data name="SettingsPage_RestartRecommendedDialogMessage" xml:space="preserve">
     <value>言語設定を保存しました。すべての画面に確実に反映するには、アプリを再起動することをおすすめします。</value>
   </data>
@@ -1481,6 +1493,15 @@ Microsoft Store に {0} 件の更新があります。</value>
   </data>
   <data name="SettingsPage_UpdateSettingsCard.Header" xml:space="preserve">
     <value>更新を確認</value>
+  </data>
+  <data name="SettingsPage_UsageDisplayModeSettingsCard.Description" xml:space="preserve">
+    <value>使用量の割合とバーを、残量基準で表示するか、使用量基準で表示するかを選択します。</value>
+  </data>
+  <data name="SettingsPage_UsageDisplayModeSettingsCard.Header" xml:space="preserve">
+    <value>使用量の表示方法</value>
+  </data>
+  <data name="SettingsPage_UsedUsageDisplayModeComboBoxItem.Content" xml:space="preserve">
+    <value>使用量</value>
   </data>
   <data name="SkillsPageViewModel_DescriptionFormat" xml:space="preserve">
     <value>{0}のスキルを管理</value>

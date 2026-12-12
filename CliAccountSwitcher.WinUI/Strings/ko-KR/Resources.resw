@@ -1021,6 +1021,9 @@
   <data name="ProviderAccountViewModel_MonthlyUsdCreditsUsedFormat" xml:space="preserve">
     <value>{0} / {1} 사용</value>
   </data>
+  <data name="ProviderAccountViewModel_MonthlyUsdCreditsUsedPercentageFormat" xml:space="preserve">
+    <value>사용 {0} ({1}%)</value>
+  </data>
   <data name="ProviderAccountViewModel_MonthlyUsdCreditsWindowLabel" xml:space="preserve">
     <value>월간 크레딧</value>
   </data>
@@ -1065,6 +1068,12 @@
   </data>
   <data name="ProviderAccountViewModel_UsageRemainingOnlyFormat" xml:space="preserve">
     <value>{0}% 남음</value>
+  </data>
+  <data name="ProviderAccountViewModel_UsageUsedFormat" xml:space="preserve">
+    <value>{0}% 사용 · {1}</value>
+  </data>
+  <data name="ProviderAccountViewModel_UsageUsedOnlyFormat" xml:space="preserve">
+    <value>{0}% 사용</value>
   </data>
   <data name="ProviderAccountViewModel_WaitingStatus" xml:space="preserve">
     <value>대기</value>
@@ -1391,6 +1400,9 @@
   <data name="SettingsPage_RemainingTimeWithDaysFormat" xml:space="preserve">
     <value>{0}일 {1}</value>
   </data>
+  <data name="SettingsPage_RemainingUsageDisplayModeComboBoxItem.Content" xml:space="preserve">
+    <value>남은 양</value>
+  </data>
   <data name="SettingsPage_RestartRecommendedDialogMessage" xml:space="preserve">
     <value>언어 설정이 저장되었습니다. 모든 화면에 안정적으로 반영하려면 앱을 재시작하는 것을 권장합니다.</value>
   </data>
@@ -1481,6 +1493,15 @@ Microsoft Store에서 사용 가능한 업데이트 {0}개를 찾았습니다.</
   </data>
   <data name="SettingsPage_UpdateSettingsCard.Header" xml:space="preserve">
     <value>업데이트 확인</value>
+  </data>
+  <data name="SettingsPage_UsageDisplayModeSettingsCard.Description" xml:space="preserve">
+    <value>사용량 비율과 막대를 남은 양 기준으로 표시할지, 사용한 양 기준으로 표시할지 선택합니다.</value>
+  </data>
+  <data name="SettingsPage_UsageDisplayModeSettingsCard.Header" xml:space="preserve">
+    <value>사용량 표시 방식</value>
+  </data>
+  <data name="SettingsPage_UsedUsageDisplayModeComboBoxItem.Content" xml:space="preserve">
+    <value>사용한 양</value>
   </data>
   <data name="SkillsPageViewModel_DescriptionFormat" xml:space="preserve">
     <value>{0} 스킬을 저장하고 관리합니다.</value>

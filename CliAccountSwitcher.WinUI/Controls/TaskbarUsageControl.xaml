@@ -50,17 +50,17 @@
                 Visibility="{x:Bind ViewModel.IsPrimaryUsageVisible, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
                 <ProgressBar
                     Height="4"
-                    Canvas.ZIndex="{x:Bind ViewModel.PrimaryUsageRemainingProgressBarZIndex, Mode=OneWay}"
+                    Canvas.ZIndex="{x:Bind ViewModel.PrimaryUsageProgressBarZIndex, Mode=OneWay}"
                     Foreground="{ThemeResource ReverseThemeColor}"
                     Maximum="100"
-                    Value="{x:Bind ViewModel.PrimaryUsageRemainingPercentage, Mode=OneWay}" />
+                    Value="{x:Bind ViewModel.PrimaryUsageDisplayPercentage, Mode=OneWay}" />
                 <ProgressBar
                     Height="4"
                     Canvas.ZIndex="{x:Bind ViewModel.PrimaryUsagePacemakerProgressBarZIndex, Mode=OneWay}"
                     Foreground="{x:Bind ViewModel.IsPrimaryUsageBelowPacemaker, Mode=OneWay, Converter={StaticResource UsagePacemakerForegroundBrushConverter}}"
                     Maximum="100"
                     Visibility="{x:Bind ViewModel.IsPrimaryUsagePacemakerVisible, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}"
-                    Value="{x:Bind ViewModel.PrimaryUsagePacemakerPercentage, Mode=OneWay}" />
+                    Value="{x:Bind ViewModel.PrimaryUsagePacemakerDisplayPercentage, Mode=OneWay}" />
             </Grid>
 
             <TextBlock
@@ -72,7 +72,7 @@
                 FontWeight="ExtraBold"
                 Foreground="{ThemeResource ReverseThemeColor}"
                 MaxLines="1"
-                Text="{x:Bind ViewModel.PrimaryUsageRemainingPercentageText, Mode=OneWay}"
+                Text="{x:Bind ViewModel.PrimaryUsageDisplayPercentageText, Mode=OneWay}"
                 TextLineBounds="TrimToCapHeight"
                 Visibility="{x:Bind ViewModel.IsPrimaryUsageVisible, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}" />
 
@@ -96,16 +96,16 @@
                 Visibility="{x:Bind ViewModel.IsLegacyUsageVisible, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
                 <ProgressBar
                     Height="4"
-                    Canvas.ZIndex="{x:Bind ViewModel.SecondaryUsageRemainingProgressBarZIndex, Mode=OneWay}"
+                    Canvas.ZIndex="{x:Bind ViewModel.SecondaryUsageProgressBarZIndex, Mode=OneWay}"
                     Foreground="{ThemeResource ReverseThemeColor}"
                     Maximum="100"
-                    Value="{x:Bind ViewModel.SecondaryUsageRemainingPercentage, Mode=OneWay}" />
+                    Value="{x:Bind ViewModel.SecondaryUsageDisplayPercentage, Mode=OneWay}" />
                 <ProgressBar
                     Height="4"
                     Canvas.ZIndex="{x:Bind ViewModel.SecondaryUsagePacemakerProgressBarZIndex, Mode=OneWay}"
                     Foreground="{x:Bind ViewModel.IsSecondaryUsageBelowPacemaker, Mode=OneWay, Converter={StaticResource UsagePacemakerForegroundBrushConverter}}"
                     Maximum="100"
-                    Value="{x:Bind ViewModel.SecondaryUsagePacemakerPercentage, Mode=OneWay}" />
+                    Value="{x:Bind ViewModel.SecondaryUsagePacemakerDisplayPercentage, Mode=OneWay}" />
             </Grid>
 
             <TextBlock
@@ -117,7 +117,7 @@
                 FontWeight="ExtraBold"
                 Foreground="{ThemeResource ReverseThemeColor}"
                 MaxLines="1"
-                Text="{x:Bind ViewModel.SecondaryUsageRemainingPercentageText, Mode=OneWay}"
+                Text="{x:Bind ViewModel.SecondaryUsageDisplayPercentageText, Mode=OneWay}"
                 TextLineBounds="TrimToCapHeight"
                 Visibility="{x:Bind ViewModel.IsLegacyUsageVisible, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}" />
 

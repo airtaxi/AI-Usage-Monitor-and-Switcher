@@ -49,6 +49,9 @@ public sealed partial class SettingsPageViewModel(ApplicationSettings applicatio
     public partial int ThemeSelectedIndex { get; set; } = GetThemeSelectedIndex(applicationSettings.Theme);
 
     [ObservableProperty]
+    public partial int UsageDisplayModeSelectedIndex { get; set; } = (int)applicationSettings.UsageDisplayMode;
+
+    [ObservableProperty]
     public partial bool IsAutomaticUpdateCheckEnabled { get; set; } = applicationSettings.IsAutomaticUpdateCheckEnabled;
 
     [ObservableProperty]
@@ -296,6 +299,19 @@ public sealed partial class SettingsPageViewModel(ApplicationSettings applicatio
         catch { return CreateSaveSettingsFailedDialogData(); }
     }
 
+    public async Task<SettingsPageDialogData> ApplyUsageDisplayModeSelectedIndexAsync(int selectedIndex)
+    {
+        try
+        {
+            var usageDisplayMode = selectedIndex == (int)UsageDisplayMode.Used ? UsageDisplayMode.Used : UsageDisplayMode.Remaining;
+            if (applicationSettings.UsageDisplayMode == usageDisplayMode) return null;
+            UsageDisplayModeSelectedIndex = (int)usageDisplayMode;
+            applicationSettings.UsageDisplayMode = usageDisplayMode;
+            return await SaveSettingsAsync() ? null : CreateSaveSettingsFailedDialogData();
+        }
+        catch { return CreateSaveSettingsFailedDialogData(); }
+    }
+
     public async Task<SettingsPageDialogData> ApplyAutomaticUpdateCheckEnabledAsync(bool isAutomaticUpdateCheckEnabled) => await SaveSettingAsync(() =>
     {
         IsAutomaticUpdateCheckEnabled = isAutomaticUpdateCheckEnabled;
@@ -413,6 +429,7 @@ public sealed partial class SettingsPageViewModel(ApplicationSettings applicatio
     {
         LanguageSelectedIndex = GetLanguageSelectedIndex(applicationSettings.LanguageOverride);
         ThemeSelectedIndex = GetThemeSelectedIndex(applicationSettings.Theme);
+        UsageDisplayModeSelectedIndex = (int)applicationSettings.UsageDisplayMode;
         IsAutomaticUpdateCheckEnabled = applicationSettings.IsAutomaticUpdateCheckEnabled;
         IsStartupLaunchEnabled = applicationSettings.IsStartupLaunchEnabled;
         IsTaskbarUsageVisible = TaskbarHelper.IsTaskbarContentHostSupported && !applicationSettings.HideTaskbarUsage;

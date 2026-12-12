@@ -82,9 +82,9 @@ public sealed partial class ProviderAccountViewModel(ProviderAccount providerAcc
 
     public string SecondaryUsageWindowLabelText => _localizationService.GetLocalizedString("ProviderAccountViewModel_SecondaryUsageWindowLabel");
 
-    public string PrimaryUsageRemainingText => IsMonthlyUsdUsage || HasMonthlyOnlyUsage ? MonthlyUsageRemainingText : FormatUsageRemaining(PrimaryUsageWindow);
+    public string PrimaryUsageDisplayText => IsMonthlyUsdUsage || HasMonthlyOnlyUsage ? MonthlyUsageDisplayText : FormatUsageDisplay(PrimaryUsageWindow);
 
-    public string SecondaryUsageRemainingText => FormatUsageRemaining(ProviderUsageSnapshot.SevenDay);
+    public string SecondaryUsageDisplayText => FormatUsageDisplay(ProviderUsageSnapshot.SevenDay);
 
     public string PrimaryUsageResetText => IsMonthlyUsdUsage || HasMonthlyOnlyUsage ? MonthlyUsageResetText : FormatUsageReset(_primaryUsageResetTime);
 
@@ -94,6 +94,10 @@ public sealed partial class ProviderAccountViewModel(ProviderAccount providerAcc
 
     public int SecondaryUsageRemainingPercentage => ClampUsageRemainingPercentage(ProviderUsageSnapshot.SevenDay);
 
+    public int PrimaryUsageDisplayPercentage => GetUsageDisplayPercentage(PrimaryUsageWindow);
+
+    public int SecondaryUsageDisplayPercentage => GetUsageDisplayPercentage(ProviderUsageSnapshot.SevenDay);
+
     public bool IsPrimaryUsageUnderWarningThreshold => IsUsageUnderWarningThreshold(PrimaryUsageWindow, IsMonthlyUsdUsage || HasMonthlyOnlyUsage ? _applicationSettings.SecondaryUsageWarningThresholdPercentage : _applicationSettings.PrimaryUsageWarningThresholdPercentage);
 
     public bool IsSecondaryUsageUnderWarningThreshold => IsUsageUnderWarningThreshold(ProviderUsageSnapshot.SevenDay, _applicationSettings.SecondaryUsageWarningThresholdPercentage);
@@ -102,9 +106,9 @@ public sealed partial class ProviderAccountViewModel(ProviderAccount providerAcc
 
     public bool IsSecondaryUsageOverAverageRateLimit => SecondaryUsageAverageRateLimitExceededPercentage > 0;
 
-    public int PrimaryUsagePacemakerPercentage => IsMonthlyUsdUsage ? 0 : HasMonthlyOnlyUsage ? MonthlyUsagePacemakerPercentage : GetUsagePacemakerPercentage(PrimaryUsageWindow, s_primaryUsageWindowDuration);
+    public int PrimaryUsagePacemakerDisplayPercentage => IsMonthlyUsdUsage ? 0 : HasMonthlyOnlyUsage ? MonthlyUsagePacemakerDisplayPercentage : GetUsagePacemakerDisplayPercentage(PrimaryUsageWindow, s_primaryUsageWindowDuration);
 
-    public int SecondaryUsagePacemakerPercentage => GetUsagePacemakerPercentage(ProviderUsageSnapshot.SevenDay, s_secondaryUsageWindowDuration);
+    public int SecondaryUsagePacemakerDisplayPercentage => GetUsagePacemakerDisplayPercentage(ProviderUsageSnapshot.SevenDay, s_secondaryUsageWindowDuration);
 
     public int PrimaryUsagePacemakerDifferencePercentage => IsMonthlyUsdUsage ? 0 : HasMonthlyOnlyUsage ? MonthlyUsagePacemakerDifferencePercentage : GetUsagePacemakerDifferencePercentage(PrimaryUsageWindow, s_primaryUsageWindowDuration);
 
@@ -114,13 +118,13 @@ public sealed partial class ProviderAccountViewModel(ProviderAccount providerAcc
 
     public bool IsSecondaryUsageBelowPacemaker => SecondaryUsagePacemakerDifferencePercentage < 0;
 
-    public int PrimaryUsageRemainingProgressBarZIndex => UsagePacemakerHelper.GetRemainingProgressBarZIndex(PrimaryUsageRemainingPercentage, PrimaryUsagePacemakerPercentage, PrimaryUsagePacemakerDifferencePercentage);
+    public int PrimaryUsageProgressBarZIndex => UsagePacemakerHelper.GetUsageProgressBarZIndex(PrimaryUsageDisplayPercentage, PrimaryUsagePacemakerDisplayPercentage, PrimaryUsagePacemakerDifferencePercentage, _applicationSettings.UsageDisplayMode);
 
-    public int PrimaryUsagePacemakerProgressBarZIndex => UsagePacemakerHelper.GetPacemakerProgressBarZIndex(PrimaryUsageRemainingPercentage, PrimaryUsagePacemakerPercentage, PrimaryUsagePacemakerDifferencePercentage);
+    public int PrimaryUsagePacemakerProgressBarZIndex => UsagePacemakerHelper.GetPacemakerProgressBarZIndex(PrimaryUsageDisplayPercentage, PrimaryUsagePacemakerDisplayPercentage, PrimaryUsagePacemakerDifferencePercentage, _applicationSettings.UsageDisplayMode);
 
-    public int SecondaryUsageRemainingProgressBarZIndex => UsagePacemakerHelper.GetRemainingProgressBarZIndex(SecondaryUsageRemainingPercentage, SecondaryUsagePacemakerPercentage, SecondaryUsagePacemakerDifferencePercentage);
+    public int SecondaryUsageProgressBarZIndex => UsagePacemakerHelper.GetUsageProgressBarZIndex(SecondaryUsageDisplayPercentage, SecondaryUsagePacemakerDisplayPercentage, SecondaryUsagePacemakerDifferencePercentage, _applicationSettings.UsageDisplayMode);
 
-    public int SecondaryUsagePacemakerProgressBarZIndex => UsagePacemakerHelper.GetPacemakerProgressBarZIndex(SecondaryUsageRemainingPercentage, SecondaryUsagePacemakerPercentage, SecondaryUsagePacemakerDifferencePercentage);
+    public int SecondaryUsagePacemakerProgressBarZIndex => UsagePacemakerHelper.GetPacemakerProgressBarZIndex(SecondaryUsageDisplayPercentage, SecondaryUsagePacemakerDisplayPercentage, SecondaryUsagePacemakerDifferencePercentage, _applicationSettings.UsageDisplayMode);
 
     public int PrimaryUsageAverageRateLimitExceededPercentage => IsMonthlyUsdUsage ? 0 : HasMonthlyOnlyUsage ? MonthlyUsageAverageRateLimitExceededPercentage : CalculateUsageAverageRateLimitExceededPercentage(PrimaryUsageWindow, s_primaryUsageWindowDuration, s_primaryUsageAverageUnitDuration);
 
@@ -146,7 +150,7 @@ public sealed partial class ProviderAccountViewModel(ProviderAccount providerAcc
 
     public string MonthlyUsageWindowLabelText => _localizationService.GetLocalizedString(HasMonthlyUsdCredits ? "ProviderAccountViewModel_MonthlyUsdCreditsWindowLabel" : "ProviderAccountViewModel_MonthlyUsageWindowLabel");
 
-    public string MonthlyUsageRemainingText => HasMonthlyUsdCredits && ProviderAccount.MonthlyLimitAmountUsd is { } limitAmount && ProviderAccount.MonthlyUsedAmountUsd is { } usedAmount ? _localizationService.GetFormattedString("ProviderAccountViewModel_MonthlyUsdCreditsRemainingFormat", FormatUsdAmount(Math.Max(0, limitAmount - usedAmount)), ProviderUsageSnapshot.Monthly.RemainingPercentage) : FormatUsageRemaining(ProviderUsageSnapshot.Monthly);
+    public string MonthlyUsageDisplayText => HasMonthlyUsdCredits && ProviderAccount.MonthlyLimitAmountUsd is { } limitAmount && ProviderAccount.MonthlyUsedAmountUsd is { } usedAmount ? IsUsedDisplayMode ? _localizationService.GetFormattedString("ProviderAccountViewModel_MonthlyUsdCreditsUsedPercentageFormat", FormatUsdAmount(usedAmount), MonthlyUsageDisplayPercentage) : _localizationService.GetFormattedString("ProviderAccountViewModel_MonthlyUsdCreditsRemainingFormat", FormatUsdAmount(Math.Max(0, limitAmount - usedAmount)), ProviderUsageSnapshot.Monthly.RemainingPercentage) : FormatUsageDisplay(ProviderUsageSnapshot.Monthly);
 
     public string MonthlyUsageResetText => HasMonthlyUsdCredits ? MonthlyUsageAmountText : FormatUsageReset(_monthlyUsageResetTime);
 
@@ -154,19 +158,21 @@ public sealed partial class ProviderAccountViewModel(ProviderAccount providerAcc
 
     public int MonthlyUsageRemainingPercentage => ClampUsageRemainingPercentage(ProviderUsageSnapshot.Monthly);
 
+    public int MonthlyUsageDisplayPercentage => GetUsageDisplayPercentage(ProviderUsageSnapshot.Monthly);
+
     public bool IsMonthlyUsageUnderWarningThreshold => IsUsageUnderWarningThreshold(ProviderUsageSnapshot.Monthly, _applicationSettings.SecondaryUsageWarningThresholdPercentage);
 
     public bool IsMonthlyUsageOverAverageRateLimit => MonthlyUsageAverageRateLimitExceededPercentage > 0;
 
-    public int MonthlyUsagePacemakerPercentage => GetUsagePacemakerPercentage(ProviderUsageSnapshot.Monthly, s_monthlyUsageWindowDuration);
+    public int MonthlyUsagePacemakerDisplayPercentage => GetUsagePacemakerDisplayPercentage(ProviderUsageSnapshot.Monthly, s_monthlyUsageWindowDuration);
 
     public int MonthlyUsagePacemakerDifferencePercentage => GetUsagePacemakerDifferencePercentage(ProviderUsageSnapshot.Monthly, s_monthlyUsageWindowDuration);
 
     public bool IsMonthlyUsageBelowPacemaker => MonthlyUsagePacemakerDifferencePercentage < 0;
 
-    public int MonthlyUsageRemainingProgressBarZIndex => UsagePacemakerHelper.GetRemainingProgressBarZIndex(MonthlyUsageRemainingPercentage, MonthlyUsagePacemakerPercentage, MonthlyUsagePacemakerDifferencePercentage);
+    public int MonthlyUsageProgressBarZIndex => UsagePacemakerHelper.GetUsageProgressBarZIndex(MonthlyUsageDisplayPercentage, MonthlyUsagePacemakerDisplayPercentage, MonthlyUsagePacemakerDifferencePercentage, _applicationSettings.UsageDisplayMode);
 
-    public int MonthlyUsagePacemakerProgressBarZIndex => UsagePacemakerHelper.GetPacemakerProgressBarZIndex(MonthlyUsageRemainingPercentage, MonthlyUsagePacemakerPercentage, MonthlyUsagePacemakerDifferencePercentage);
+    public int MonthlyUsagePacemakerProgressBarZIndex => UsagePacemakerHelper.GetPacemakerProgressBarZIndex(MonthlyUsageDisplayPercentage, MonthlyUsagePacemakerDisplayPercentage, MonthlyUsagePacemakerDifferencePercentage, _applicationSettings.UsageDisplayMode);
 
     public int MonthlyUsageAverageRateLimitExceededPercentage => CalculateUsageAverageRateLimitExceededPercentage(ProviderUsageSnapshot.Monthly, s_monthlyUsageWindowDuration, s_monthlyUsageAverageUnitDuration);
 
@@ -223,25 +229,27 @@ public sealed partial class ProviderAccountViewModel(ProviderAccount providerAcc
         OnPropertyChanged(nameof(SecondaryUsageText));
         OnPropertyChanged(nameof(PrimaryUsageWindowLabelText));
         OnPropertyChanged(nameof(SecondaryUsageWindowLabelText));
-        OnPropertyChanged(nameof(PrimaryUsageRemainingText));
-        OnPropertyChanged(nameof(SecondaryUsageRemainingText));
+        OnPropertyChanged(nameof(PrimaryUsageDisplayText));
+        OnPropertyChanged(nameof(SecondaryUsageDisplayText));
         OnPropertyChanged(nameof(PrimaryUsageResetText));
         OnPropertyChanged(nameof(SecondaryUsageResetText));
         OnPropertyChanged(nameof(PrimaryUsageRemainingPercentage));
         OnPropertyChanged(nameof(SecondaryUsageRemainingPercentage));
+        OnPropertyChanged(nameof(PrimaryUsageDisplayPercentage));
+        OnPropertyChanged(nameof(SecondaryUsageDisplayPercentage));
         OnPropertyChanged(nameof(IsPrimaryUsageUnderWarningThreshold));
         OnPropertyChanged(nameof(IsSecondaryUsageUnderWarningThreshold));
         OnPropertyChanged(nameof(IsPrimaryUsageOverAverageRateLimit));
         OnPropertyChanged(nameof(IsSecondaryUsageOverAverageRateLimit));
-        OnPropertyChanged(nameof(PrimaryUsagePacemakerPercentage));
-        OnPropertyChanged(nameof(SecondaryUsagePacemakerPercentage));
+        OnPropertyChanged(nameof(PrimaryUsagePacemakerDisplayPercentage));
+        OnPropertyChanged(nameof(SecondaryUsagePacemakerDisplayPercentage));
         OnPropertyChanged(nameof(PrimaryUsagePacemakerDifferencePercentage));
         OnPropertyChanged(nameof(SecondaryUsagePacemakerDifferencePercentage));
         OnPropertyChanged(nameof(IsPrimaryUsageBelowPacemaker));
         OnPropertyChanged(nameof(IsSecondaryUsageBelowPacemaker));
-        OnPropertyChanged(nameof(PrimaryUsageRemainingProgressBarZIndex));
+        OnPropertyChanged(nameof(PrimaryUsageProgressBarZIndex));
         OnPropertyChanged(nameof(PrimaryUsagePacemakerProgressBarZIndex));
-        OnPropertyChanged(nameof(SecondaryUsageRemainingProgressBarZIndex));
+        OnPropertyChanged(nameof(SecondaryUsageProgressBarZIndex));
         OnPropertyChanged(nameof(SecondaryUsagePacemakerProgressBarZIndex));
         OnPropertyChanged(nameof(PrimaryUsageAverageRateLimitExceededPercentage));
         OnPropertyChanged(nameof(SecondaryUsageAverageRateLimitExceededPercentage));
@@ -255,10 +263,11 @@ public sealed partial class ProviderAccountViewModel(ProviderAccount providerAcc
         OnPropertyChanged(nameof(SecondaryUsageAverageRateStatusText));
         OnPropertyChanged(nameof(MonthlyUsageText));
         OnPropertyChanged(nameof(MonthlyUsageWindowLabelText));
-        OnPropertyChanged(nameof(MonthlyUsageRemainingText));
+        OnPropertyChanged(nameof(MonthlyUsageDisplayText));
         OnPropertyChanged(nameof(MonthlyUsageResetText));
         OnPropertyChanged(nameof(MonthlyUsageAmountText));
         OnPropertyChanged(nameof(MonthlyUsageRemainingPercentage));
+        OnPropertyChanged(nameof(MonthlyUsageDisplayPercentage));
         OnPropertyChanged(nameof(IsMonthlyUsageUnderWarningThreshold));
         OnPropertyChanged(nameof(IsMonthlyUsageOverAverageRateLimit));
         OnPropertyChanged(nameof(MonthlyUsageAverageRateLimitExceededPercentage));
@@ -266,10 +275,10 @@ public sealed partial class ProviderAccountViewModel(ProviderAccount providerAcc
         OnPropertyChanged(nameof(IsMonthlyUsageAtAverageRateLimit));
         OnPropertyChanged(nameof(HasMonthlyUsageAverageRateLimitHeadroom));
         OnPropertyChanged(nameof(MonthlyUsageAverageRateStatusText));
-        OnPropertyChanged(nameof(MonthlyUsagePacemakerPercentage));
+        OnPropertyChanged(nameof(MonthlyUsagePacemakerDisplayPercentage));
         OnPropertyChanged(nameof(MonthlyUsagePacemakerDifferencePercentage));
         OnPropertyChanged(nameof(IsMonthlyUsageBelowPacemaker));
-        OnPropertyChanged(nameof(MonthlyUsageRemainingProgressBarZIndex));
+        OnPropertyChanged(nameof(MonthlyUsageProgressBarZIndex));
         OnPropertyChanged(nameof(MonthlyUsagePacemakerProgressBarZIndex));
         OnPropertyChanged(nameof(LastUsageRefreshText));
         OnPropertyChanged(nameof(SearchText));
@@ -306,10 +315,10 @@ public sealed partial class ProviderAccountViewModel(ProviderAccount providerAcc
         if (providerUsageWindow.RemainingPercentage < 0) return _localizationService.GetLocalizedString("ProviderAccountViewModel_UnknownUsage");
 
         var resetText = FormatUsageReset(usageResetTime);
-        return _localizationService.GetFormattedString("ProviderAccountViewModel_UsageRemainingFormat", providerUsageWindow.RemainingPercentage, resetText);
+        return _localizationService.GetFormattedString(IsUsedDisplayMode ? "ProviderAccountViewModel_UsageUsedFormat" : "ProviderAccountViewModel_UsageRemainingFormat", GetUsageDisplayPercentage(providerUsageWindow), resetText);
     }
 
-    private string FormatUsageRemaining(ProviderUsageWindow providerUsageWindow) => providerUsageWindow.RemainingPercentage < 0 ? _localizationService.GetLocalizedString("ProviderAccountViewModel_UnknownUsage") : _localizationService.GetFormattedString("ProviderAccountViewModel_UsageRemainingOnlyFormat", providerUsageWindow.RemainingPercentage);
+    private string FormatUsageDisplay(ProviderUsageWindow providerUsageWindow) => providerUsageWindow.RemainingPercentage < 0 ? _localizationService.GetLocalizedString("ProviderAccountViewModel_UnknownUsage") : _localizationService.GetFormattedString(IsUsedDisplayMode ? "ProviderAccountViewModel_UsageUsedOnlyFormat" : "ProviderAccountViewModel_UsageRemainingOnlyFormat", GetUsageDisplayPercentage(providerUsageWindow));
 
     private string FormatUsageReset(DateTimeOffset? usageResetTime)
     {
@@ -343,7 +352,11 @@ public sealed partial class ProviderAccountViewModel(ProviderAccount providerAcc
 
     private static string FormatUsdAmount(decimal amount) => FormattableString.Invariant($"${amount:0.00}");
 
-    private static int GetUsagePacemakerPercentage(ProviderUsageWindow providerUsageWindow, TimeSpan usageWindowDuration) => UsagePacemakerHelper.TryGetUsagePercentages(providerUsageWindow, usageWindowDuration, out _, out var pacemakerPercentage, out _) ? pacemakerPercentage : 0;
+    private bool IsUsedDisplayMode => _applicationSettings.UsageDisplayMode == UsageDisplayMode.Used;
+
+    private int GetUsageDisplayPercentage(ProviderUsageWindow providerUsageWindow) => providerUsageWindow.RemainingPercentage < 0 ? 0 : UsagePacemakerHelper.ToDisplayPercentage(providerUsageWindow.RemainingPercentage, _applicationSettings.UsageDisplayMode);
+
+    private int GetUsagePacemakerDisplayPercentage(ProviderUsageWindow providerUsageWindow, TimeSpan usageWindowDuration) => UsagePacemakerHelper.TryGetUsagePercentages(providerUsageWindow, usageWindowDuration, out _, out var pacemakerPercentage, out _) ? UsagePacemakerHelper.ToDisplayPercentage(pacemakerPercentage, _applicationSettings.UsageDisplayMode) : 0;
 
     private static int GetUsagePacemakerDifferencePercentage(ProviderUsageWindow providerUsageWindow, TimeSpan usageWindowDuration) => UsagePacemakerHelper.TryGetUsagePercentages(providerUsageWindow, usageWindowDuration, out _, out _, out var pacemakerDifferencePercentage) ? pacemakerDifferencePercentage : 0;
 

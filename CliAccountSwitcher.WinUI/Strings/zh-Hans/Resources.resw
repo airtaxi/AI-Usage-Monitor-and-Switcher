@@ -1021,6 +1021,9 @@
   <data name="ProviderAccountViewModel_MonthlyUsdCreditsUsedFormat" xml:space="preserve">
     <value>已使用 {0} / {1}</value>
   </data>
+  <data name="ProviderAccountViewModel_MonthlyUsdCreditsUsedPercentageFormat" xml:space="preserve">
+    <value>已用 {0}（{1}%）</value>
+  </data>
   <data name="ProviderAccountViewModel_MonthlyUsdCreditsWindowLabel" xml:space="preserve">
     <value>每月额度</value>
   </data>
@@ -1065,6 +1068,12 @@
   </data>
   <data name="ProviderAccountViewModel_UsageRemainingOnlyFormat" xml:space="preserve">
     <value>剩余 {0}%</value>
+  </data>
+  <data name="ProviderAccountViewModel_UsageUsedFormat" xml:space="preserve">
+    <value>已用 {0}% · {1}</value>
+  </data>
+  <data name="ProviderAccountViewModel_UsageUsedOnlyFormat" xml:space="preserve">
+    <value>已用 {0}%</value>
   </data>
   <data name="ProviderAccountViewModel_WaitingStatus" xml:space="preserve">
     <value>等待中</value>
@@ -1391,6 +1400,9 @@
   <data name="SettingsPage_RemainingTimeWithDaysFormat" xml:space="preserve">
     <value>{0} 天 {1}</value>
   </data>
+  <data name="SettingsPage_RemainingUsageDisplayModeComboBoxItem.Content" xml:space="preserve">
+    <value>剩余量</value>
+  </data>
   <data name="SettingsPage_RestartRecommendedDialogMessage" xml:space="preserve">
     <value>语言设置已保存。建议重启应用，以可靠应用到每个屏幕。</value>
   </data>
@@ -1481,6 +1493,15 @@ Microsoft Store 中有 {0} 个可用更新。</value>
   </data>
   <data name="SettingsPage_UpdateSettingsCard.Header" xml:space="preserve">
     <value>检查更新</value>
+  </data>
+  <data name="SettingsPage_UsageDisplayModeSettingsCard.Description" xml:space="preserve">
+    <value>选择用量百分比和进度条按剩余量还是已用量显示。</value>
+  </data>
+  <data name="SettingsPage_UsageDisplayModeSettingsCard.Header" xml:space="preserve">
+    <value>用量显示方式</value>
+  </data>
+  <data name="SettingsPage_UsedUsageDisplayModeComboBoxItem.Content" xml:space="preserve">
+    <value>已用量</value>
   </data>
   <data name="SkillsPageViewModel_DescriptionFormat" xml:space="preserve">
     <value>管理 {0} 的技能</value>

@@ -1,4 +1,5 @@
 using CliAccountSwitcher.Api.Providers.Abstractions;
+using CliAccountSwitcher.WinUI.Helpers;
 using CliAccountSwitcher.WinUI.Managers;
 using CliAccountSwitcher.WinUI.Models;
 using CliAccountSwitcher.WinUI.Services;
@@ -35,25 +36,28 @@ public sealed partial class DashboardPageViewModel : ObservableObject, IDisposab
     public ObservableCollection<DashboardLowUsageAccountViewModel> LowUsageAccounts { get; } = [];
 
     [ObservableProperty]
+    public partial UsageDisplayMode UsageDisplayMode { get; set; } = UsageDisplayMode.Remaining;
+
+    [ObservableProperty]
     public partial string AccountCountText { get; set; } = "";
 
     [ObservableProperty]
     public partial string TotalAccountDescriptionText { get; set; } = "";
 
     [ObservableProperty]
-    public partial string PrimaryAverageUsageRemainingText { get; set; } = "";
+    public partial string PrimaryAverageUsageDisplayText { get; set; } = "";
 
     [ObservableProperty]
-    public partial int PrimaryAverageUsageRemainingPercentage { get; set; }
+    public partial int PrimaryAverageUsageDisplayPercentage { get; set; }
 
     [ObservableProperty]
     public partial string PrimaryLowUsageAccountCountText { get; set; } = "";
 
     [ObservableProperty]
-    public partial string SecondaryAverageUsageRemainingText { get; set; } = "";
+    public partial string SecondaryAverageUsageDisplayText { get; set; } = "";
 
     [ObservableProperty]
-    public partial int SecondaryAverageUsageRemainingPercentage { get; set; }
+    public partial int SecondaryAverageUsageDisplayPercentage { get; set; }
 
     [ObservableProperty]
     public partial string SecondaryLowUsageAccountCountText { get; set; } = "";
@@ -65,10 +69,10 @@ public sealed partial class DashboardPageViewModel : ObservableObject, IDisposab
     public partial bool IsMonthlyUsageSummaryVisible { get; set; }
 
     [ObservableProperty]
-    public partial string MonthlyAverageUsageRemainingText { get; set; } = "";
+    public partial string MonthlyAverageUsageDisplayText { get; set; } = "";
 
     [ObservableProperty]
-    public partial int MonthlyAverageUsageRemainingPercentage { get; set; }
+    public partial int MonthlyAverageUsageDisplayPercentage { get; set; }
 
     [ObservableProperty]
     public partial string MonthlyLowUsageAccountCountText { get; set; } = "";
@@ -95,7 +99,7 @@ public sealed partial class DashboardPageViewModel : ObservableObject, IDisposab
     public partial string ActiveAccountPlanText { get; set; } = "";
 
     [ObservableProperty]
-    public partial string ActiveAccountPrimaryUsageRemainingText { get; set; } = "";
+    public partial string ActiveAccountPrimaryUsageDisplayText { get; set; } = "";
 
     [ObservableProperty]
     public partial string ActiveAccountPrimaryUsageDetailText { get; set; } = "";
@@ -119,13 +123,13 @@ public sealed partial class DashboardPageViewModel : ObservableObject, IDisposab
     public partial string ActiveAccountRemainingCreditDetailText { get; set; } = "";
 
     [ObservableProperty]
-    public partial string ActiveAccountSecondaryUsageRemainingText { get; set; } = "";
+    public partial string ActiveAccountSecondaryUsageDisplayText { get; set; } = "";
 
     [ObservableProperty]
-    public partial int ActiveAccountPrimaryUsageRemainingPercentage { get; set; }
+    public partial int ActiveAccountPrimaryUsageDisplayPercentage { get; set; }
 
     [ObservableProperty]
-    public partial int ActiveAccountSecondaryUsageRemainingPercentage { get; set; }
+    public partial int ActiveAccountSecondaryUsageDisplayPercentage { get; set; }
 
     [ObservableProperty]
     public partial DateTimeOffset? ActiveAccountPrimaryUsageResetAt { get; set; }
@@ -161,10 +165,10 @@ public sealed partial class DashboardPageViewModel : ObservableObject, IDisposab
     public partial int ActiveAccountSecondaryUsageAverageRateLimitHeadroomPercentage { get; set; }
 
     [ObservableProperty]
-    public partial int ActiveAccountPrimaryUsagePacemakerPercentage { get; set; }
+    public partial int ActiveAccountPrimaryUsagePacemakerDisplayPercentage { get; set; }
 
     [ObservableProperty]
-    public partial int ActiveAccountSecondaryUsagePacemakerPercentage { get; set; }
+    public partial int ActiveAccountSecondaryUsagePacemakerDisplayPercentage { get; set; }
 
     [ObservableProperty]
     public partial int ActiveAccountPrimaryUsagePacemakerDifferencePercentage { get; set; }
@@ -184,6 +188,7 @@ public sealed partial class DashboardPageViewModel : ObservableObject, IDisposab
 
     public void ReloadDashboard()
     {
+        UsageDisplayMode = _applicationSettings.UsageDisplayMode;
         var providerAccounts = _accountServiceManager.GetAccounts(_applicationSettings.SelectedProviderKind);
         var accountViewModels = providerAccounts.Select(providerAccount => new ProviderAccountViewModel(providerAccount, _applicationSettings, _localizationService)).ToList();
 
@@ -234,7 +239,7 @@ public sealed partial class DashboardPageViewModel : ObservableObject, IDisposab
 
     private void OnApplicationSettingsPropertyChanged(object sender, PropertyChangedEventArgs propertyChangedEventArguments)
     {
-        if (propertyChangedEventArguments.PropertyName is not nameof(ApplicationSettings.PrimaryUsageWarningThresholdPercentage) and not nameof(ApplicationSettings.SecondaryUsageWarningThresholdPercentage)) return;
+        if (propertyChangedEventArguments.PropertyName is not nameof(ApplicationSettings.PrimaryUsageWarningThresholdPercentage) and not nameof(ApplicationSettings.SecondaryUsageWarningThresholdPercentage) and not nameof(ApplicationSettings.UsageDisplayMode)) return;
         if (_dispatcherQueue.HasThreadAccess) ReloadDashboard();
         else _dispatcherQueue.TryEnqueue(ReloadDashboard);
     }
@@ -269,12 +274,12 @@ public sealed partial class DashboardPageViewModel : ObservableObject, IDisposab
         var secondaryAverageUsageRemainingPercentage = CalculateAverageUsageRemainingPercentage(legacyAccountViewModels, accountViewModel => accountViewModel.ProviderUsageSnapshot.SevenDay.RemainingPercentage);
         var monthlyAverageUsageRemainingPercentage = CalculateAverageUsageRemainingPercentage(monthlyAccountViewModels, accountViewModel => accountViewModel.ProviderUsageSnapshot.Monthly.RemainingPercentage);
 
-        PrimaryAverageUsageRemainingText = FormatUsageRemainingPercentage(primaryAverageUsageRemainingPercentage);
-        PrimaryAverageUsageRemainingPercentage = ClampUsageRemainingPercentage(primaryAverageUsageRemainingPercentage);
-        SecondaryAverageUsageRemainingText = FormatUsageRemainingPercentage(secondaryAverageUsageRemainingPercentage);
-        SecondaryAverageUsageRemainingPercentage = ClampUsageRemainingPercentage(secondaryAverageUsageRemainingPercentage);
-        MonthlyAverageUsageRemainingText = FormatUsageRemainingPercentage(monthlyAverageUsageRemainingPercentage);
-        MonthlyAverageUsageRemainingPercentage = ClampUsageRemainingPercentage(monthlyAverageUsageRemainingPercentage);
+        PrimaryAverageUsageDisplayText = FormatUsageDisplayPercentage(primaryAverageUsageRemainingPercentage);
+        PrimaryAverageUsageDisplayPercentage = ToDisplayPercentage(primaryAverageUsageRemainingPercentage);
+        SecondaryAverageUsageDisplayText = FormatUsageDisplayPercentage(secondaryAverageUsageRemainingPercentage);
+        SecondaryAverageUsageDisplayPercentage = ToDisplayPercentage(secondaryAverageUsageRemainingPercentage);
+        MonthlyAverageUsageDisplayText = FormatUsageDisplayPercentage(monthlyAverageUsageRemainingPercentage);
+        MonthlyAverageUsageDisplayPercentage = ToDisplayPercentage(monthlyAverageUsageRemainingPercentage);
     }
 
     private void SetLowUsageSummaryProperties(IReadOnlyList<ProviderAccountViewModel> accountViewModels)
@@ -303,10 +308,10 @@ public sealed partial class DashboardPageViewModel : ObservableObject, IDisposab
         ActiveAccountRemainingCreditText = activeAccountViewModel?.RemainingCreditText ?? "";
         ActiveAccountRemainingCreditDetailText = activeAccountViewModel?.RemainingCreditDetailText ?? "";
         ActiveAccountPrimaryUsageDetailText = activeAccountViewModel?.PrimaryUsageResetText ?? "";
-        ActiveAccountPrimaryUsageRemainingText = activeAccountViewModel?.PrimaryUsageRemainingText ?? _localizationService.GetLocalizedString("ProviderAccountViewModel_UnknownUsage");
-        ActiveAccountSecondaryUsageRemainingText = activeAccountViewModel?.SecondaryUsageRemainingText ?? _localizationService.GetLocalizedString("ProviderAccountViewModel_UnknownUsage");
-        ActiveAccountPrimaryUsageRemainingPercentage = activeAccountViewModel?.PrimaryUsageRemainingPercentage ?? 0;
-        ActiveAccountSecondaryUsageRemainingPercentage = activeAccountViewModel?.SecondaryUsageRemainingPercentage ?? 0;
+        ActiveAccountPrimaryUsageDisplayText = activeAccountViewModel?.PrimaryUsageDisplayText ?? _localizationService.GetLocalizedString("ProviderAccountViewModel_UnknownUsage");
+        ActiveAccountSecondaryUsageDisplayText = activeAccountViewModel?.SecondaryUsageDisplayText ?? _localizationService.GetLocalizedString("ProviderAccountViewModel_UnknownUsage");
+        ActiveAccountPrimaryUsageDisplayPercentage = activeAccountViewModel?.PrimaryUsageDisplayPercentage ?? 0;
+        ActiveAccountSecondaryUsageDisplayPercentage = activeAccountViewModel?.SecondaryUsageDisplayPercentage ?? 0;
         ActiveAccountPrimaryUsageResetAt = activeAccountViewModel is null ? null : GetUsageResetAt(activeAccountViewModel.PrimaryUsageWindow);
         ActiveAccountSecondaryUsageResetAt = activeAccountViewModel is null ? null : GetUsageResetAt(activeAccountViewModel.ProviderUsageSnapshot.SevenDay);
         ActiveAccountLastUsageRefreshText = activeAccountViewModel?.LastUsageRefreshText ?? "";
@@ -318,8 +323,8 @@ public sealed partial class DashboardPageViewModel : ObservableObject, IDisposab
         ActiveAccountSecondaryUsageAverageRateLimitExceededPercentage = activeAccountViewModel?.SecondaryUsageAverageRateLimitExceededPercentage ?? 0;
         ActiveAccountPrimaryUsageAverageRateLimitHeadroomPercentage = activeAccountViewModel?.PrimaryUsageAverageRateLimitHeadroomPercentage ?? 0;
         ActiveAccountSecondaryUsageAverageRateLimitHeadroomPercentage = activeAccountViewModel?.SecondaryUsageAverageRateLimitHeadroomPercentage ?? 0;
-        ActiveAccountPrimaryUsagePacemakerPercentage = activeAccountViewModel?.PrimaryUsagePacemakerPercentage ?? 0;
-        ActiveAccountSecondaryUsagePacemakerPercentage = activeAccountViewModel?.SecondaryUsagePacemakerPercentage ?? 0;
+        ActiveAccountPrimaryUsagePacemakerDisplayPercentage = activeAccountViewModel?.PrimaryUsagePacemakerDisplayPercentage ?? 0;
+        ActiveAccountSecondaryUsagePacemakerDisplayPercentage = activeAccountViewModel?.SecondaryUsagePacemakerDisplayPercentage ?? 0;
         ActiveAccountPrimaryUsagePacemakerDifferencePercentage = activeAccountViewModel?.PrimaryUsagePacemakerDifferencePercentage ?? 0;
         ActiveAccountSecondaryUsagePacemakerDifferencePercentage = activeAccountViewModel?.SecondaryUsagePacemakerDifferencePercentage ?? 0;
     }
@@ -357,7 +362,7 @@ public sealed partial class DashboardPageViewModel : ObservableObject, IDisposab
         return (int)Math.Round(knownRemainingPercentages.Average(), MidpointRounding.AwayFromZero);
     }
 
-    private static int ClampUsageRemainingPercentage(int usageRemainingPercentage) => usageRemainingPercentage < 0 ? 0 : Math.Clamp(usageRemainingPercentage, 0, 100);
+    private int ToDisplayPercentage(int usageRemainingPercentage) => usageRemainingPercentage < 0 ? 0 : UsagePacemakerHelper.ToDisplayPercentage(usageRemainingPercentage, _applicationSettings.UsageDisplayMode);
 
     private string GetProviderDisplayName(CliProviderKind providerKind) => providerKind switch { CliProviderKind.ClaudeCode => _localizationService.GetLocalizedString("Provider_ClaudeCodeDisplayName"), CliProviderKind.Zai => _localizationService.GetLocalizedString("Provider_ZaiDisplayName"), CliProviderKind.OpenCodeGo => _localizationService.GetLocalizedString("Provider_OpenCodeGoDisplayName"), CliProviderKind.Ollama => _localizationService.GetLocalizedString("Provider_OllamaDisplayName"), CliProviderKind.Neuralwatt => _localizationService.GetLocalizedString("Provider_NeuralwattDisplayName"), CliProviderKind.ClaudeDesktop => _localizationService.GetLocalizedString("Provider_ClaudeDesktopDisplayName"), _ => _localizationService.GetLocalizedString("Provider_CodexDisplayName") };
 
@@ -368,7 +373,7 @@ public sealed partial class DashboardPageViewModel : ObservableObject, IDisposab
         return DateTimeOffset.UtcNow.AddSeconds(providerUsageWindow.ResetAfterSeconds);
     }
 
-    private string FormatUsageRemainingPercentage(int usageRemainingPercentage) => usageRemainingPercentage < 0 ? _localizationService.GetLocalizedString("ProviderAccountViewModel_UnknownUsage") : _localizationService.GetFormattedString("ProviderAccountViewModel_UsageRemainingOnlyFormat", usageRemainingPercentage);
+    private string FormatUsageDisplayPercentage(int usageRemainingPercentage) => usageRemainingPercentage < 0 ? _localizationService.GetLocalizedString("ProviderAccountViewModel_UnknownUsage") : _localizationService.GetFormattedString(_applicationSettings.UsageDisplayMode == UsageDisplayMode.Used ? "ProviderAccountViewModel_UsageUsedOnlyFormat" : "ProviderAccountViewModel_UsageRemainingOnlyFormat", ToDisplayPercentage(usageRemainingPercentage));
 
     private string FormatLowUsageAccountCount(int lowUsageAccountCount) => lowUsageAccountCount == 0 ? _localizationService.GetLocalizedString("DashboardPageViewModel_NoLowUsageAccounts") : _localizationService.GetFormattedString("DashboardPageViewModel_LowUsageAccountCountFormat", lowUsageAccountCount);
 
@@ -391,15 +396,15 @@ public sealed class DashboardLowUsageAccountViewModel(ProviderAccountViewModel a
 
     public bool IsMonthlyUsageWarningVisible { get; } = accountViewModel.HasMonthlyUsdCredits && !accountViewModel.IsMonthlyUsdUsage && accountViewModel.IsMonthlyUsageUnderWarningThreshold;
 
-    public string PrimaryUsageWarningText { get; } = localizationService.GetFormattedString("DashboardLowUsageAccountViewModel_LowUsageFormat", accountViewModel.PrimaryUsageWindowLabelText, accountViewModel.PrimaryUsageRemainingText);
+    public string PrimaryUsageWarningText { get; } = localizationService.GetFormattedString("DashboardLowUsageAccountViewModel_LowUsageFormat", accountViewModel.PrimaryUsageWindowLabelText, accountViewModel.PrimaryUsageDisplayText);
 
-    public string SecondaryUsageWarningText { get; } = localizationService.GetFormattedString("DashboardLowUsageAccountViewModel_LowUsageFormat", accountViewModel.SecondaryUsageWindowLabelText, accountViewModel.SecondaryUsageRemainingText);
+    public string SecondaryUsageWarningText { get; } = localizationService.GetFormattedString("DashboardLowUsageAccountViewModel_LowUsageFormat", accountViewModel.SecondaryUsageWindowLabelText, accountViewModel.SecondaryUsageDisplayText);
 
-    public string MonthlyUsageWarningText { get; } = localizationService.GetFormattedString("DashboardLowUsageAccountViewModel_LowUsageFormat", accountViewModel.MonthlyUsageWindowLabelText, accountViewModel.MonthlyUsageRemainingText);
+    public string MonthlyUsageWarningText { get; } = localizationService.GetFormattedString("DashboardLowUsageAccountViewModel_LowUsageFormat", accountViewModel.MonthlyUsageWindowLabelText, accountViewModel.MonthlyUsageDisplayText);
 
-    public int PrimaryUsageRemainingPercentage { get; } = accountViewModel.PrimaryUsageRemainingPercentage;
+    public int PrimaryUsageDisplayPercentage { get; } = accountViewModel.PrimaryUsageDisplayPercentage;
 
-    public int SecondaryUsageRemainingPercentage { get; } = accountViewModel.SecondaryUsageRemainingPercentage;
+    public int SecondaryUsageDisplayPercentage { get; } = accountViewModel.SecondaryUsageDisplayPercentage;
 
-    public int MonthlyUsageRemainingPercentage { get; } = accountViewModel.MonthlyUsageRemainingPercentage;
+    public int MonthlyUsageDisplayPercentage { get; } = accountViewModel.MonthlyUsageDisplayPercentage;
 }

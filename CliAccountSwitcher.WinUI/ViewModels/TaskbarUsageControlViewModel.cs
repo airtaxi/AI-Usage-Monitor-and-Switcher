@@ -8,6 +8,7 @@ using CommunityToolkit.Mvvm.Input;
 using CommunityToolkit.Mvvm.Messaging;
 using CommunityToolkit.Mvvm.Messaging.Messages;
 using Microsoft.UI.Dispatching;
+using System.ComponentModel;
 
 namespace CliAccountSwitcher.WinUI.ViewModels;
 
@@ -33,6 +34,7 @@ public sealed partial class TaskbarUsageControlViewModel : ObservableObject, IDi
         _dispatcherQueue = dispatcherQueue;
 
         _localizationService.LanguageChanged += OnLocalizationServiceLanguageChanged;
+        _applicationSettings.PropertyChanged += OnApplicationSettingsPropertyChanged;
         WeakReferenceMessenger.Default.Register<ValueChangedMessage<ProviderAccountsChangedMessage>>(this, OnProviderAccountsChangedMessageReceived);
         WeakReferenceMessenger.Default.Register<ValueChangedMessage<CliProviderKind>>(this, OnProviderKindChangedMessageReceived);
         ReloadUsage();
@@ -56,7 +58,7 @@ public sealed partial class TaskbarUsageControlViewModel : ObservableObject, IDi
 
     public string MonthlyUsageAmountText { get; private set; } = "";
 
-    public string MonthlyUsageToolTipText => !IsMonthlyUsage ? null : string.IsNullOrWhiteSpace(MonthlyUsageAmountText) ? PrimaryUsageRemainingPercentageText : MonthlyUsageAmountText;
+    public string MonthlyUsageToolTipText => !IsMonthlyUsage ? null : string.IsNullOrWhiteSpace(MonthlyUsageAmountText) ? PrimaryUsageDisplayPercentageText : MonthlyUsageAmountText;
 
     public string RemainingCreditText { get; private set; } = "";
 
@@ -83,11 +85,19 @@ public sealed partial class TaskbarUsageControlViewModel : ObservableObject, IDi
     [ObservableProperty]
     public partial int SecondaryUsagePacemakerDifferencePercentage { get; set; }
 
-    public string PrimaryUsageRemainingPercentageText => FormatUsagePercentage(HasPrimaryUsagePercentage, PrimaryUsageRemainingPercentage);
+    public int PrimaryUsageDisplayPercentage => HasPrimaryUsagePercentage ? UsagePacemakerHelper.ToDisplayPercentage(PrimaryUsageRemainingPercentage, _applicationSettings.UsageDisplayMode) : 0;
+
+    public int PrimaryUsagePacemakerDisplayPercentage => HasPrimaryUsagePacemaker ? UsagePacemakerHelper.ToDisplayPercentage(PrimaryUsagePacemakerPercentage, _applicationSettings.UsageDisplayMode) : 0;
+
+    public int SecondaryUsageDisplayPercentage => HasSecondaryUsagePercentage ? UsagePacemakerHelper.ToDisplayPercentage(SecondaryUsageRemainingPercentage, _applicationSettings.UsageDisplayMode) : 0;
+
+    public int SecondaryUsagePacemakerDisplayPercentage => HasSecondaryUsagePercentage ? UsagePacemakerHelper.ToDisplayPercentage(SecondaryUsagePacemakerPercentage, _applicationSettings.UsageDisplayMode) : 0;
+
+    public string PrimaryUsageDisplayPercentageText => FormatUsagePercentage(HasPrimaryUsagePercentage, PrimaryUsageDisplayPercentage);
 
     public string PrimaryUsagePacemakerPercentageText => FormatUsageDifferencePercentage(HasPrimaryUsagePercentage, PrimaryUsagePacemakerDifferencePercentage);
 
-    public string SecondaryUsageRemainingPercentageText => FormatUsagePercentage(HasSecondaryUsagePercentage, SecondaryUsageRemainingPercentage);
+    public string SecondaryUsageDisplayPercentageText => FormatUsagePercentage(HasSecondaryUsagePercentage, SecondaryUsageDisplayPercentage);
 
     public string SecondaryUsagePacemakerPercentageText => FormatUsageDifferencePercentage(HasSecondaryUsagePercentage, SecondaryUsagePacemakerDifferencePercentage);
 
@@ -97,13 +107,13 @@ public sealed partial class TaskbarUsageControlViewModel : ObservableObject, IDi
 
     public bool IsPrimaryUsagePacemakerVisible => IsLegacyUsageVisible || HasPrimaryUsagePacemaker;
 
-    public int PrimaryUsageRemainingProgressBarZIndex => UsagePacemakerHelper.GetRemainingProgressBarZIndex(PrimaryUsageRemainingPercentage, PrimaryUsagePacemakerPercentage, PrimaryUsagePacemakerDifferencePercentage);
+    public int PrimaryUsageProgressBarZIndex => UsagePacemakerHelper.GetUsageProgressBarZIndex(PrimaryUsageDisplayPercentage, PrimaryUsagePacemakerDisplayPercentage, PrimaryUsagePacemakerDifferencePercentage, _applicationSettings.UsageDisplayMode);
 
-    public int PrimaryUsagePacemakerProgressBarZIndex => UsagePacemakerHelper.GetPacemakerProgressBarZIndex(PrimaryUsageRemainingPercentage, PrimaryUsagePacemakerPercentage, PrimaryUsagePacemakerDifferencePercentage);
+    public int PrimaryUsagePacemakerProgressBarZIndex => UsagePacemakerHelper.GetPacemakerProgressBarZIndex(PrimaryUsageDisplayPercentage, PrimaryUsagePacemakerDisplayPercentage, PrimaryUsagePacemakerDifferencePercentage, _applicationSettings.UsageDisplayMode);
 
-    public int SecondaryUsageRemainingProgressBarZIndex => UsagePacemakerHelper.GetRemainingProgressBarZIndex(SecondaryUsageRemainingPercentage, SecondaryUsagePacemakerPercentage, SecondaryUsagePacemakerDifferencePercentage);
+    public int SecondaryUsageProgressBarZIndex => UsagePacemakerHelper.GetUsageProgressBarZIndex(SecondaryUsageDisplayPercentage, SecondaryUsagePacemakerDisplayPercentage, SecondaryUsagePacemakerDifferencePercentage, _applicationSettings.UsageDisplayMode);
 
-    public int SecondaryUsagePacemakerProgressBarZIndex => UsagePacemakerHelper.GetPacemakerProgressBarZIndex(SecondaryUsageRemainingPercentage, SecondaryUsagePacemakerPercentage, SecondaryUsagePacemakerDifferencePercentage);
+    public int SecondaryUsagePacemakerProgressBarZIndex => UsagePacemakerHelper.GetPacemakerProgressBarZIndex(SecondaryUsageDisplayPercentage, SecondaryUsagePacemakerDisplayPercentage, SecondaryUsagePacemakerDifferencePercentage, _applicationSettings.UsageDisplayMode);
 
     public string RefreshButtonToolTipText => _localizationService.GetLocalizedString("TaskbarUsageControl_RefreshButtonToolTip");
 
@@ -142,6 +152,7 @@ public sealed partial class TaskbarUsageControlViewModel : ObservableObject, IDi
         if (_disposed) return;
         _disposed = true;
         _localizationService.LanguageChanged -= OnLocalizationServiceLanguageChanged;
+        _applicationSettings.PropertyChanged -= OnApplicationSettingsPropertyChanged;
         WeakReferenceMessenger.Default.Unregister<ValueChangedMessage<ProviderAccountsChangedMessage>>(this);
         WeakReferenceMessenger.Default.Unregister<ValueChangedMessage<CliProviderKind>>(this);
     }
@@ -198,6 +209,12 @@ public sealed partial class TaskbarUsageControlViewModel : ObservableObject, IDi
 
     private void OnProviderKindChangedMessageReceived(object recipient, ValueChangedMessage<CliProviderKind> valueChangedMessage) => QueueReloadUsage();
 
+    private void OnApplicationSettingsPropertyChanged(object _, PropertyChangedEventArgs propertyChangedEventArguments)
+    {
+        if (propertyChangedEventArguments.PropertyName != nameof(ApplicationSettings.UsageDisplayMode)) return;
+        QueueReloadUsage();
+    }
+
     private void OnLocalizationServiceLanguageChanged()
     {
         if (_dispatcherQueue.HasThreadAccess) RefreshLocalizedProperties();
@@ -224,16 +241,20 @@ public sealed partial class TaskbarUsageControlViewModel : ObservableObject, IDi
         OnPropertyChanged(nameof(IsRemainingCreditVisible));
         OnPropertyChanged(nameof(MonthlyUsageAmountText));
         OnPropertyChanged(nameof(MonthlyUsageToolTipText));
-        OnPropertyChanged(nameof(PrimaryUsageRemainingPercentageText));
+        OnPropertyChanged(nameof(PrimaryUsageDisplayPercentage));
+        OnPropertyChanged(nameof(PrimaryUsagePacemakerDisplayPercentage));
+        OnPropertyChanged(nameof(SecondaryUsageDisplayPercentage));
+        OnPropertyChanged(nameof(SecondaryUsagePacemakerDisplayPercentage));
+        OnPropertyChanged(nameof(PrimaryUsageDisplayPercentageText));
         OnPropertyChanged(nameof(PrimaryUsagePacemakerPercentageText));
-        OnPropertyChanged(nameof(SecondaryUsageRemainingPercentageText));
+        OnPropertyChanged(nameof(SecondaryUsageDisplayPercentageText));
         OnPropertyChanged(nameof(SecondaryUsagePacemakerPercentageText));
         OnPropertyChanged(nameof(IsPrimaryUsageBelowPacemaker));
         OnPropertyChanged(nameof(IsSecondaryUsageBelowPacemaker));
         OnPropertyChanged(nameof(IsPrimaryUsagePacemakerVisible));
-        OnPropertyChanged(nameof(PrimaryUsageRemainingProgressBarZIndex));
+        OnPropertyChanged(nameof(PrimaryUsageProgressBarZIndex));
         OnPropertyChanged(nameof(PrimaryUsagePacemakerProgressBarZIndex));
-        OnPropertyChanged(nameof(SecondaryUsageRemainingProgressBarZIndex));
+        OnPropertyChanged(nameof(SecondaryUsageProgressBarZIndex));
         OnPropertyChanged(nameof(SecondaryUsagePacemakerProgressBarZIndex));
     }
 

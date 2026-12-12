@@ -52,7 +52,7 @@ public sealed partial class ActiveAccountQuotaControlViewModel(LocalizationServi
 
     public string ActiveAccountPlanText => DashboardViewModel?.ActiveAccountPlanText ?? "";
 
-    public string ActiveAccountPrimaryUsageRemainingText => DashboardViewModel?.ActiveAccountPrimaryUsageRemainingText ?? "";
+    public string ActiveAccountPrimaryUsageDisplayText => DashboardViewModel?.ActiveAccountPrimaryUsageDisplayText ?? "";
 
     public string ActiveAccountPrimaryUsageLabelText => DashboardViewModel?.IsActiveAccountMonthlyUsdUsage == true ? localizationService.GetLocalizedString("DashboardPage_ActiveMonthlyUsdCreditsLabelText") : DashboardViewModel?.IsActiveAccountMonthlyOnlyUsage == true ? localizationService.GetLocalizedString("DashboardPage_ActiveMonthlyUsageLabelTextBlock.Text") : localizationService.GetLocalizedString("DashboardPage_ActivePrimaryUsageLabelTextBlock.Text");
 
@@ -72,15 +72,15 @@ public sealed partial class ActiveAccountQuotaControlViewModel(LocalizationServi
 
     public string ActiveAccountRemainingCreditDetailText => DashboardViewModel?.ActiveAccountRemainingCreditDetailText ?? "";
 
-    public string ActiveAccountSecondaryUsageRemainingText => DashboardViewModel?.ActiveAccountSecondaryUsageRemainingText ?? "";
+    public string ActiveAccountSecondaryUsageDisplayText => DashboardViewModel?.ActiveAccountSecondaryUsageDisplayText ?? "";
 
-    public int ActiveAccountPrimaryUsageRemainingPercentage => DashboardViewModel?.ActiveAccountPrimaryUsageRemainingPercentage ?? 0;
+    public int ActiveAccountPrimaryUsageDisplayPercentage => DashboardViewModel?.ActiveAccountPrimaryUsageDisplayPercentage ?? 0;
 
-    public int ActiveAccountSecondaryUsageRemainingPercentage => DashboardViewModel?.ActiveAccountSecondaryUsageRemainingPercentage ?? 0;
+    public int ActiveAccountSecondaryUsageDisplayPercentage => DashboardViewModel?.ActiveAccountSecondaryUsageDisplayPercentage ?? 0;
 
-    public int ActiveAccountPrimaryUsagePacemakerPercentage => DashboardViewModel?.ActiveAccountPrimaryUsagePacemakerPercentage ?? 0;
+    public int ActiveAccountPrimaryUsagePacemakerDisplayPercentage => DashboardViewModel?.ActiveAccountPrimaryUsagePacemakerDisplayPercentage ?? 0;
 
-    public int ActiveAccountSecondaryUsagePacemakerPercentage => DashboardViewModel?.ActiveAccountSecondaryUsagePacemakerPercentage ?? 0;
+    public int ActiveAccountSecondaryUsagePacemakerDisplayPercentage => DashboardViewModel?.ActiveAccountSecondaryUsagePacemakerDisplayPercentage ?? 0;
 
     public string ActiveAccountPrimaryUsageResetText => DashboardViewModel?.IsActiveAccountMonthlyUsdUsage == true ? DashboardViewModel.ActiveAccountPrimaryUsageDetailText : FormatUsageReset(DashboardViewModel?.ActiveAccountPrimaryUsageResetAt);
 
@@ -108,13 +108,13 @@ public sealed partial class ActiveAccountQuotaControlViewModel(LocalizationServi
 
     public bool IsActiveAccountSecondaryUsageBelowPacemaker => (DashboardViewModel?.ActiveAccountSecondaryUsagePacemakerDifferencePercentage ?? 0) < 0;
 
-    public int ActiveAccountPrimaryUsageRemainingProgressBarZIndex => UsagePacemakerHelper.GetRemainingProgressBarZIndex(ActiveAccountPrimaryUsageRemainingPercentage, DashboardViewModel?.ActiveAccountPrimaryUsagePacemakerPercentage ?? 0, DashboardViewModel?.ActiveAccountPrimaryUsagePacemakerDifferencePercentage ?? 0);
+    public int ActiveAccountPrimaryUsageProgressBarZIndex => UsagePacemakerHelper.GetUsageProgressBarZIndex(ActiveAccountPrimaryUsageDisplayPercentage, DashboardViewModel?.ActiveAccountPrimaryUsagePacemakerDisplayPercentage ?? 0, DashboardViewModel?.ActiveAccountPrimaryUsagePacemakerDifferencePercentage ?? 0, DashboardViewModel?.UsageDisplayMode ?? UsageDisplayMode.Remaining);
 
-    public int ActiveAccountPrimaryUsagePacemakerProgressBarZIndex => UsagePacemakerHelper.GetPacemakerProgressBarZIndex(ActiveAccountPrimaryUsageRemainingPercentage, DashboardViewModel?.ActiveAccountPrimaryUsagePacemakerPercentage ?? 0, DashboardViewModel?.ActiveAccountPrimaryUsagePacemakerDifferencePercentage ?? 0);
+    public int ActiveAccountPrimaryUsagePacemakerProgressBarZIndex => UsagePacemakerHelper.GetPacemakerProgressBarZIndex(ActiveAccountPrimaryUsageDisplayPercentage, DashboardViewModel?.ActiveAccountPrimaryUsagePacemakerDisplayPercentage ?? 0, DashboardViewModel?.ActiveAccountPrimaryUsagePacemakerDifferencePercentage ?? 0, DashboardViewModel?.UsageDisplayMode ?? UsageDisplayMode.Remaining);
 
-    public int ActiveAccountSecondaryUsageRemainingProgressBarZIndex => UsagePacemakerHelper.GetRemainingProgressBarZIndex(ActiveAccountSecondaryUsageRemainingPercentage, DashboardViewModel?.ActiveAccountSecondaryUsagePacemakerPercentage ?? 0, DashboardViewModel?.ActiveAccountSecondaryUsagePacemakerDifferencePercentage ?? 0);
+    public int ActiveAccountSecondaryUsageProgressBarZIndex => UsagePacemakerHelper.GetUsageProgressBarZIndex(ActiveAccountSecondaryUsageDisplayPercentage, DashboardViewModel?.ActiveAccountSecondaryUsagePacemakerDisplayPercentage ?? 0, DashboardViewModel?.ActiveAccountSecondaryUsagePacemakerDifferencePercentage ?? 0, DashboardViewModel?.UsageDisplayMode ?? UsageDisplayMode.Remaining);
 
-    public int ActiveAccountSecondaryUsagePacemakerProgressBarZIndex => UsagePacemakerHelper.GetPacemakerProgressBarZIndex(ActiveAccountSecondaryUsageRemainingPercentage, DashboardViewModel?.ActiveAccountSecondaryUsagePacemakerPercentage ?? 0, DashboardViewModel?.ActiveAccountSecondaryUsagePacemakerDifferencePercentage ?? 0);
+    public int ActiveAccountSecondaryUsagePacemakerProgressBarZIndex => UsagePacemakerHelper.GetPacemakerProgressBarZIndex(ActiveAccountSecondaryUsageDisplayPercentage, DashboardViewModel?.ActiveAccountSecondaryUsagePacemakerDisplayPercentage ?? 0, DashboardViewModel?.ActiveAccountSecondaryUsagePacemakerDifferencePercentage ?? 0, DashboardViewModel?.UsageDisplayMode ?? UsageDisplayMode.Remaining);
 
     public string ActiveAccountPrimaryUsageAverageRateStatusText => FormatUsageAverageRateStatus(DashboardViewModel?.ActiveAccountPrimaryUsageAverageRateLimitExceededPercentage ?? 0, DashboardViewModel?.ActiveAccountPrimaryUsageAverageRateLimitHeadroomPercentage ?? 0);
 
@@ -155,7 +155,7 @@ public sealed partial class ActiveAccountQuotaControlViewModel(LocalizationServi
         OnPropertyChanged(nameof(ActiveAccountEmailAddressText));
         OnPropertyChanged(nameof(IsActiveAccountEmailAddressVisible));
         OnPropertyChanged(nameof(ActiveAccountPlanText));
-        OnPropertyChanged(nameof(ActiveAccountPrimaryUsageRemainingText));
+        OnPropertyChanged(nameof(ActiveAccountPrimaryUsageDisplayText));
         OnPropertyChanged(nameof(ActiveAccountPrimaryUsageLabelText));
         OnPropertyChanged(nameof(IsActiveAccountLegacyUsage));
         OnPropertyChanged(nameof(IsActiveAccountMonthlyOnlyUsage));
@@ -165,9 +165,9 @@ public sealed partial class ActiveAccountQuotaControlViewModel(LocalizationServi
         OnPropertyChanged(nameof(ActiveAccountRemainingCreditLabelText));
         OnPropertyChanged(nameof(ActiveAccountRemainingCreditText));
         OnPropertyChanged(nameof(ActiveAccountRemainingCreditDetailText));
-        OnPropertyChanged(nameof(ActiveAccountSecondaryUsageRemainingText));
-        OnPropertyChanged(nameof(ActiveAccountPrimaryUsageRemainingPercentage));
-        OnPropertyChanged(nameof(ActiveAccountSecondaryUsageRemainingPercentage));
+        OnPropertyChanged(nameof(ActiveAccountSecondaryUsageDisplayText));
+        OnPropertyChanged(nameof(ActiveAccountPrimaryUsageDisplayPercentage));
+        OnPropertyChanged(nameof(ActiveAccountSecondaryUsageDisplayPercentage));
         OnPropertyChanged(nameof(ActiveAccountPrimaryUsageResetText));
         OnPropertyChanged(nameof(ActiveAccountSecondaryUsageResetText));
         OnPropertyChanged(nameof(ActiveAccountLastUsageRefreshText));
@@ -181,14 +181,14 @@ public sealed partial class ActiveAccountQuotaControlViewModel(LocalizationServi
         OnPropertyChanged(nameof(HasActiveAccountSecondaryUsageAverageRateLimitHeadroom));
         OnPropertyChanged(nameof(IsActiveAccountPrimaryUsageBelowPacemaker));
         OnPropertyChanged(nameof(IsActiveAccountSecondaryUsageBelowPacemaker));
-        OnPropertyChanged(nameof(ActiveAccountPrimaryUsageRemainingProgressBarZIndex));
+        OnPropertyChanged(nameof(ActiveAccountPrimaryUsageProgressBarZIndex));
         OnPropertyChanged(nameof(ActiveAccountPrimaryUsagePacemakerProgressBarZIndex));
-        OnPropertyChanged(nameof(ActiveAccountSecondaryUsageRemainingProgressBarZIndex));
+        OnPropertyChanged(nameof(ActiveAccountSecondaryUsageProgressBarZIndex));
         OnPropertyChanged(nameof(ActiveAccountSecondaryUsagePacemakerProgressBarZIndex));
         OnPropertyChanged(nameof(ActiveAccountPrimaryUsageAverageRateStatusText));
         OnPropertyChanged(nameof(ActiveAccountSecondaryUsageAverageRateStatusText));
-        OnPropertyChanged(nameof(ActiveAccountPrimaryUsagePacemakerPercentage));
-        OnPropertyChanged(nameof(ActiveAccountSecondaryUsagePacemakerPercentage));
+        OnPropertyChanged(nameof(ActiveAccountPrimaryUsagePacemakerDisplayPercentage));
+        OnPropertyChanged(nameof(ActiveAccountSecondaryUsagePacemakerDisplayPercentage));
     }
 
     private string FormatUsageReset(DateTimeOffset? usageResetTime)
