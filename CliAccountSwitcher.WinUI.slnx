@@ -12,4 +12,5 @@
   </Project>
   <Project Path="CliAccountSwitcher.Api/CliAccountSwitcher.Api.csproj" />
   <Project Path="CliAccountSwitcher.Api.Sample/CliAccountSwitcher.Api.Sample.csproj" />
+  <Project Path="CliAccountSwitcher.Api.Tests/CliAccountSwitcher.Api.Tests.csproj" />
 </Solution>

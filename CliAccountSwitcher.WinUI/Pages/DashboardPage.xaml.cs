@@ -52,6 +52,14 @@ public sealed partial class DashboardPage : Page
             };
             await addNeuralwattAccountDialog.ShowAsync();
         }
+        else if (selectedProviderKind == CliProviderKind.Kimi)
+        {
+            var addKimiAccountDialog = new CliAccountSwitcher.WinUI.Dialogs.AddKimiAccountDialog
+            {
+                XamlRoot = XamlRoot
+            };
+            await addKimiAccountDialog.ShowAsync();
+        }
         else if (selectedProviderKind == CliProviderKind.ClaudeDesktop)
         {
             var addClaudeDesktopAccountDialog = new CliAccountSwitcher.WinUI.Dialogs.AddClaudeDesktopAccountDialog

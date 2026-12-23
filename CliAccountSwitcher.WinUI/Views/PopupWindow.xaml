@@ -46,6 +46,7 @@
                         <ComboBoxItem x:Uid="Provider_OllamaComboBoxItem" />
                         <ComboBoxItem x:Uid="Provider_NeuralwattComboBoxItem" />
                         <ComboBoxItem x:Uid="Provider_ClaudeDesktopComboBoxItem" />
+                        <ComboBoxItem x:Uid="Provider_KimiComboBoxItem" />
                     </ComboBox>
                 </StackPanel>
             </Grid>

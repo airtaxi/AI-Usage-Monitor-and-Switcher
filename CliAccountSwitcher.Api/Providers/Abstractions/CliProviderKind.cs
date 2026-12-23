@@ -8,5 +8,6 @@ public enum CliProviderKind
     OpenCodeGo = 4,
     Ollama = 5,
     Neuralwatt = 6,
-    ClaudeDesktop = 7
+    ClaudeDesktop = 7,
+    Kimi = 8
 }

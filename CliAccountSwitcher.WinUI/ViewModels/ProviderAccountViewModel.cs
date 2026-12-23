@@ -56,9 +56,9 @@ public sealed partial class ProviderAccountViewModel(ProviderAccount providerAcc
 
     public string EmailAddress => ProviderAccount.EmailAddress;
 
-    public bool IsEmailAddressVisible => ProviderKind is not (CliProviderKind.Zai or CliProviderKind.OpenCodeGo or CliProviderKind.Neuralwatt);
+    public bool IsEmailAddressVisible => ProviderKind is not (CliProviderKind.Zai or CliProviderKind.OpenCodeGo or CliProviderKind.Neuralwatt or CliProviderKind.Kimi);
 
-    public bool IsMonthlyUsageVisible => ProviderKind == CliProviderKind.OpenCodeGo || ProviderKind == CliProviderKind.Zai && ProviderUsageSnapshot.Monthly.RemainingPercentage >= 0 || HasMonthlyUsdCredits || HasMonthlyOnlyUsage;
+    public bool IsMonthlyUsageVisible => ProviderKind == CliProviderKind.OpenCodeGo || (ProviderKind == CliProviderKind.Zai || ProviderKind == CliProviderKind.Kimi) && ProviderUsageSnapshot.Monthly.RemainingPercentage >= 0 || HasMonthlyUsdCredits || HasMonthlyOnlyUsage;
 
     public string PlanType => ProviderAccount.PlanType;
 
@@ -188,7 +188,7 @@ public sealed partial class ProviderAccountViewModel(ProviderAccount providerAcc
 
     public string SearchText => $"{DisplayName} {EmailAddress} {PlanText} {AccountIdentifier} {ProviderAccount.ProviderAccountIdentifier}";
 
-    public bool CanRename => ProviderKind is CliProviderKind.Codex or CliProviderKind.Zai or CliProviderKind.OpenCodeGo or CliProviderKind.Neuralwatt or CliProviderKind.ClaudeDesktop;
+    public bool CanRename => ProviderKind is CliProviderKind.Codex or CliProviderKind.Zai or CliProviderKind.OpenCodeGo or CliProviderKind.Neuralwatt or CliProviderKind.ClaudeDesktop or CliProviderKind.Kimi;
 
     public void Update(ProviderAccount providerAccount)
     {
