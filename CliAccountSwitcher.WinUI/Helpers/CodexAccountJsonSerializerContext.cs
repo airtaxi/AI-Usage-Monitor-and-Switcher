@@ -1,6 +1,7 @@
 ﻿using CliAccountSwitcher.Api.Providers.Abstractions;
 using CliAccountSwitcher.Api.Providers.Codex.Models.Authentication;
 using CliAccountSwitcher.Api.Providers.Codex.Models.Usage;
+using CliAccountSwitcher.Api.Providers.Kimi.Models.Usage;
 using CliAccountSwitcher.Api.Providers.Neuralwatt.Models.Usage;
 using CliAccountSwitcher.Api.Providers.Ollama.Models.Usage;
 using CliAccountSwitcher.Api.Providers.OpenCodeGo.Models.Usage;
@@ -45,6 +46,11 @@ namespace CliAccountSwitcher.WinUI.Helpers;
 [JsonSerializable(typeof(ClaudeDesktopAccountStoreDocument))]
 [JsonSerializable(typeof(List<ClaudeDesktopAccount>))]
 [JsonSerializable(typeof(ClaudeDesktopAccount))]
+[JsonSerializable(typeof(KimiAccountStoreDocument))]
+[JsonSerializable(typeof(List<KimiAccount>))]
+[JsonSerializable(typeof(KimiAccount))]
+[JsonSerializable(typeof(KimiUsageSnapshot))]
+[JsonSerializable(typeof(KimiUsageWindow))]
 [JsonSerializable(typeof(ProviderUsageSnapshot))]
 [JsonSerializable(typeof(ProviderUsageWindow))]
 public sealed partial class CodexAccountJsonSerializerContext : JsonSerializerContext;

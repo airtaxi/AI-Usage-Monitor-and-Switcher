@@ -91,6 +91,7 @@ public partial class App : Application
         serviceCollection.AddSingleton(sp => new OllamaAccountService(sp.GetRequiredService<ApplicationSettingsService>(), sp.GetRequiredService<ApplicationNotificationService>()));
         serviceCollection.AddSingleton(sp => new NeuralwattAccountService(sp.GetRequiredService<ApplicationSettingsService>(), sp.GetRequiredService<ApplicationNotificationService>()));
         serviceCollection.AddSingleton(sp => new ClaudeDesktopAccountService(sp.GetRequiredService<ApplicationSettingsService>(), sp.GetRequiredService<ApplicationNotificationService>()));
+        serviceCollection.AddSingleton(sp => new KimiAccountService(sp.GetRequiredService<ApplicationSettingsService>(), sp.GetRequiredService<ApplicationNotificationService>()));
         serviceCollection.AddSingleton<IAccountService>(sp => sp.GetRequiredService<CodexAccountService>());
         serviceCollection.AddSingleton<IAccountService>(sp => sp.GetRequiredService<ClaudeAccountService>());
         serviceCollection.AddSingleton<IAccountService>(sp => sp.GetRequiredService<ZaiAccountService>());
@@ -98,6 +99,7 @@ public partial class App : Application
         serviceCollection.AddSingleton<IAccountService>(sp => sp.GetRequiredService<OllamaAccountService>());
         serviceCollection.AddSingleton<IAccountService>(sp => sp.GetRequiredService<NeuralwattAccountService>());
         serviceCollection.AddSingleton<IAccountService>(sp => sp.GetRequiredService<ClaudeDesktopAccountService>());
+        serviceCollection.AddSingleton<IAccountService>(sp => sp.GetRequiredService<KimiAccountService>());
 
         // AccountServiceManager — needs ApplicationSettingsService + all IAccountService implementations
         serviceCollection.AddSingleton(sp => new AccountServiceManager(sp.GetRequiredService<ApplicationSettingsService>(), sp.GetServices<IAccountService>()));

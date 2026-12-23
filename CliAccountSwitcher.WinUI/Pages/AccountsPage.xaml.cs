@@ -80,6 +80,17 @@ public sealed partial class AccountsPage : Page
             return;
         }
 
+        if (ViewModel.SelectedProviderKind == CliProviderKind.Kimi)
+        {
+            var addKimiAccountDialog = new CliAccountSwitcher.WinUI.Dialogs.AddKimiAccountDialog
+            {
+                XamlRoot = XamlRoot
+            };
+            await addKimiAccountDialog.ShowAsync();
+            ViewModel.ReloadAccounts();
+            return;
+        }
+
         if (ViewModel.SelectedProviderKind == CliProviderKind.ClaudeDesktop)
         {
             var addClaudeDesktopAccountDialog = new CliAccountSwitcher.WinUI.Dialogs.AddClaudeDesktopAccountDialog

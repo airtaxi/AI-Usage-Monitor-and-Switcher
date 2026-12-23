@@ -1716,4 +1716,64 @@ Microsoft Store 中有 {0} 个可用更新。</value>
   <data name="ZaiCurrentAccountAddAccountPage_TitleTextBlock.Text" xml:space="preserve">
     <value>从 coding-helper 导入</value>
   </data>
+  <data name="AccountsPage_KimiBackupFileTypeChoice" xml:space="preserve">
+    <value>Kimi 账号备份</value>
+  </data>
+  <data name="AccountsPage_NoAccountsDescriptionTextBlock_Kimi.Text" xml:space="preserve">
+    <value>尚未添加 Kimi 账号。请添加 API 密钥以开始监控用量。</value>
+  </data>
+  <data name="AddKimiAccountDialog.CloseButtonText" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="AddKimiAccountDialog.Title" xml:space="preserve">
+    <value>添加 Kimi 账号</value>
+  </data>
+  <data name="AddKimiAccountDialog_AddButtonTextBlock.Text" xml:space="preserve">
+    <value>添加账号</value>
+  </data>
+  <data name="AddKimiAccountDialog_AliasHeaderTextBlock.Text" xml:space="preserve">
+    <value>自定义别名（可选）</value>
+  </data>
+  <data name="AddKimiAccountDialog_AliasTextBox.PlaceholderText" xml:space="preserve">
+    <value>输入账号别名</value>
+  </data>
+  <data name="AddKimiAccountDialog_ApiKeyHeaderTextBlock.Text" xml:space="preserve">
+    <value>Kimi Code API 密钥</value>
+  </data>
+  <data name="AddKimiAccountDialog_ApiKeyNoticeTextBlock.Text" xml:space="preserve">
+    <value>API 密钥仅保存在本地应用账号数据中，并且仅发送到所选的 Kimi 官方端点。</value>
+  </data>
+  <data name="AddKimiAccountDialog_ApiKeyPasswordBox.PlaceholderText" xml:space="preserve">
+    <value>sk-kimi-...</value>
+  </data>
+  <data name="AddKimiAccountDialog_ChinaRegionComboBoxItem.Content" xml:space="preserve">
+    <value>中国（api.kimi.com）</value>
+  </data>
+  <data name="AddKimiAccountDialog_DescriptionTextBlock.Text" xml:space="preserve">
+    <value>使用 Kimi Code API 密钥添加账号，直接从 Kimi 获取套餐和用量信息。</value>
+  </data>
+  <data name="AddKimiAccountDialog_ErrorInfoBar.Message" xml:space="preserve">
+    <value>请输入有效的 Kimi Code API 密钥后重试。</value>
+  </data>
+  <data name="AddKimiAccountDialog_ErrorInfoBar.Title" xml:space="preserve">
+    <value>无法添加账号</value>
+  </data>
+  <data name="AddKimiAccountDialog_ErrorInfoBar_InvalidApiKeyMessage" xml:space="preserve">
+    <value>Kimi 已拒绝此 API 密钥。请确认密钥有效，并选择正确的服务区域。</value>
+  </data>
+  <data name="AddKimiAccountDialog_ErrorInfoBar_InvalidApiKeyTitle" xml:space="preserve">
+    <value>API 密钥无效</value>
+  </data>
+  <data name="AddKimiAccountDialog_GlobalRegionComboBoxItem.Content" xml:space="preserve">
+    <value>国际（api.kimi.ai）</value>
+  </data>
+  <data name="AddKimiAccountDialog_ServiceRegionHeaderTextBlock.Text" xml:space="preserve">
+    <value>服务区域</value>
+  </data>
+  <data name="Provider_KimiComboBoxItem.Content" xml:space="preserve">
+    <value>Kimi</value>
+  </data>
+  <data name="Provider_KimiDisplayName" xml:space="preserve">
+    <value>Kimi</value>
+  </data>
 </root>

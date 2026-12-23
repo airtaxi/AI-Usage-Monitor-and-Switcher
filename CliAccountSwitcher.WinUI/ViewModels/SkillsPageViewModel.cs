@@ -98,7 +98,7 @@ public sealed partial class SkillsPageViewModel : ObservableObject, IDisposable
 
     public bool IsClaudeDesktopProviderSelected => SelectedProviderKind == CliProviderKind.ClaudeDesktop;
 
-    public bool IsSkillsSupported => SelectedProviderKind is not (CliProviderKind.Zai or CliProviderKind.Ollama or CliProviderKind.Neuralwatt or CliProviderKind.ClaudeDesktop);
+    public bool IsSkillsSupported => SelectedProviderKind is not (CliProviderKind.Zai or CliProviderKind.Ollama or CliProviderKind.Neuralwatt or CliProviderKind.ClaudeDesktop or CliProviderKind.Kimi);
 
     public string BackupSuggestedFileName => $"{SkillService.GetBackupFileNamePrefix(SelectedProviderKind)}-{DateTimeOffset.Now.ToString("yyyyMMdd-HHmmss", CultureInfo.InvariantCulture)}";
     public string BackupFileExtension => SkillsBackupFileExtension;
@@ -351,7 +351,7 @@ public sealed partial class SkillsPageViewModel : ObservableObject, IDisposable
 
     partial void OnSearchTextChanged(string value) => ApplyFilter();
 
-    private string GetProviderDisplayName(CliProviderKind providerKind) => providerKind switch { CliProviderKind.ClaudeCode => _localizationService.GetLocalizedString("Provider_ClaudeCodeDisplayName"), CliProviderKind.Zai => _localizationService.GetLocalizedString("Provider_ZaiDisplayName"), CliProviderKind.OpenCodeGo => _localizationService.GetLocalizedString("Provider_OpenCodeGoDisplayName"), CliProviderKind.Ollama => _localizationService.GetLocalizedString("Provider_OllamaDisplayName"), CliProviderKind.Neuralwatt => _localizationService.GetLocalizedString("Provider_NeuralwattDisplayName"), CliProviderKind.ClaudeDesktop => _localizationService.GetLocalizedString("Provider_ClaudeDesktopDisplayName"), _ => _localizationService.GetLocalizedString("Provider_CodexDisplayName") };
+    private string GetProviderDisplayName(CliProviderKind providerKind) => providerKind switch { CliProviderKind.ClaudeCode => _localizationService.GetLocalizedString("Provider_ClaudeCodeDisplayName"), CliProviderKind.Zai => _localizationService.GetLocalizedString("Provider_ZaiDisplayName"), CliProviderKind.OpenCodeGo => _localizationService.GetLocalizedString("Provider_OpenCodeGoDisplayName"), CliProviderKind.Ollama => _localizationService.GetLocalizedString("Provider_OllamaDisplayName"), CliProviderKind.Neuralwatt => _localizationService.GetLocalizedString("Provider_NeuralwattDisplayName"), CliProviderKind.ClaudeDesktop => _localizationService.GetLocalizedString("Provider_ClaudeDesktopDisplayName"), CliProviderKind.Kimi => _localizationService.GetLocalizedString("Provider_KimiDisplayName"), _ => _localizationService.GetLocalizedString("Provider_CodexDisplayName") };
 
     private static (CliProviderKind providerKind, string directoryName) CreateSkillKey(SkillItem skillItem) => (skillItem.ProviderKind, skillItem.DirectoryName);
 

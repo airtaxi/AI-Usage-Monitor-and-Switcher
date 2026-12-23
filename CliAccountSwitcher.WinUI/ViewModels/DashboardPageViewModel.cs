@@ -182,7 +182,7 @@ public sealed partial class DashboardPageViewModel : ObservableObject, IDisposab
     [ObservableProperty]
     public partial bool HasNoLowUsageAccounts { get; set; } = true;
 
-    public bool IsActiveAccountEmailAddressVisible => _applicationSettings.SelectedProviderKind is not (CliProviderKind.Zai or CliProviderKind.OpenCodeGo or CliProviderKind.Neuralwatt);
+    public bool IsActiveAccountEmailAddressVisible => _applicationSettings.SelectedProviderKind is not (CliProviderKind.Zai or CliProviderKind.OpenCodeGo or CliProviderKind.Neuralwatt or CliProviderKind.Kimi);
 
     public string RefreshAllAccountsLoadingMessage => _localizationService.GetLocalizedString("AccountsPage_RefreshAllAccountsLoadingMessage");
 
@@ -364,7 +364,7 @@ public sealed partial class DashboardPageViewModel : ObservableObject, IDisposab
 
     private int ToDisplayPercentage(int usageRemainingPercentage) => usageRemainingPercentage < 0 ? 0 : UsagePacemakerHelper.ToDisplayPercentage(usageRemainingPercentage, _applicationSettings.UsageDisplayMode);
 
-    private string GetProviderDisplayName(CliProviderKind providerKind) => providerKind switch { CliProviderKind.ClaudeCode => _localizationService.GetLocalizedString("Provider_ClaudeCodeDisplayName"), CliProviderKind.Zai => _localizationService.GetLocalizedString("Provider_ZaiDisplayName"), CliProviderKind.OpenCodeGo => _localizationService.GetLocalizedString("Provider_OpenCodeGoDisplayName"), CliProviderKind.Ollama => _localizationService.GetLocalizedString("Provider_OllamaDisplayName"), CliProviderKind.Neuralwatt => _localizationService.GetLocalizedString("Provider_NeuralwattDisplayName"), CliProviderKind.ClaudeDesktop => _localizationService.GetLocalizedString("Provider_ClaudeDesktopDisplayName"), _ => _localizationService.GetLocalizedString("Provider_CodexDisplayName") };
+    private string GetProviderDisplayName(CliProviderKind providerKind) => providerKind switch { CliProviderKind.ClaudeCode => _localizationService.GetLocalizedString("Provider_ClaudeCodeDisplayName"), CliProviderKind.Zai => _localizationService.GetLocalizedString("Provider_ZaiDisplayName"), CliProviderKind.OpenCodeGo => _localizationService.GetLocalizedString("Provider_OpenCodeGoDisplayName"), CliProviderKind.Ollama => _localizationService.GetLocalizedString("Provider_OllamaDisplayName"), CliProviderKind.Neuralwatt => _localizationService.GetLocalizedString("Provider_NeuralwattDisplayName"), CliProviderKind.ClaudeDesktop => _localizationService.GetLocalizedString("Provider_ClaudeDesktopDisplayName"), CliProviderKind.Kimi => _localizationService.GetLocalizedString("Provider_KimiDisplayName"), _ => _localizationService.GetLocalizedString("Provider_CodexDisplayName") };
 
     private static DateTimeOffset? GetUsageResetAt(ProviderUsageWindow providerUsageWindow)
     {
