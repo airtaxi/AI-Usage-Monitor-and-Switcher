@@ -67,6 +67,7 @@ public sealed partial class AboutPage : Page
             new("H.NotifyIcon.WinUI", "2.4.1", "MIT", "havendv", "https://github.com/HavenDV/H.NotifyIcon"),
             new("Microsoft.Extensions.DependencyInjection", "11.0.1", "MIT", "Microsoft", "https://dot.net/"),
             new("Microsoft.Windows.SDK.BuildTools", "10.0.28000.3231", windowsSoftwareDevelopmentKitLicenseText, "Microsoft", "https://aka.ms/WinSDKProjectURL"),
+            new("Microsoft.Windows.SDK.BuildTools.MSIX", "1.7.261119100", windowsSoftwareDevelopmentKitLicenseText, "Microsoft", "https://aka.ms/WinSDKProjectURL"),
             new("Microsoft.WindowsAppSDK", "2.7.2", windowsAppSoftwareDevelopmentKitLicenseText, "Microsoft", "https://github.com/microsoft/windowsappsdk"),
             new("WinUIEx", "2.10.0", "MIT", "Morten Nielsen - https://xaml.dev", "https://dotmorten.github.io/WinUIEx")
         ];
