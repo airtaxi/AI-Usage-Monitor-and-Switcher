@@ -187,6 +187,7 @@ public sealed class KimiAccountService : AccountServiceBase<KimiAccount>
     {
         var kimiUsageSnapshot = await _kimiUsageClient.GetUsageAsync(kimiAccount.ApiKey, kimiAccount.PreferChinaEndpoint, cancellationToken);
         if (kimiUsageSnapshot.UsedChinaEndpoint && !kimiAccount.PreferChinaEndpoint) kimiAccount.PreferChinaEndpoint = true;
+        if (string.IsNullOrWhiteSpace(kimiUsageSnapshot.PlanLevel)) kimiUsageSnapshot.PlanLevel = kimiAccount.PlanType;
         kimiAccount.LastKimiUsageSnapshot = kimiUsageSnapshot;
         kimiAccount.LastUsageRefreshTime = DateTimeOffset.UtcNow;
         kimiAccount.MarkAsValid();

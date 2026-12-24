@@ -62,8 +62,7 @@ public sealed class KimiUsageClient(HttpClient httpClient)
 
             var responseText = await httpResponseMessage.Content.ReadAsStringAsync(cancellationToken);
             using var jsonDocument = JsonDocument.Parse(responseText);
-            if (!TryGetAnyProperty(jsonDocument.RootElement, out var userLevelName, "user_level_name", "userLevelName")) return "";
-            return NormalizePlanName(userLevelName.GetString() ?? "");
+            return NormalizePlanName(ReadStringProperty(jsonDocument.RootElement, "user_level_name", "userLevelName"));
         }
         catch (Exception exception) when (exception is HttpRequestException or InvalidDataException or JsonException) { return ""; }
         catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested) { return ""; }
@@ -110,22 +109,22 @@ public sealed class KimiUsageClient(HttpClient httpClient)
     private static JsonElement UnwrapPayload(JsonElement payload)
     {
         if (!TryGetAnyProperty(payload, out var data, "data") || data.ValueKind != JsonValueKind.Object) return payload;
-        if (TryGetAnyProperty(data, out var kind, "kind") && string.Equals(kind.GetString(), "error", StringComparison.OrdinalIgnoreCase)) ThrowEnvelopeError(data);
+        if (string.Equals(ReadStringProperty(data, "kind"), "error", StringComparison.OrdinalIgnoreCase)) ThrowEnvelopeError(data);
         return TryGetAnyProperty(data, out var quota, "quota") && quota.ValueKind == JsonValueKind.Object ? quota : data;
     }
 
     private static void ThrowEnvelopeError(JsonElement data)
     {
-        var statusCode = TryGetAnyProperty(data, out var status, "status") && status.TryGetInt32(out var parsedStatusCode) ? parsedStatusCode : 0;
-        var message = TryGetAnyProperty(data, out var messageElement, "message") ? messageElement.GetString() : "";
+        var statusCode = ReadDecimalProperty(data, "status");
+        var message = ReadStringProperty(data, "message");
         if (statusCode is 401 or 403) throw new KimiAuthExpiredException("The Kimi API key has been rejected.");
         throw new InvalidDataException(string.IsNullOrWhiteSpace(message) ? "Kimi could not retrieve usage for this account." : message);
     }
 
     private static string ReadPlanLevel(JsonElement payload)
     {
-        if (!TryGetAnyProperty(payload, out var user, "user") || !TryGetAnyProperty(user, out var membership, "membership") || !TryGetAnyProperty(membership, out var level, "level")) return "";
-        return NormalizePlanName(level.GetString() ?? "");
+        if (!TryGetAnyProperty(payload, out var user, "user") || !TryGetAnyProperty(user, out var membership, "membership")) return "";
+        return NormalizePlanName(ReadStringProperty(membership, "level"));
     }
 
     private static string NormalizePlanName(string planLevel)
@@ -148,7 +147,7 @@ public sealed class KimiUsageClient(HttpClient httpClient)
     private static bool IsFiveHourWindow(JsonElement window)
     {
         var duration = ReadDecimalProperty(window, "duration");
-        var timeUnit = TryGetAnyProperty(window, out var timeUnitElement, "timeUnit") ? timeUnitElement.GetString() ?? "" : "";
+        var timeUnit = ReadStringProperty(window, "timeUnit");
         return duration == 300 && timeUnit.Contains("MINUTE", StringComparison.OrdinalIgnoreCase) || duration == 5 && timeUnit.Contains("HOUR", StringComparison.OrdinalIgnoreCase);
     }
 
@@ -198,6 +197,8 @@ public sealed class KimiUsageClient(HttpClient httpClient)
 
         return null;
     }
+
+    private static string ReadStringProperty(JsonElement element, params string[] propertyNames) => TryGetAnyProperty(element, out var value, propertyNames) && value.ValueKind == JsonValueKind.String ? value.GetString() ?? "" : "";
 
     private static decimal? ReadDecimalProperty(JsonElement element, params string[] propertyNames)
     {

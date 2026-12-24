@@ -253,6 +253,9 @@
   <data name="AccountsPage_ImportBackupTextBlock.Text" xml:space="preserve">
     <value>バックアップをインポート</value>
   </data>
+  <data name="AccountsPage_KimiBackupFileTypeChoice" xml:space="preserve">
+    <value>Kimi アカウント バックアップ</value>
+  </data>
   <data name="AccountsPage_NeuralwattBackupFileTypeChoice" xml:space="preserve">
     <value>Neuralwatt バックアップ (.nwb)</value>
   </data>
@@ -264,6 +267,9 @@
   </data>
   <data name="AccountsPage_NoAccountsDescriptionTextBlock_Codex.Text" xml:space="preserve">
     <value>アカウント追加ボタンから Codex にログインするか、認証ファイルを読み込んでください。</value>
+  </data>
+  <data name="AccountsPage_NoAccountsDescriptionTextBlock_Kimi.Text" xml:space="preserve">
+    <value>Kimi アカウントが追加されていません。API キーを追加して使用量の監視を開始してください。</value>
   </data>
   <data name="AccountsPage_NoAccountsDescriptionTextBlock_Neuralwatt.Text" xml:space="preserve">
     <value>アカウント追加から Neuralwatt API キーを追加してください。</value>
@@ -465,6 +471,54 @@
   </data>
   <data name="AddClaudeDesktopAccountDialog_ReadOnlyNoticeTextBlock.Text" xml:space="preserve">
     <value>インポートしたアカウントは読み取り専用です。切り替えはこのアプリが監視するアカウントを変更するだけで、Claude Desktop にサインインしているアカウントは変更されません。</value>
+  </data>
+  <data name="AddKimiAccountDialog.CloseButtonText" xml:space="preserve">
+    <value>閉じる</value>
+  </data>
+  <data name="AddKimiAccountDialog.Title" xml:space="preserve">
+    <value>Kimi アカウントを追加</value>
+  </data>
+  <data name="AddKimiAccountDialog_AddButtonTextBlock.Text" xml:space="preserve">
+    <value>アカウントを追加</value>
+  </data>
+  <data name="AddKimiAccountDialog_AliasHeaderTextBlock.Text" xml:space="preserve">
+    <value>カスタム別名（任意）</value>
+  </data>
+  <data name="AddKimiAccountDialog_AliasTextBox.PlaceholderText" xml:space="preserve">
+    <value>アカウントの別名を入力</value>
+  </data>
+  <data name="AddKimiAccountDialog_ApiKeyHeaderTextBlock.Text" xml:space="preserve">
+    <value>Kimi Code API キー</value>
+  </data>
+  <data name="AddKimiAccountDialog_ApiKeyNoticeTextBlock.Text" xml:space="preserve">
+    <value>API キーはアプリのローカル アカウント データにのみ保存され、Kimi 公式エンドポイントにのみ送信されます。グローバル エンドポイントがキーを拒否した場合は、中国エンドポイント（api.kimi.com）でも確認します。</value>
+  </data>
+  <data name="AddKimiAccountDialog_ApiKeyPasswordBox.PlaceholderText" xml:space="preserve">
+    <value>sk-kimi-...</value>
+  </data>
+  <data name="AddKimiAccountDialog_ChinaRegionComboBoxItem.Content" xml:space="preserve">
+    <value>中国（api.kimi.com）</value>
+  </data>
+  <data name="AddKimiAccountDialog_DescriptionTextBlock.Text" xml:space="preserve">
+    <value>Kimi Code API キーでアカウントを追加し、プランと使用量の情報を Kimi から直接取得します。</value>
+  </data>
+  <data name="AddKimiAccountDialog_ErrorInfoBar.Message" xml:space="preserve">
+    <value>有効な Kimi Code API キーを入力して再試行してください。</value>
+  </data>
+  <data name="AddKimiAccountDialog_ErrorInfoBar.Title" xml:space="preserve">
+    <value>アカウントを追加できません</value>
+  </data>
+  <data name="AddKimiAccountDialog_ErrorInfoBar_InvalidApiKeyMessage" xml:space="preserve">
+    <value>Kimi がこの API キーを拒否しました。キーが有効であることを確認し、正しいサービス リージョンを選択してください。</value>
+  </data>
+  <data name="AddKimiAccountDialog_ErrorInfoBar_InvalidApiKeyTitle" xml:space="preserve">
+    <value>無効な API キー</value>
+  </data>
+  <data name="AddKimiAccountDialog_GlobalRegionComboBoxItem.Content" xml:space="preserve">
+    <value>グローバル（api.kimi.ai）</value>
+  </data>
+  <data name="AddKimiAccountDialog_ServiceRegionHeaderTextBlock.Text" xml:space="preserve">
+    <value>サービス リージョン</value>
   </data>
   <data name="AddNeuralwattAccountDialog.CloseButtonText" xml:space="preserve">
     <value>閉じる</value>
@@ -1099,6 +1153,12 @@
   <data name="Provider_CodexDisplayName" xml:space="preserve">
     <value>Codex</value>
   </data>
+  <data name="Provider_KimiComboBoxItem.Content" xml:space="preserve">
+    <value>Kimi</value>
+  </data>
+  <data name="Provider_KimiDisplayName" xml:space="preserve">
+    <value>Kimi</value>
+  </data>
   <data name="Provider_NeuralwattComboBoxItem.Content" xml:space="preserve">
     <value>Neuralwatt (読み取り専用)</value>
   </data>
@@ -1569,6 +1629,12 @@ Microsoft Store に {0} 件の更新があります。</value>
   <data name="SkillsPage_ImportBackupTextBlock.Text" xml:space="preserve">
     <value>バックアップをインポート</value>
   </data>
+  <data name="SkillsPage_KimiUnsupportedDescriptionTextBlock.Text" xml:space="preserve">
+    <value>Kimi は読み取り専用プロバイダーであり、ローカルスキルファイルを管理しません。スキルを管理するには Codex、Claude Code、または OpenCode Go に切り替えてください。</value>
+  </data>
+  <data name="SkillsPage_KimiUnsupportedTitleTextBlock.Text" xml:space="preserve">
+    <value>スキルはサポートされていません</value>
+  </data>
   <data name="SkillsPage_ModifiedHeaderTextBlock.Text" xml:space="preserve">
     <value>更新日</value>
   </data>
@@ -1715,65 +1781,5 @@ Microsoft Store に {0} 件の更新があります。</value>
   </data>
   <data name="ZaiCurrentAccountAddAccountPage_TitleTextBlock.Text" xml:space="preserve">
     <value>coding-helper からインポート</value>
-  </data>
-  <data name="AccountsPage_KimiBackupFileTypeChoice" xml:space="preserve">
-    <value>Kimi アカウント バックアップ</value>
-  </data>
-  <data name="AccountsPage_NoAccountsDescriptionTextBlock_Kimi.Text" xml:space="preserve">
-    <value>Kimi アカウントが追加されていません。API キーを追加して使用量の監視を開始してください。</value>
-  </data>
-  <data name="AddKimiAccountDialog.CloseButtonText" xml:space="preserve">
-    <value>閉じる</value>
-  </data>
-  <data name="AddKimiAccountDialog.Title" xml:space="preserve">
-    <value>Kimi アカウントを追加</value>
-  </data>
-  <data name="AddKimiAccountDialog_AddButtonTextBlock.Text" xml:space="preserve">
-    <value>アカウントを追加</value>
-  </data>
-  <data name="AddKimiAccountDialog_AliasHeaderTextBlock.Text" xml:space="preserve">
-    <value>カスタム別名（任意）</value>
-  </data>
-  <data name="AddKimiAccountDialog_AliasTextBox.PlaceholderText" xml:space="preserve">
-    <value>アカウントの別名を入力</value>
-  </data>
-  <data name="AddKimiAccountDialog_ApiKeyHeaderTextBlock.Text" xml:space="preserve">
-    <value>Kimi Code API キー</value>
-  </data>
-  <data name="AddKimiAccountDialog_ApiKeyNoticeTextBlock.Text" xml:space="preserve">
-    <value>API キーはアプリのローカル アカウント データにのみ保存され、選択した Kimi 公式エンドポイントにのみ送信されます。</value>
-  </data>
-  <data name="AddKimiAccountDialog_ApiKeyPasswordBox.PlaceholderText" xml:space="preserve">
-    <value>sk-kimi-...</value>
-  </data>
-  <data name="AddKimiAccountDialog_ChinaRegionComboBoxItem.Content" xml:space="preserve">
-    <value>中国（api.kimi.com）</value>
-  </data>
-  <data name="AddKimiAccountDialog_DescriptionTextBlock.Text" xml:space="preserve">
-    <value>Kimi Code API キーでアカウントを追加し、プランと使用量の情報を Kimi から直接取得します。</value>
-  </data>
-  <data name="AddKimiAccountDialog_ErrorInfoBar.Message" xml:space="preserve">
-    <value>有効な Kimi Code API キーを入力して再試行してください。</value>
-  </data>
-  <data name="AddKimiAccountDialog_ErrorInfoBar.Title" xml:space="preserve">
-    <value>アカウントを追加できません</value>
-  </data>
-  <data name="AddKimiAccountDialog_ErrorInfoBar_InvalidApiKeyMessage" xml:space="preserve">
-    <value>Kimi がこの API キーを拒否しました。キーが有効であることを確認し、正しいサービス リージョンを選択してください。</value>
-  </data>
-  <data name="AddKimiAccountDialog_ErrorInfoBar_InvalidApiKeyTitle" xml:space="preserve">
-    <value>無効な API キー</value>
-  </data>
-  <data name="AddKimiAccountDialog_GlobalRegionComboBoxItem.Content" xml:space="preserve">
-    <value>グローバル（api.kimi.ai）</value>
-  </data>
-  <data name="AddKimiAccountDialog_ServiceRegionHeaderTextBlock.Text" xml:space="preserve">
-    <value>サービス リージョン</value>
-  </data>
-  <data name="Provider_KimiComboBoxItem.Content" xml:space="preserve">
-    <value>Kimi</value>
-  </data>
-  <data name="Provider_KimiDisplayName" xml:space="preserve">
-    <value>Kimi</value>
   </data>
 </root>

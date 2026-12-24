@@ -48,6 +48,7 @@ public sealed partial class SkillsPageViewModel : ObservableObject, IDisposable
     [NotifyPropertyChangedFor(nameof(IsOllamaProviderSelected))]
     [NotifyPropertyChangedFor(nameof(IsNeuralwattProviderSelected))]
     [NotifyPropertyChangedFor(nameof(IsClaudeDesktopProviderSelected))]
+    [NotifyPropertyChangedFor(nameof(IsKimiProviderSelected))]
     [NotifyPropertyChangedFor(nameof(IsSkillsSupported))]
     [NotifyPropertyChangedFor(nameof(DescriptionText))]
     public partial CliProviderKind SelectedProviderKind { get; set; } = CliProviderKind.Codex;
@@ -97,6 +98,8 @@ public sealed partial class SkillsPageViewModel : ObservableObject, IDisposable
     public bool IsNeuralwattProviderSelected => SelectedProviderKind == CliProviderKind.Neuralwatt;
 
     public bool IsClaudeDesktopProviderSelected => SelectedProviderKind == CliProviderKind.ClaudeDesktop;
+
+    public bool IsKimiProviderSelected => SelectedProviderKind == CliProviderKind.Kimi;
 
     public bool IsSkillsSupported => SelectedProviderKind is not (CliProviderKind.Zai or CliProviderKind.Ollama or CliProviderKind.Neuralwatt or CliProviderKind.ClaudeDesktop or CliProviderKind.Kimi);
 

@@ -75,6 +75,34 @@ public sealed class KimiUsageClientTests
     }
 
     [Fact]
+    public async Task GetUsageAsyncKeepsUsageWhenPlanValuesAreNotStrings()
+    {
+        var handler = new StubHttpMessageHandler(request => request.RequestUri?.AbsolutePath.EndsWith("/me", StringComparison.Ordinal) == true ? CreateJsonResponse("""{ "user_level_name": 27 }""") : CreateJsonResponse("""
+                {
+                  "user": { "membership": { "level": 27 } },
+                  "usage": { "limit": "100", "used": "10", "remaining": "90", "resetTime": "2099-01-08T00:00:00Z" }
+                }
+                """));
+        using var httpClient = new HttpClient(handler);
+        var client = new KimiUsageClient(httpClient);
+
+        var snapshot = await client.GetUsageAsync("sk-kimi-test", true);
+
+        Assert.Equal("", snapshot.PlanLevel);
+        Assert.Equal(10, snapshot.SevenDay.UsedPercentage);
+    }
+
+    [Fact]
+    public async Task GetUsageAsyncThrowsAuthenticationExceptionWhenEnvelopeStatusIsString()
+    {
+        var handler = new StubHttpMessageHandler(_ => CreateJsonResponse("""{ "data": { "kind": "error", "status": "401" } }"""));
+        using var httpClient = new HttpClient(handler);
+        var client = new KimiUsageClient(httpClient);
+
+        await Assert.ThrowsAsync<KimiAuthExpiredException>(() => client.GetUsageAsync("sk-kimi-test", true));
+    }
+
+    [Fact]
     public async Task GetUsageAsyncParsesEnvelopeAndMonthlyRatioResponse()
     {
         var handler = new StubHttpMessageHandler(_ => CreateJsonResponse("""

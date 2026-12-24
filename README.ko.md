@@ -23,7 +23,7 @@ AI Usage Monitor & Switcher는 AI 코딩 도구에서 활성화된 계정의 사
 - 지원되는 계정의 플랜과 잔여 사용량 정보를 확인합니다.
 - Windows 작업 표시줄에서 활성 계정 사용량을 실시간으로 조회하고 새로 고칩니다.
 - 페이스메이커 지표로 현재 사용 페이스가 리셋 주기 안에서 여유로운지, 너무 빠른지 비교합니다.
-- 하나의 Windows 앱에서 Codex, Claude Code, Z.ai, OpenCode Go, Ollama, Neuralwatt 계정을 함께 관리합니다.
+- 하나의 Windows 앱에서 Codex, Claude Code, Z.ai, OpenCode Go, Ollama, Neuralwatt, Kimi 계정을 함께 관리합니다.
 - 전체 창을 열지 않고 트레이 아이콘을 눌러 활성 계정의 남은 사용량을 빠르게 확인합니다.
 - 계정 사용량을 새로 고치고 만료된 계정을 감지합니다.
 - 저장된 계정을 백업하고 복원합니다.

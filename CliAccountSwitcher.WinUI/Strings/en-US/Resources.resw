@@ -253,6 +253,9 @@
   <data name="AccountsPage_ImportBackupTextBlock.Text" xml:space="preserve">
     <value>Import Backup</value>
   </data>
+  <data name="AccountsPage_KimiBackupFileTypeChoice" xml:space="preserve">
+    <value>Kimi Account Backup</value>
+  </data>
   <data name="AccountsPage_NeuralwattBackupFileTypeChoice" xml:space="preserve">
     <value>Neuralwatt Backup (.nwb)</value>
   </data>
@@ -264,6 +267,9 @@
   </data>
   <data name="AccountsPage_NoAccountsDescriptionTextBlock_Codex.Text" xml:space="preserve">
     <value>Use Add Account to sign in to Codex or load an auth file.</value>
+  </data>
+  <data name="AccountsPage_NoAccountsDescriptionTextBlock_Kimi.Text" xml:space="preserve">
+    <value>No Kimi accounts have been added. Add an API key to start monitoring usage.</value>
   </data>
   <data name="AccountsPage_NoAccountsDescriptionTextBlock_Neuralwatt.Text" xml:space="preserve">
     <value>Use Add Account to add a Neuralwatt API key.</value>
@@ -465,6 +471,54 @@
   </data>
   <data name="AddClaudeDesktopAccountDialog_ReadOnlyNoticeTextBlock.Text" xml:space="preserve">
     <value>Imported accounts are read-only. Switching changes which account this app monitors, not the account signed in to Claude Desktop.</value>
+  </data>
+  <data name="AddKimiAccountDialog.CloseButtonText" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="AddKimiAccountDialog.Title" xml:space="preserve">
+    <value>Add Kimi Account</value>
+  </data>
+  <data name="AddKimiAccountDialog_AddButtonTextBlock.Text" xml:space="preserve">
+    <value>Add Account</value>
+  </data>
+  <data name="AddKimiAccountDialog_AliasHeaderTextBlock.Text" xml:space="preserve">
+    <value>Custom alias (optional)</value>
+  </data>
+  <data name="AddKimiAccountDialog_AliasTextBox.PlaceholderText" xml:space="preserve">
+    <value>Enter an account alias</value>
+  </data>
+  <data name="AddKimiAccountDialog_ApiKeyHeaderTextBlock.Text" xml:space="preserve">
+    <value>Kimi Code API key</value>
+  </data>
+  <data name="AddKimiAccountDialog_ApiKeyNoticeTextBlock.Text" xml:space="preserve">
+    <value>Your API key is stored only in the app's local account data and is sent only to official Kimi endpoints. If the global endpoint rejects the key, the China endpoint (api.kimi.com) is also tried.</value>
+  </data>
+  <data name="AddKimiAccountDialog_ApiKeyPasswordBox.PlaceholderText" xml:space="preserve">
+    <value>sk-kimi-...</value>
+  </data>
+  <data name="AddKimiAccountDialog_ChinaRegionComboBoxItem.Content" xml:space="preserve">
+    <value>China (api.kimi.com)</value>
+  </data>
+  <data name="AddKimiAccountDialog_DescriptionTextBlock.Text" xml:space="preserve">
+    <value>Add a Kimi Code account with its API key to retrieve plan and usage information directly from Kimi.</value>
+  </data>
+  <data name="AddKimiAccountDialog_ErrorInfoBar.Message" xml:space="preserve">
+    <value>Enter a valid Kimi Code API key and try again.</value>
+  </data>
+  <data name="AddKimiAccountDialog_ErrorInfoBar.Title" xml:space="preserve">
+    <value>Unable to add account</value>
+  </data>
+  <data name="AddKimiAccountDialog_ErrorInfoBar_InvalidApiKeyMessage" xml:space="preserve">
+    <value>Kimi rejected this API key. Check that it is valid and select the correct service region.</value>
+  </data>
+  <data name="AddKimiAccountDialog_ErrorInfoBar_InvalidApiKeyTitle" xml:space="preserve">
+    <value>Invalid API key</value>
+  </data>
+  <data name="AddKimiAccountDialog_GlobalRegionComboBoxItem.Content" xml:space="preserve">
+    <value>Global (api.kimi.ai)</value>
+  </data>
+  <data name="AddKimiAccountDialog_ServiceRegionHeaderTextBlock.Text" xml:space="preserve">
+    <value>Service region</value>
   </data>
   <data name="AddNeuralwattAccountDialog.CloseButtonText" xml:space="preserve">
     <value>Close</value>
@@ -1099,6 +1153,12 @@
   <data name="Provider_CodexDisplayName" xml:space="preserve">
     <value>Codex</value>
   </data>
+  <data name="Provider_KimiComboBoxItem.Content" xml:space="preserve">
+    <value>Kimi</value>
+  </data>
+  <data name="Provider_KimiDisplayName" xml:space="preserve">
+    <value>Kimi</value>
+  </data>
   <data name="Provider_NeuralwattComboBoxItem.Content" xml:space="preserve">
     <value>Neuralwatt (Read-only)</value>
   </data>
@@ -1569,6 +1629,12 @@ The installed app is already up to date.</value>
   <data name="SkillsPage_ImportBackupTextBlock.Text" xml:space="preserve">
     <value>Import Backup</value>
   </data>
+  <data name="SkillsPage_KimiUnsupportedDescriptionTextBlock.Text" xml:space="preserve">
+    <value>Kimi is a read-only provider that does not manage local skill files. Switch to Codex, Claude Code, or OpenCode Go to manage skills.</value>
+  </data>
+  <data name="SkillsPage_KimiUnsupportedTitleTextBlock.Text" xml:space="preserve">
+    <value>Skills are not supported</value>
+  </data>
   <data name="SkillsPage_ModifiedHeaderTextBlock.Text" xml:space="preserve">
     <value>Modified</value>
   </data>
@@ -1715,65 +1781,5 @@ The installed app is already up to date.</value>
   </data>
   <data name="ZaiCurrentAccountAddAccountPage_TitleTextBlock.Text" xml:space="preserve">
     <value>Import from coding-helper</value>
-  </data>
-  <data name="AccountsPage_KimiBackupFileTypeChoice" xml:space="preserve">
-    <value>Kimi Account Backup</value>
-  </data>
-  <data name="AccountsPage_NoAccountsDescriptionTextBlock_Kimi.Text" xml:space="preserve">
-    <value>No Kimi accounts have been added. Add an API key to start monitoring usage.</value>
-  </data>
-  <data name="AddKimiAccountDialog.CloseButtonText" xml:space="preserve">
-    <value>Close</value>
-  </data>
-  <data name="AddKimiAccountDialog.Title" xml:space="preserve">
-    <value>Add Kimi Account</value>
-  </data>
-  <data name="AddKimiAccountDialog_AddButtonTextBlock.Text" xml:space="preserve">
-    <value>Add Account</value>
-  </data>
-  <data name="AddKimiAccountDialog_AliasHeaderTextBlock.Text" xml:space="preserve">
-    <value>Custom alias (optional)</value>
-  </data>
-  <data name="AddKimiAccountDialog_AliasTextBox.PlaceholderText" xml:space="preserve">
-    <value>Enter an account alias</value>
-  </data>
-  <data name="AddKimiAccountDialog_ApiKeyHeaderTextBlock.Text" xml:space="preserve">
-    <value>Kimi Code API key</value>
-  </data>
-  <data name="AddKimiAccountDialog_ApiKeyNoticeTextBlock.Text" xml:space="preserve">
-    <value>Your API key is stored only in the app's local account data and is sent only to the selected official Kimi endpoint.</value>
-  </data>
-  <data name="AddKimiAccountDialog_ApiKeyPasswordBox.PlaceholderText" xml:space="preserve">
-    <value>sk-kimi-...</value>
-  </data>
-  <data name="AddKimiAccountDialog_ChinaRegionComboBoxItem.Content" xml:space="preserve">
-    <value>China (api.kimi.com)</value>
-  </data>
-  <data name="AddKimiAccountDialog_DescriptionTextBlock.Text" xml:space="preserve">
-    <value>Add a Kimi Code account with its API key to retrieve plan and usage information directly from Kimi.</value>
-  </data>
-  <data name="AddKimiAccountDialog_ErrorInfoBar.Message" xml:space="preserve">
-    <value>Enter a valid Kimi Code API key and try again.</value>
-  </data>
-  <data name="AddKimiAccountDialog_ErrorInfoBar.Title" xml:space="preserve">
-    <value>Unable to add account</value>
-  </data>
-  <data name="AddKimiAccountDialog_ErrorInfoBar_InvalidApiKeyMessage" xml:space="preserve">
-    <value>Kimi rejected this API key. Check that it is valid and select the correct service region.</value>
-  </data>
-  <data name="AddKimiAccountDialog_ErrorInfoBar_InvalidApiKeyTitle" xml:space="preserve">
-    <value>Invalid API key</value>
-  </data>
-  <data name="AddKimiAccountDialog_GlobalRegionComboBoxItem.Content" xml:space="preserve">
-    <value>Global (api.kimi.ai)</value>
-  </data>
-  <data name="AddKimiAccountDialog_ServiceRegionHeaderTextBlock.Text" xml:space="preserve">
-    <value>Service region</value>
-  </data>
-  <data name="Provider_KimiComboBoxItem.Content" xml:space="preserve">
-    <value>Kimi</value>
-  </data>
-  <data name="Provider_KimiDisplayName" xml:space="preserve">
-    <value>Kimi</value>
   </data>
 </root>
