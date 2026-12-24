@@ -1,4 +1,4 @@
-﻿using CliAccountSwitcher.WinUI.Helpers;
+using CliAccountSwitcher.WinUI.Helpers;
 using CliAccountSwitcher.WinUI.Managers;
 using CliAccountSwitcher.WinUI.Messages;
 using CliAccountSwitcher.WinUI.Models;
@@ -330,7 +330,10 @@ public partial class App : Application
 
     private static void OnCurrentDomainUnhandledException(object sender, System.UnhandledExceptionEventArgs unhandledExceptionEventArguments)
     {
-        if (unhandledExceptionEventArguments.ExceptionObject is Exception exception) WriteException("AppDomain.CurrentDomain.UnhandledException", exception);
+        if (unhandledExceptionEventArguments.ExceptionObject is Exception exception)
+        {
+            WriteException("AppDomain.CurrentDomain.UnhandledException", exception);
+        }
     }
 
     private static void OnTaskSchedulerUnobservedTaskException(object sender, UnobservedTaskExceptionEventArgs unobservedTaskExceptionEventArguments)

@@ -214,7 +214,10 @@ public sealed class KimiUsageClient(HttpClient httpClient)
         {
             foreach (var propertyName in propertyNames)
             {
-                if (element.TryGetProperty(propertyName, out value)) return true;
+                if (element.TryGetProperty(propertyName, out value))
+                {
+                    return true;
+                }
             }
         }
 

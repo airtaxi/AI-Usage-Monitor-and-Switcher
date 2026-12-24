@@ -25,7 +25,10 @@ public sealed class ApplicationThemeService(ElementTheme initialTheme)
 
     public void ApplyThemeToWindow(Window window)
     {
-        if (window.Content is FrameworkElement frameworkElement) ApplyThemeToElement(frameworkElement);
+        if (window.Content is FrameworkElement frameworkElement)
+        {
+            ApplyThemeToElement(frameworkElement);
+        }
     }
 
     public void RegisterThemeTarget(FrameworkElement frameworkElement)

@@ -8,6 +8,8 @@ namespace CliAccountSwitcher.Api.Tests.Providers.Kimi;
 
 public sealed class KimiUsageClientTests
 {
+    private const string WeeklyUsageResponseText = """{ "usage": { "limit": "100", "used": "10", "remaining": "90", "resetTime": "2099-01-08T00:00:00Z" } }""";
+
     [Fact]
     public async Task GetUsageAsyncParsesLegacyQuotaResponse()
     {
@@ -41,11 +43,7 @@ public sealed class KimiUsageClientTests
     [Fact]
     public async Task GetUsageAsyncReadsPlanNameFromMeEndpoint()
     {
-        var handler = new StubHttpMessageHandler(request => request.RequestUri?.AbsolutePath.EndsWith("/me", StringComparison.Ordinal) == true
-            ? CreateJsonResponse("""{ "user_level": 27, "user_level_name": "Allegro" }""")
-            : CreateJsonResponse("""
-                { "usage": { "limit": "100", "used": "10", "remaining": "90", "resetTime": "2099-01-08T00:00:00Z" } }
-                """));
+        var handler = new StubHttpMessageHandler(request => request.RequestUri?.AbsolutePath.EndsWith("/me", StringComparison.Ordinal) == true ? CreateJsonResponse("""{ "user_level": 27, "user_level_name": "Allegro" }""") : CreateJsonResponse(WeeklyUsageResponseText));
         using var httpClient = new HttpClient(handler);
         var client = new KimiUsageClient(httpClient);
 
@@ -59,11 +57,7 @@ public sealed class KimiUsageClientTests
     [Fact]
     public async Task GetUsageAsyncKeepsUsageWhenPlanEndpointFails()
     {
-        var handler = new StubHttpMessageHandler(request => request.RequestUri?.AbsolutePath.EndsWith("/me", StringComparison.Ordinal) == true
-            ? new HttpResponseMessage(HttpStatusCode.Forbidden)
-            : CreateJsonResponse("""
-                { "usage": { "limit": "100", "used": "10", "remaining": "90", "resetTime": "2099-01-08T00:00:00Z" } }
-                """));
+        var handler = new StubHttpMessageHandler(request => request.RequestUri?.AbsolutePath.EndsWith("/me", StringComparison.Ordinal) == true ? new HttpResponseMessage(HttpStatusCode.Forbidden) : CreateJsonResponse(WeeklyUsageResponseText));
         using var httpClient = new HttpClient(handler);
         var client = new KimiUsageClient(httpClient);
 
@@ -77,12 +71,13 @@ public sealed class KimiUsageClientTests
     [Fact]
     public async Task GetUsageAsyncKeepsUsageWhenPlanValuesAreNotStrings()
     {
-        var handler = new StubHttpMessageHandler(request => request.RequestUri?.AbsolutePath.EndsWith("/me", StringComparison.Ordinal) == true ? CreateJsonResponse("""{ "user_level_name": 27 }""") : CreateJsonResponse("""
-                {
-                  "user": { "membership": { "level": 27 } },
-                  "usage": { "limit": "100", "used": "10", "remaining": "90", "resetTime": "2099-01-08T00:00:00Z" }
-                }
-                """));
+        var usageResponseText = """
+            {
+              "user": { "membership": { "level": 27 } },
+              "usage": { "limit": "100", "used": "10", "remaining": "90", "resetTime": "2099-01-08T00:00:00Z" }
+            }
+            """;
+        var handler = new StubHttpMessageHandler(request => request.RequestUri?.AbsolutePath.EndsWith("/me", StringComparison.Ordinal) == true ? CreateJsonResponse("""{ "user_level_name": 27 }""") : CreateJsonResponse(usageResponseText));
         using var httpClient = new HttpClient(handler);
         var client = new KimiUsageClient(httpClient);
 
@@ -161,11 +156,7 @@ public sealed class KimiUsageClientTests
     [Fact]
     public async Task GetUsageAsyncFallsBackToChinaEndpointAfterGlobalAuthenticationFailure()
     {
-        var handler = new StubHttpMessageHandler(request => request.RequestUri?.Host == "api.kimi.ai"
-            ? new HttpResponseMessage(HttpStatusCode.Unauthorized)
-            : CreateJsonResponse("""
-                { "usage": { "limit": "100", "used": "10", "remaining": "90", "resetTime": "2099-01-08T00:00:00Z" } }
-                """));
+        var handler = new StubHttpMessageHandler(request => request.RequestUri?.Host == "api.kimi.ai" ? new HttpResponseMessage(HttpStatusCode.Unauthorized) : CreateJsonResponse(WeeklyUsageResponseText));
         using var httpClient = new HttpClient(handler);
         var client = new KimiUsageClient(httpClient);
 

@@ -31,14 +31,8 @@ public sealed class OpenCodeGoUsageClient(HttpClient httpClient)
         var snapshot = new OpenCodeGoUsageSnapshot { RawResponseText = responseText };
 
         OpenCodeGoUsageApiResponse response;
-        try
-        {
-            response = JsonSerializer.Deserialize(responseText, ProviderJsonSerializerContext.Default.OpenCodeGoUsageApiResponse) ?? new OpenCodeGoUsageApiResponse();
-        }
-        catch
-        {
-            return snapshot;
-        }
+        try { response = JsonSerializer.Deserialize(responseText, ProviderJsonSerializerContext.Default.OpenCodeGoUsageApiResponse) ?? new OpenCodeGoUsageApiResponse(); }
+        catch { return snapshot; }
 
         snapshot.RollingUsage = ParseUsageWindow(response.Usage.Rolling);
         snapshot.WeeklyUsage = ParseUsageWindow(response.Usage.Weekly);

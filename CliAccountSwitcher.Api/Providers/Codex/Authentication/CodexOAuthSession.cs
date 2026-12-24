@@ -77,7 +77,10 @@ public sealed class CodexOAuthSession : IAsyncDisposable
 
     private void ThrowIfDisposed()
     {
-        if (_disposed) throw new ObjectDisposedException(nameof(CodexOAuthSession));
+        if (_disposed)
+        {
+            throw new ObjectDisposedException(nameof(CodexOAuthSession));
+        }
     }
 
     private static Dictionary<string, string> ParseQueryParameters(string queryText)

@@ -1,4 +1,4 @@
-﻿using CliAccountSwitcher.WinUI.Dialogs;
+using CliAccountSwitcher.WinUI.Dialogs;
 using CliAccountSwitcher.WinUI.Models;
 using CliAccountSwitcher.WinUI.Services;
 using Microsoft.Extensions.DependencyInjection;
@@ -34,10 +34,7 @@ public sealed partial class AboutPage : Page
     public List<ThirdPartyLicensePackage> ThirdPartyLicensePackages => s_thirdPartyLicensePackages;
 #pragma warning restore CA1822 // Mark members as static => Used in XAML binding, which doesn't support static members
 
-    public AboutPage()
-    {
-        InitializeComponent();
-    }
+    public AboutPage() => InitializeComponent();
 
     private async void OnGitHubRepositoryButtonClicked(object sender, RoutedEventArgs routedEventArguments) => await OpenAddressAsync(ApplicationRepositoryAddress);
 

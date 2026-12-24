@@ -1,4 +1,4 @@
-﻿using CliAccountSwitcher.Api.Providers.Abstractions;
+using CliAccountSwitcher.Api.Providers.Abstractions;
 using CliAccountSwitcher.WinUI.Helpers;
 using CliAccountSwitcher.WinUI.Models;
 using CliAccountSwitcher.WinUI.Services;
@@ -222,7 +222,10 @@ public sealed partial class PopupWindow : WindowEx, IDisposable
 
     private void OnPopupWindowActivated(object sender, WindowActivatedEventArgs windowActivatedEventArguments)
     {
-        if (windowActivatedEventArguments.WindowActivationState == WindowActivationState.Deactivated) Close();
+        if (windowActivatedEventArguments.WindowActivationState == WindowActivationState.Deactivated)
+        {
+            Close();
+        }
     }
 
     private void OnApplicationThemeServiceThemeChanged(ElementTheme theme) => _applicationThemeService.ApplyThemeToWindow(this);
@@ -244,10 +247,7 @@ public sealed partial class PopupWindow : WindowEx, IDisposable
         WeakReferenceMessenger.Default.Send(new ValueChangedMessage<CliProviderKind>(selectedProviderKind));
     }
 
-    private void RefreshLocalizedText()
-    {
-        AutomationProperties.SetName(ProviderComboBox, _localizationService.GetLocalizedString("ProviderComboBox_AutomationName"));
-    }
+    private void RefreshLocalizedText() => AutomationProperties.SetName(ProviderComboBox, _localizationService.GetLocalizedString("ProviderComboBox_AutomationName"));
 
     private void ApplyProviderSelection(CliProviderKind selectedProviderKind)
     {

@@ -288,6 +288,9 @@ public sealed class AccountServiceManager : IDisposable
 
     private void ThrowIfDisposed()
     {
-        if (_disposed) throw new ObjectDisposedException(nameof(AccountServiceManager));
+        if (_disposed)
+        {
+            throw new ObjectDisposedException(nameof(AccountServiceManager));
+        }
     }
 }

@@ -1,4 +1,4 @@
-﻿using CliAccountSwitcher.WinUI.Helpers;
+using CliAccountSwitcher.WinUI.Helpers;
 using CliAccountSwitcher.WinUI.Managers;
 using CliAccountSwitcher.WinUI.Messages;
 using CliAccountSwitcher.WinUI.Models;
@@ -259,10 +259,7 @@ public sealed partial class SettingsPageViewModel(ApplicationSettings applicatio
         finally { IsCheckForUpdatesButtonEnabled = true; }
     }
 
-    public async Task OpenStoreProductPageAsync()
-    {
-        _ = await storeUpdateService.OpenStoreProductPageAsync();
-    }
+    public async Task OpenStoreProductPageAsync() => _ = await storeUpdateService.OpenStoreProductPageAsync();
 
     public void RefreshUsageRefreshCountdownTexts()
     {
@@ -517,10 +514,7 @@ public sealed partial class SettingsPageViewModel(ApplicationSettings applicatio
 
     private void SetIsStartupLaunchEnabledSilently(bool value) => SetPropertySilently(value, static (viewModel, newValue) => viewModel.IsStartupLaunchEnabled = newValue);
 
-    private void SetPropertySilently<T>(T value, Action<SettingsPageViewModel, T> applyValue)
-    {
-        applyValue(this, value);
-    }
+    private void SetPropertySilently<T>(T value, Action<SettingsPageViewModel, T> applyValue) => applyValue(this, value);
 
     private string FormatNextUsageRefreshText(TimeSpan? remainingTime) => remainingTime is null ? localizationService.GetLocalizedString("SettingsPage_RefreshRemainingDisabledText") : FormatRemainingTime(remainingTime.Value);
 

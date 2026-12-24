@@ -40,14 +40,8 @@ public sealed partial class ApiKeyAddAccountPage : Page
             _isCompletingSuccessfully = true;
             _addAccountDialogContext.CompleteSuccessfully();
         }
-        catch (OpenCodeGoSubscriptionRequiredException)
-        {
-            ShowError(_localizationService.GetLocalizedString("OpenCodeGoApiKeyAddAccountPage_ErrorInfoBar_SubscriptionRequiredMessage"), _localizationService.GetLocalizedString("OpenCodeGoApiKeyAddAccountPage_ErrorInfoBar_SubscriptionRequiredTitle"));
-        }
-        catch
-        {
-            ShowError(_localizationService.GetLocalizedString("OpenCodeGoApiKeyAddAccountPage_ErrorInfoBar.Message"), _localizationService.GetLocalizedString("OpenCodeGoApiKeyAddAccountPage_ErrorInfoBar.Title"));
-        }
+        catch (OpenCodeGoSubscriptionRequiredException) { ShowError(_localizationService.GetLocalizedString("OpenCodeGoApiKeyAddAccountPage_ErrorInfoBar_SubscriptionRequiredMessage"), _localizationService.GetLocalizedString("OpenCodeGoApiKeyAddAccountPage_ErrorInfoBar_SubscriptionRequiredTitle")); }
+        catch { ShowError(_localizationService.GetLocalizedString("OpenCodeGoApiKeyAddAccountPage_ErrorInfoBar.Message"), _localizationService.GetLocalizedString("OpenCodeGoApiKeyAddAccountPage_ErrorInfoBar.Title")); }
         finally
         {
             if (!_isCompletingSuccessfully) _addAccountDialogContext.SetInteractionEnabled(true);

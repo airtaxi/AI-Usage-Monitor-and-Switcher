@@ -27,7 +27,7 @@ public abstract class AccountServiceBase<TAccountState>(ApplicationSettingsServi
     public IReadOnlyList<ProviderAccount> GetAccounts()
     {
         List<TAccountState> accountStateSnapshot;
-        lock (_accountsLock) accountStateSnapshot = [.._accounts];
+        lock (_accountsLock) accountStateSnapshot = [.. _accounts];
 
         return accountStateSnapshot.Select(CreateProviderAccount).ToArray();
     }
@@ -474,6 +474,9 @@ public abstract class AccountServiceBase<TAccountState>(ApplicationSettingsServi
 
     private void ThrowIfDisposed()
     {
-        if (_disposed) throw new ObjectDisposedException(GetType().Name);
+        if (_disposed)
+        {
+            throw new ObjectDisposedException(GetType().Name);
+        }
     }
 }

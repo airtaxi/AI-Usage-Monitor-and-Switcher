@@ -214,7 +214,7 @@ public sealed class OllamaAccountService : AccountServiceBase<OllamaAccount>
 
     private OllamaAccountStoreDocument CreateStoreDocumentSnapshot() => new()
     {
-        Accounts = [..GetAccountStatesSnapshot()],
+        Accounts = [.. GetAccountStatesSnapshot()],
         ActiveAccountIdentifier = _activeAccountIdentifier ?? ""
     };
 

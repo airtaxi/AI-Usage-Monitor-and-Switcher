@@ -12,10 +12,7 @@ namespace CliAccountSwitcher.WinUI.Services;
 
 public sealed class ApplicationSettingsService
 {
-    public ApplicationSettingsService()
-    {
-        Settings = LoadSettings();
-    }
+    public ApplicationSettingsService() => Settings = LoadSettings();
 
     public event EventHandler SettingsChanged;
 

@@ -216,7 +216,7 @@ public sealed class ZaiAccountService : AccountServiceBase<ZaiAccount>
 
     private ZaiAccountStoreDocument CreateStoreDocumentSnapshot() => new()
     {
-        Accounts = [..GetAccountStatesSnapshot()],
+        Accounts = [.. GetAccountStatesSnapshot()],
         ActiveAccountIdentifier = _activeAccountIdentifier ?? ""
     };
 

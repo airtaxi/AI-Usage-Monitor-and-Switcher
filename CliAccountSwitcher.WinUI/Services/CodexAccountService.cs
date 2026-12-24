@@ -431,7 +431,7 @@ public sealed class CodexAccountService : AccountServiceBase<CodexAccount>
 
     private CodexAccountStoreDocument CreateStoreDocumentSnapshot() => new()
     {
-        Accounts = [..GetAccountStatesSnapshot()]
+        Accounts = [.. GetAccountStatesSnapshot()]
     };
 
     private void StartAuthenticationFileSystemWatcher()
@@ -504,7 +504,10 @@ public sealed class CodexAccountService : AccountServiceBase<CodexAccount>
 
     private static void UpdateEmailAddress(CodexAccount codexAccount, CodexUsageSnapshot codexUsageSnapshot)
     {
-        if (!string.IsNullOrWhiteSpace(codexUsageSnapshot.EmailAddress)) codexAccount.CodexAuthenticationDocument.EmailAddress = codexUsageSnapshot.EmailAddress;
+        if (!string.IsNullOrWhiteSpace(codexUsageSnapshot.EmailAddress))
+        {
+            codexAccount.CodexAuthenticationDocument.EmailAddress = codexUsageSnapshot.EmailAddress;
+        }
     }
 
     private static bool HasAuthenticationTokenInfoChanged(CodexAuthenticationDocument firstAuthenticationDocument, CodexAuthenticationDocument secondAuthenticationDocument)

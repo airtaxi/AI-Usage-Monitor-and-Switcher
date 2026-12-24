@@ -164,7 +164,10 @@ public sealed partial class MainWindow : WindowEx
 
     private void OnAppTitleBarBackRequested(TitleBar sender, object eventArguments)
     {
-        if (AppFrame.CanGoBack) AppFrame.GoBack();
+        if (AppFrame.CanGoBack)
+        {
+            AppFrame.GoBack();
+        }
     }
 
     private void OnPageSelectorBarSelectionChanged(SelectorBar sender, SelectorBarSelectionChangedEventArgs selectorBarSelectionChangedEventArguments)

@@ -270,7 +270,7 @@ public sealed class OpenCodeGoAccountService : AccountServiceBase<OpenCodeGoAcco
 
     private OpenCodeGoAccountStoreDocument CreateStoreDocumentSnapshot() => new()
     {
-        Accounts = [..GetAccountStatesSnapshot()],
+        Accounts = [.. GetAccountStatesSnapshot()],
         ActiveAccountIdentifier = _activeAccountIdentifier ?? ""
     };
 

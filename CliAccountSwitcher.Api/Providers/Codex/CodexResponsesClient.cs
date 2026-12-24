@@ -89,7 +89,10 @@ public sealed class CodexResponsesClient(HttpClient httpClient, CodexRequestMess
 
     private static void EnsurePromptResponsesEndpoint(bool useCompactEndpoint)
     {
-        if (useCompactEndpoint) throw new CodexApiException("The compact endpoint is reserved for conversation compaction and is not supported for prompt response requests.");
+        if (useCompactEndpoint)
+        {
+            throw new CodexApiException("The compact endpoint is reserved for conversation compaction and is not supported for prompt response requests.");
+        }
     }
 
     private HttpRequestMessage CreateJsonRequestMessage(CodexRequestContext codexRequestContext, CodexResponseRequest codexResponseRequest, string requestPath, bool forceStreaming)

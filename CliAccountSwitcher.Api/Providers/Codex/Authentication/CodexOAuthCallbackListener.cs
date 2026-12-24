@@ -120,6 +120,9 @@ public sealed class CodexOAuthCallbackListener : IAsyncDisposable
 
     private void ThrowIfDisposed()
     {
-        if (_disposed) throw new ObjectDisposedException(nameof(CodexOAuthCallbackListener));
+        if (_disposed)
+        {
+            throw new ObjectDisposedException(nameof(CodexOAuthCallbackListener));
+        }
     }
 }

@@ -208,7 +208,7 @@ public sealed class NeuralwattAccountService : AccountServiceBase<NeuralwattAcco
 
     private NeuralwattAccountStoreDocument CreateStoreDocumentSnapshot() => new()
     {
-        Accounts = [..GetAccountStatesSnapshot()],
+        Accounts = [.. GetAccountStatesSnapshot()],
         ActiveAccountIdentifier = _activeAccountIdentifier ?? ""
     };
 

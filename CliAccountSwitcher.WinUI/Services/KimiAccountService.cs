@@ -209,7 +209,7 @@ public sealed class KimiAccountService : AccountServiceBase<KimiAccount>
 
     private KimiAccountStoreDocument CreateStoreDocumentSnapshot() => new()
     {
-        Accounts = [..GetAccountStatesSnapshot()],
+        Accounts = [.. GetAccountStatesSnapshot()],
         ActiveAccountIdentifier = _activeAccountIdentifier ?? ""
     };
 
