@@ -64,15 +64,15 @@ public sealed partial class AboutPage : Page
         return
         [
             new("CommunityToolkit.Mvvm", "8.4.2", "MIT", "Microsoft", "https://github.com/CommunityToolkit/dotnet"),
-            new("CommunityToolkit.WinUI.Converters", "8.2.251219", "MIT", "Microsoft.Toolkit", "https://github.com/CommunityToolkit/Windows"),
+            new("CommunityToolkit.WinUI.Converters", "8.3.261208", "MIT", "Microsoft.Toolkit", "https://github.com/CommunityToolkit/Windows"),
             new("Deskband11Lib.WinUI", "1.4.2", "MIT", "airtaxi", "https://github.com/airtaxi/Deskband11Lib"),
-            new("DevWinUI", "10.4.1", "MIT", "Mahdi Hosseini", "https://github.com/ghost1372/DevWinUI"),
+            new("DevWinUI", "12.0.1", "MIT", "Mahdi Hosseini", "https://github.com/ghost1372/DevWinUI"),
             new("H.NotifyIcon.WinUI", "2.4.1", "MIT", "havendv", "https://github.com/HavenDV/H.NotifyIcon"),
-            new("HtmlAgilityPack", "1.13.0", "MIT", "ZZZ Projects, Simon Mourrier, Jeff Klawiter, Stephan Grell", "http://html-agility-pack.net/"),
-            new("Microsoft.Extensions.DependencyInjection", "10.0.12", "MIT", "Microsoft", "https://dot.net/"),
-            new("Microsoft.Windows.SDK.BuildTools", "10.0.28000.2705", windowsSoftwareDevelopmentKitLicenseText, "Microsoft", "https://aka.ms/WinSDKProjectURL"),
-            new("Microsoft.WindowsAppSDK", "2.5.1", windowsAppSoftwareDevelopmentKitLicenseText, "Microsoft", "https://github.com/microsoft/windowsappsdk"),
-            new("WinUIEx", "2.9.3", "MIT", "Morten Nielsen - https://xaml.dev", "https://dotmorten.github.io/WinUIEx")
+            new("HtmlAgilityPack", "1.13.2", "MIT", "ZZZ Projects, Simon Mourrier, Jeff Klawiter, Stephan Grell", "http://html-agility-pack.net/"),
+            new("Microsoft.Extensions.DependencyInjection", "11.0.1", "MIT", "Microsoft", "https://dot.net/"),
+            new("Microsoft.Windows.SDK.BuildTools", "10.0.28000.3231", windowsSoftwareDevelopmentKitLicenseText, "Microsoft", "https://aka.ms/WinSDKProjectURL"),
+            new("Microsoft.WindowsAppSDK", "2.7.2", windowsAppSoftwareDevelopmentKitLicenseText, "Microsoft", "https://github.com/microsoft/windowsappsdk"),
+            new("WinUIEx", "2.10.0", "MIT", "Morten Nielsen - https://xaml.dev", "https://dotmorten.github.io/WinUIEx")
         ];
     }
 
