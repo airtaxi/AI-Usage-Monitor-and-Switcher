@@ -44,6 +44,14 @@ public sealed partial class DashboardPage : Page
             };
             await addOpenCodeGoAccountDialog.ShowAsync();
         }
+        else if (selectedProviderKind == CliProviderKind.Ollama)
+        {
+            var addOllamaAccountDialog = new CliAccountSwitcher.WinUI.Dialogs.AddOllamaAccountDialog
+            {
+                XamlRoot = XamlRoot
+            };
+            await addOllamaAccountDialog.ShowAsync();
+        }
         else if (selectedProviderKind == CliProviderKind.Neuralwatt)
         {
             var addNeuralwattAccountDialog = new CliAccountSwitcher.WinUI.Dialogs.AddNeuralwattAccountDialog
