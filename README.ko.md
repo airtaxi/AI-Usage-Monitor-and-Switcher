@@ -50,7 +50,7 @@ AI Usage Monitor & Switcher는 AI 코딩 도구에서 활성화된 계정의 사
 ## 요구 사항
 
 - Windows 10 버전 1809 이상.
-- 개발 환경: .NET 10 SDK, Windows App SDK, WinUI/MSIX 도구가 포함된 Visual Studio.
+- 개발 환경: .NET 11 SDK, Windows App SDK, WinUI/MSIX 도구가 포함된 Visual Studio.
 
 ## 개발 정보
 
@@ -63,7 +63,7 @@ AI Usage Monitor & Switcher는 AI 코딩 도구에서 활성화된 계정의 사
 | `CliAccountSwitcher.Api.Sample` | Codex와 Claude Code API 동작을 확인하기 위한 콘솔 샘플 프로젝트입니다. |
 | `CliAccountSwitcher.Api.Tests` | Kimi 사용량 응답 구문 분석과 엔드포인트 대체 동작을 포함한 API 클라이언트 테스트 프로젝트입니다. |
 
-WinUI 앱은 `net10.0-windows10.0.26100.0`을 대상으로 하며, NativeAOT 게시와 MSIX 도구를 사용하고 `x86`, `x64`, `ARM64` 패키지 번들을 지원합니다.
+WinUI 앱은 `net11.0-windows10.0.26100.0`을 대상으로 하며, NativeAOT 게시와 MSIX 도구를 사용하고 `x86`, `x64`, `ARM64` 패키지 번들을 지원합니다.
 
 게시 프로필은 `CliAccountSwitcher.WinUI/Properties/PublishProfiles`에 있습니다.
 

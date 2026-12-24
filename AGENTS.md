@@ -13,7 +13,7 @@ Key differences from a typical WinUI project:
 - The main window derives from `WinUIEx.WindowEx`, uses a custom WinUI `TitleBar`, and hosts page navigation inside `AppFrame`.
 - Main navigation is split between `Views/MainWindow.xaml.cs` and `Pages/MainPage.xaml.cs`. `MainWindow` owns the top selector and broadcasts `MainPageNavigationSection` changes through `WeakReferenceMessenger`; `MainPage` swaps the section page in `SectionContentFrame`.
 - The app uses DevWinUI controls and visuals, including `SelectorBarSegmented`, `BlurEffectControl`, and `LoadingIndicator`.
-- The project targets `net10.0-windows10.0.26100.0`, uses `LangVersion` `preview`, has `PublishAot` enabled, and packages through MSIX tooling.
+- The project targets `net11.0-windows10.0.26100.0`, uses `LangVersion` `preview`, has `PublishAot` enabled, and packages through MSIX tooling.
 - The WinUI project references `..\CliAccountSwitcher.Api\CliAccountSwitcher.Api.csproj` for Codex API, OAuth, authentication document, and usage client behavior.
 
 ## Runtime Flow

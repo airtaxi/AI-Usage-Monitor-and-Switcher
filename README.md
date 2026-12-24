@@ -49,7 +49,7 @@ Switching an account overwrites the local authentication file used by the select
 ## Requirements
 
 - Windows 10 version 1809 or later.
-- For development: .NET 10 SDK, Windows App SDK, and Visual Studio with WinUI/MSIX tooling.
+- For development: .NET 11 SDK, Windows App SDK, and Visual Studio with WinUI/MSIX tooling.
 
 ## Development
 
@@ -62,7 +62,7 @@ The repository contains four projects:
 | `CliAccountSwitcher.Api.Sample` | Console sample project for Codex and Claude Code API behavior. |
 | `CliAccountSwitcher.Api.Tests` | API client tests, including Kimi usage response parsing and endpoint fallback. |
 
-The WinUI app targets `net10.0-windows10.0.26100.0`, enables NativeAOT publishing, uses MSIX tooling, and supports `x86`, `x64`, and `ARM64` package bundles.
+The WinUI app targets `net11.0-windows10.0.26100.0`, enables NativeAOT publishing, uses MSIX tooling, and supports `x86`, `x64`, and `ARM64` package bundles.
 
 Publish profiles live in `CliAccountSwitcher.WinUI/Properties/PublishProfiles`.
 
