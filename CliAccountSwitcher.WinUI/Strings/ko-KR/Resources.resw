@@ -1166,7 +1166,7 @@
     <value>Codex</value>
   </data>
   <data name="Provider_KimiComboBoxItem.Content" xml:space="preserve">
-    <value>Kimi</value>
+    <value>Kimi (읽기 전용)</value>
   </data>
   <data name="Provider_KimiDisplayName" xml:space="preserve">
     <value>Kimi</value>
