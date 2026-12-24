@@ -23,68 +23,58 @@
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
         <TextBlock
-            x:Uid="OllamaWebViewLoginAddAccountPage_DescriptionTextBlock"
+            x:Uid="AddOllamaAccountDialog_DescriptionTextBlock"
             Grid.Row="0"
             Foreground="{ThemeResource TextFillColorSecondaryBrush}"
             TextWrapping="Wrap" />
 
         <StackPanel Grid.Row="1" Spacing="6">
-            <TextBlock x:Uid="OllamaWebViewLoginAddAccountPage_AliasHeaderTextBlock" FontWeight="SemiBold" />
+            <TextBlock x:Uid="AddOllamaAccountDialog_ApiKeyHeaderTextBlock" FontWeight="SemiBold" />
+            <PasswordBox
+                x:Name="ApiKeyPasswordBox"
+                x:Uid="AddOllamaAccountDialog_ApiKeyPasswordBox"
+                MinWidth="480" />
+            <HyperlinkButton
+                x:Uid="AddOllamaAccountDialog_CreateApiKeyHyperlinkButton"
+                Padding="0"
+                NavigateUri="https://ollama.com/settings/keys" />
+        </StackPanel>
+
+        <StackPanel Grid.Row="2" Spacing="6">
+            <TextBlock x:Uid="AddOllamaAccountDialog_AliasHeaderTextBlock" FontWeight="SemiBold" />
             <TextBox
                 x:Name="AliasTextBox"
-                x:Uid="OllamaWebViewLoginAddAccountPage_AliasTextBox"
+                x:Uid="AddOllamaAccountDialog_AliasTextBox"
                 MinWidth="480" />
         </StackPanel>
 
-        <Button
-            x:Name="SignInButton"
-            Grid.Row="2"
-            Click="OnSignInButtonClicked"
-            Style="{StaticResource AccentButtonStyle}">
-            <StackPanel Orientation="Horizontal" Spacing="6">
-                <FontIcon FontSize="14" Glyph="&#xE77B;" />
-                <TextBlock x:Uid="OllamaWebViewLoginAddAccountPage_TitleTextBlock" />
-            </StackPanel>
-        </Button>
-
         <StackPanel
-            x:Name="StatusPanel"
             Grid.Row="3"
             Orientation="Horizontal"
-            Spacing="8"
-            Visibility="Collapsed">
+            Spacing="8">
+            <Button
+                x:Name="AddAccountButton"
+                Click="OnAddAccountButtonClicked"
+                Style="{StaticResource AccentButtonStyle}">
+                <StackPanel Orientation="Horizontal" Spacing="6">
+                    <FontIcon FontSize="14" Glyph="&#xE710;" />
+                    <TextBlock x:Uid="AddOllamaAccountDialog_AddButtonTextBlock" />
+                </StackPanel>
+            </Button>
             <ProgressRing
-                x:Name="StatusProgressRing"
+                x:Name="ValidationProgressRing"
                 Width="24"
                 Height="24"
                 IsActive="False"
                 Visibility="Collapsed" />
-            <TextBlock
-                x:Name="StatusTextBlock"
-                VerticalAlignment="Center"
-                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                TextWrapping="Wrap" />
         </StackPanel>
 
-        <Button
-            x:Name="AddAccountButton"
-            Grid.Row="4"
-            Click="OnAddAccountButtonClicked"
-            IsEnabled="False"
-            Style="{StaticResource AccentButtonStyle}">
-            <StackPanel Orientation="Horizontal" Spacing="6">
-                <FontIcon FontSize="14" Glyph="&#xE710;" />
-                <TextBlock x:Uid="OllamaWebViewLoginAddAccountPage_AddButtonTextBlock" />
-            </StackPanel>
-        </Button>
-
-        <StackPanel Grid.Row="5" Spacing="8">
+        <StackPanel Grid.Row="4" Spacing="8">
             <TextBlock
-                x:Uid="OllamaWebViewLoginAddAccountPage_CookieExpiryNoticeTextBlock"
+                x:Uid="AddOllamaAccountDialog_ApiKeyNoticeTextBlock"
                 FontSize="12"
                 Foreground="{ThemeResource TextFillColorTertiaryBrush}"
                 TextWrapping="Wrap" />

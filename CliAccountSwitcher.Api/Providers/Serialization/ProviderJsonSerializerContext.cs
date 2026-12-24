@@ -2,6 +2,7 @@ using CliAccountSwitcher.Api.Providers.Abstractions;
 using CliAccountSwitcher.Api.Providers.ClaudeCode.Models;
 using CliAccountSwitcher.Api.Providers.Codex.Models;
 using CliAccountSwitcher.Api.Providers.Neuralwatt.Models.Usage;
+using CliAccountSwitcher.Api.Providers.Ollama.Models.Usage;
 using CliAccountSwitcher.Api.Providers.OpenCodeGo.Models.Usage;
 using CliAccountSwitcher.Api.Storage;
 using System.Text.Json.Serialization;
@@ -21,6 +22,7 @@ namespace CliAccountSwitcher.Api.Providers.Serialization;
 [JsonSerializable(typeof(ProviderUsageWindow))]
 [JsonSerializable(typeof(OpenCodeGoUsageApiResponse))]
 [JsonSerializable(typeof(NeuralwattUsageApiResponse))]
+[JsonSerializable(typeof(OllamaBalanceApiResponse))]
 [JsonSerializable(typeof(List<StoredProviderAccount>))]
 [JsonSerializable(typeof(Dictionary<string, string?>))]
 [JsonSerializable(typeof(string))]

@@ -60,9 +60,9 @@ public sealed partial class ActiveAccountQuotaControlViewModel(LocalizationServi
 
     public bool IsActiveAccountMonthlyOnlyUsage => DashboardViewModel?.IsActiveAccountMonthlyOnlyUsage == true;
 
-    public bool IsActiveAccountPrimaryUsagePacemakerVisible => DashboardViewModel?.IsActiveAccountMonthlyUsdUsage != true;
+    public bool IsActiveAccountRemainingCreditVisible => DashboardViewModel?.IsActiveAccountRemainingCreditVisible == true && !IsActiveAccountLegacyUsage;
 
-    public bool IsActiveAccountRemainingCreditVisible => DashboardViewModel?.IsActiveAccountRemainingCreditVisible == true;
+    public bool IsActiveAccountLegacyRemainingCreditVisible => DashboardViewModel?.IsActiveAccountRemainingCreditVisible == true && IsActiveAccountLegacyUsage;
 
     public bool IsActiveAccountRemainingCreditDetailVisible => DashboardViewModel?.IsActiveAccountRemainingCreditDetailVisible == true;
 
@@ -159,8 +159,8 @@ public sealed partial class ActiveAccountQuotaControlViewModel(LocalizationServi
         OnPropertyChanged(nameof(ActiveAccountPrimaryUsageLabelText));
         OnPropertyChanged(nameof(IsActiveAccountLegacyUsage));
         OnPropertyChanged(nameof(IsActiveAccountMonthlyOnlyUsage));
-        OnPropertyChanged(nameof(IsActiveAccountPrimaryUsagePacemakerVisible));
         OnPropertyChanged(nameof(IsActiveAccountRemainingCreditVisible));
+        OnPropertyChanged(nameof(IsActiveAccountLegacyRemainingCreditVisible));
         OnPropertyChanged(nameof(IsActiveAccountRemainingCreditDetailVisible));
         OnPropertyChanged(nameof(ActiveAccountRemainingCreditLabelText));
         OnPropertyChanged(nameof(ActiveAccountRemainingCreditText));

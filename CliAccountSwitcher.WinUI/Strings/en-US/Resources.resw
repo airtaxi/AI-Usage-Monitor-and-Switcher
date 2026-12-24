@@ -275,7 +275,7 @@
     <value>Use Add Account to add a Neuralwatt API key.</value>
   </data>
   <data name="AccountsPage_NoAccountsDescriptionTextBlock_Ollama.Text" xml:space="preserve">
-    <value>Use Add Account to sign in to Ollama.</value>
+    <value>Use Add Account to add an Ollama API key.</value>
   </data>
   <data name="AccountsPage_NoAccountsDescriptionTextBlock_OpenCodeGo.Text" xml:space="preserve">
     <value>Use Add Account to sign in to OpenCode Go.</value>
@@ -564,6 +564,42 @@
   </data>
   <data name="AddOllamaAccountDialog.Title" xml:space="preserve">
     <value>Add Ollama Account</value>
+  </data>
+  <data name="AddOllamaAccountDialog_AddButtonTextBlock.Text" xml:space="preserve">
+    <value>Add</value>
+  </data>
+  <data name="AddOllamaAccountDialog_AliasHeaderTextBlock.Text" xml:space="preserve">
+    <value>Label (optional)</value>
+  </data>
+  <data name="AddOllamaAccountDialog_AliasTextBox.PlaceholderText" xml:space="preserve">
+    <value>e.g. Personal</value>
+  </data>
+  <data name="AddOllamaAccountDialog_ApiKeyHeaderTextBlock.Text" xml:space="preserve">
+    <value>API key</value>
+  </data>
+  <data name="AddOllamaAccountDialog_ApiKeyNoticeTextBlock.Text" xml:space="preserve">
+    <value>Ollama usage is read using the API key. When the key stops working, the account will be marked as expired and you will need to add it again.</value>
+  </data>
+  <data name="AddOllamaAccountDialog_ApiKeyPasswordBox.PlaceholderText" xml:space="preserve">
+    <value>Paste your Ollama API key</value>
+  </data>
+  <data name="AddOllamaAccountDialog_CreateApiKeyHyperlinkButton.Content" xml:space="preserve">
+    <value>Create an API key on ollama.com</value>
+  </data>
+  <data name="AddOllamaAccountDialog_DescriptionTextBlock.Text" xml:space="preserve">
+    <value>Add an Ollama account by pasting an API key. The key is verified with the Ollama balance API when the account is added.</value>
+  </data>
+  <data name="AddOllamaAccountDialog_ErrorInfoBar.Message" xml:space="preserve">
+    <value>The account could not be added. Check the API key and your connection, then try again.</value>
+  </data>
+  <data name="AddOllamaAccountDialog_ErrorInfoBar.Title" xml:space="preserve">
+    <value>Failed to Add Account</value>
+  </data>
+  <data name="AddOllamaAccountDialog_ErrorInfoBar_InvalidApiKeyMessage" xml:space="preserve">
+    <value>Ollama rejected this API key. Check the key and try again.</value>
+  </data>
+  <data name="AddOllamaAccountDialog_ErrorInfoBar_InvalidApiKeyTitle" xml:space="preserve">
+    <value>Invalid API key</value>
   </data>
   <data name="AddOpenCodeGoAccountDialog.CloseButtonText" xml:space="preserve">
     <value>Close</value>
@@ -981,30 +1017,6 @@
   </data>
   <data name="OAuthAddAccountPage_WaitingTextBlock.Text" xml:space="preserve">
     <value>Waiting for the authentication callback.</value>
-  </data>
-  <data name="OllamaWebViewLoginAddAccountPage_AddButtonTextBlock.Text" xml:space="preserve">
-    <value>Add Account</value>
-  </data>
-  <data name="OllamaWebViewLoginAddAccountPage_AliasHeaderTextBlock.Text" xml:space="preserve">
-    <value>Account Label (optional)</value>
-  </data>
-  <data name="OllamaWebViewLoginAddAccountPage_AliasTextBox.PlaceholderText" xml:space="preserve">
-    <value>Enter a label to distinguish this account</value>
-  </data>
-  <data name="OllamaWebViewLoginAddAccountPage_CookieExpiryNoticeTextBlock.Text" xml:space="preserve">
-    <value>Ollama usage is read using the session cookie. When the cookie expires, the account will be marked as expired and you will need to sign in again.</value>
-  </data>
-  <data name="OllamaWebViewLoginAddAccountPage_DescriptionTextBlock.Text" xml:space="preserve">
-    <value>Sign in with your Ollama account. After login, the session cookie and account email will be extracted automatically. The session cookie may expire over time.</value>
-  </data>
-  <data name="OllamaWebViewLoginAddAccountPage_ExtractingStatusText.Text" xml:space="preserve">
-    <value>Login detected. Extracting account info...</value>
-  </data>
-  <data name="OllamaWebViewLoginAddAccountPage_InitializingWebViewTextBlock.Text" xml:space="preserve">
-    <value>Initializing login window...</value>
-  </data>
-  <data name="OllamaWebViewLoginAddAccountPage_TitleTextBlock.Text" xml:space="preserve">
-    <value>Sign in to Ollama</value>
   </data>
   <data name="OpenCodeGoApiKeyAddAccountPage_AddButtonTextBlock.Text" xml:space="preserve">
     <value>Add</value>

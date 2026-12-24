@@ -13,6 +13,7 @@ public sealed class OllamaAccountService : AccountServiceBase<OllamaAccount>
     private readonly SemaphoreSlim _saveSemaphore = new(1, 1);
     private readonly HttpClient _httpClient;
     private readonly OllamaUsageClient _ollamaUsageClient;
+    private readonly Dictionary<string, DateTimeOffset> _rateLimitEndTimes = [];
     private string _activeAccountIdentifier = "";
     private bool _disposed;
 
@@ -29,25 +30,23 @@ public sealed class OllamaAccountService : AccountServiceBase<OllamaAccount>
 
     public override bool IsRenameSupported => true;
 
-    public async Task<OllamaAccount> AddAccountFromWebViewAsync(string authCookie, string userName, string emailAddress, string customAlias, CancellationToken cancellationToken = default)
+    public async Task<OllamaAccount> AddApiKeyAsync(string apiKey, string customAlias, CancellationToken cancellationToken = default)
     {
-        if (string.IsNullOrWhiteSpace(authCookie)) throw new ArgumentException("The Ollama auth cookie is required.", nameof(authCookie));
+        if (string.IsNullOrWhiteSpace(apiKey)) throw new ArgumentException("The Ollama API key is required.", nameof(apiKey));
 
-        var ollamaUsageSnapshot = await _ollamaUsageClient.GetUsageAsync(authCookie, cancellationToken);
+        var trimmedApiKey = apiKey.Trim();
+        var ollamaUsageSnapshot = await _ollamaUsageClient.GetUsageAsync(trimmedApiKey, cancellationToken);
         var ollamaAccount = new OllamaAccount
         {
-            AuthCookie = authCookie.Trim(),
-            UserName = string.IsNullOrWhiteSpace(userName) ? ollamaUsageSnapshot.UserName : userName.Trim(),
-            EmailAddress = string.IsNullOrWhiteSpace(emailAddress) ? ollamaUsageSnapshot.EmailAddress : emailAddress.Trim(),
+            ApiKey = trimmedApiKey,
             CustomAlias = customAlias.Trim(),
             LastOllamaUsageSnapshot = ollamaUsageSnapshot,
-            LastUsageRefreshTime = DateTimeOffset.UtcNow,
-            AuthCookieObtainedTime = DateTimeOffset.UtcNow
+            LastUsageRefreshTime = DateTimeOffset.UtcNow
         };
         ollamaAccount.MarkAsValid();
 
         UpsertAccountState(ollamaAccount);
-        if (string.IsNullOrWhiteSpace(_activeAccountIdentifier)) _activeAccountIdentifier = ollamaAccount.AccountIdentifier;
+        if (!ContainsAccountState(_activeAccountIdentifier)) _activeAccountIdentifier = ollamaAccount.AccountIdentifier;
         await SynchronizeActiveStatusesAsync(cancellationToken);
         await SaveAccountStatesAsync(cancellationToken);
         NotifyAccountsChanged();
@@ -89,7 +88,13 @@ public sealed class OllamaAccountService : AccountServiceBase<OllamaAccount>
         foreach (var candidateAccount in storeDocument.Accounts)
         {
             var accountIdentifier = candidateAccount.AccountIdentifier;
-            if (string.IsNullOrWhiteSpace(accountIdentifier) || ContainsAccountState(accountIdentifier) || importedAccountIdentifiers.Contains(accountIdentifier))
+            if (string.IsNullOrWhiteSpace(accountIdentifier))
+            {
+                providerAccountBackupImportResult.FailureCount++;
+                continue;
+            }
+
+            if (ContainsAccountState(accountIdentifier) || importedAccountIdentifiers.Contains(accountIdentifier))
             {
                 providerAccountBackupImportResult.DuplicateCount++;
                 continue;
@@ -130,11 +135,11 @@ public sealed class OllamaAccountService : AccountServiceBase<OllamaAccount>
         ProviderKind = CliProviderKind.Ollama,
         AccountIdentifier = ollamaAccount.AccountIdentifier,
         ProviderAccountIdentifier = ollamaAccount.AccountIdentifier,
-        AccountDetailText = BuildAuthCookiePreview(ollamaAccount.AuthCookie),
+        AccountDetailText = BuildApiKeyPreview(ollamaAccount.ApiKey),
         CustomAlias = ollamaAccount.CustomAlias,
         DisplayName = ollamaAccount.DisplayName,
-        EmailAddress = ollamaAccount.EmailAddress,
-        PlanType = ollamaAccount.PlanType,
+        EmailAddress = "",
+        PlanType = "",
         IsActive = ollamaAccount.IsActive,
         IsTokenExpired = ollamaAccount.IsTokenExpired,
         LastProviderUsageSnapshot = CreateProviderUsageSnapshot(ollamaAccount.LastOllamaUsageSnapshot),
@@ -190,13 +195,20 @@ public sealed class OllamaAccountService : AccountServiceBase<OllamaAccount>
 
     protected override async Task<ProviderUsageSnapshot> RefreshAccountUsageCoreAsync(OllamaAccount ollamaAccount, CancellationToken cancellationToken)
     {
-        var ollamaUsageSnapshot = await _ollamaUsageClient.GetUsageAsync(ollamaAccount.AuthCookie, cancellationToken);
-        if (!string.IsNullOrWhiteSpace(ollamaUsageSnapshot.UserName) && string.IsNullOrWhiteSpace(ollamaAccount.UserName)) ollamaAccount.UserName = ollamaUsageSnapshot.UserName;
-        if (!string.IsNullOrWhiteSpace(ollamaUsageSnapshot.EmailAddress) && string.IsNullOrWhiteSpace(ollamaAccount.EmailAddress)) ollamaAccount.EmailAddress = ollamaUsageSnapshot.EmailAddress;
-        ollamaAccount.LastOllamaUsageSnapshot = ollamaUsageSnapshot;
-        ollamaAccount.LastUsageRefreshTime = DateTimeOffset.UtcNow;
-        ollamaAccount.MarkAsValid();
-        return CreateProviderUsageSnapshot(ollamaUsageSnapshot);
+        var accountIdentifier = ollamaAccount.AccountIdentifier;
+        if (_rateLimitEndTimes.TryGetValue(accountIdentifier, out var rateLimitEndTime) && rateLimitEndTime > DateTimeOffset.UtcNow) return GetProviderUsageSnapshot(ollamaAccount);
+
+        try
+        {
+            var ollamaUsageSnapshot = await _ollamaUsageClient.GetUsageAsync(ollamaAccount.ApiKey, cancellationToken);
+            _rateLimitEndTimes.Remove(accountIdentifier);
+            ollamaAccount.LastOllamaUsageSnapshot = ollamaUsageSnapshot;
+            ollamaAccount.LastUsageRefreshTime = DateTimeOffset.UtcNow;
+            ollamaAccount.MarkAsValid();
+        }
+        catch (OllamaRateLimitException exception) { _rateLimitEndTimes[accountIdentifier] = DateTimeOffset.UtcNow + exception.RetryDelay; }
+
+        return GetProviderUsageSnapshot(ollamaAccount);
     }
 
     protected override bool IsAccountExpiredException(Exception exception) => exception is OllamaAuthExpiredException;
@@ -224,8 +236,6 @@ public sealed class OllamaAccountService : AccountServiceBase<OllamaAccount>
         return new ProviderUsageSnapshot
         {
             ProviderKind = CliProviderKind.Ollama,
-            PlanType = snapshot.PlanLevel,
-            EmailAddress = snapshot.EmailAddress,
             FiveHour = CreateProviderUsageWindow(snapshot.SessionUsage),
             SevenDay = CreateProviderUsageWindow(snapshot.WeeklyUsage),
             Monthly = CreateProviderUsageWindow(snapshot.MonthlyUsage)
@@ -244,9 +254,9 @@ public sealed class OllamaAccountService : AccountServiceBase<OllamaAccount>
         };
     }
 
-    private static string BuildAuthCookiePreview(string authCookie)
+    private static string BuildApiKeyPreview(string apiKey)
     {
-        if (string.IsNullOrWhiteSpace(authCookie)) return "";
-        return authCookie.Length <= 18 ? authCookie : $"{authCookie[..8]}...{authCookie[^6..]}";
+        if (string.IsNullOrWhiteSpace(apiKey)) return "";
+        return apiKey.Length <= 18 ? apiKey : $"{apiKey[..8]}...{apiKey[^6..]}";
     }
 }

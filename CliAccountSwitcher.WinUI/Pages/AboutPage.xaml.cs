@@ -65,7 +65,6 @@ public sealed partial class AboutPage : Page
             new("Deskband11Lib.WinUI", "1.4.2", "MIT", "airtaxi", "https://github.com/airtaxi/Deskband11Lib"),
             new("DevWinUI", "12.0.1", "MIT", "Mahdi Hosseini", "https://github.com/ghost1372/DevWinUI"),
             new("H.NotifyIcon.WinUI", "2.4.1", "MIT", "havendv", "https://github.com/HavenDV/H.NotifyIcon"),
-            new("HtmlAgilityPack", "1.13.2", "MIT", "ZZZ Projects, Simon Mourrier, Jeff Klawiter, Stephan Grell", "http://html-agility-pack.net/"),
             new("Microsoft.Extensions.DependencyInjection", "11.0.1", "MIT", "Microsoft", "https://dot.net/"),
             new("Microsoft.Windows.SDK.BuildTools", "10.0.28000.3231", windowsSoftwareDevelopmentKitLicenseText, "Microsoft", "https://aka.ms/WinSDKProjectURL"),
             new("Microsoft.WindowsAppSDK", "2.7.2", windowsAppSoftwareDevelopmentKitLicenseText, "Microsoft", "https://github.com/microsoft/windowsappsdk"),

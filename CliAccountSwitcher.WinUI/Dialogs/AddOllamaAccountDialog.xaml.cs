@@ -1,20 +1,16 @@
-using CliAccountSwitcher.WinUI.Models;
+using CliAccountSwitcher.Api.Providers.Ollama.Models;
 using CliAccountSwitcher.WinUI.Services;
-using CliAccountSwitcher.WinUI.Views;
-using CommunityToolkit.Mvvm.Messaging;
-using CommunityToolkit.Mvvm.Messaging.Messages;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
-using WinRT.Interop;
 
 namespace CliAccountSwitcher.WinUI.Dialogs;
 
 public sealed partial class AddOllamaAccountDialog : ContentDialog
 {
     private readonly ApplicationThemeService _applicationThemeService = App.Services.GetRequiredService<ApplicationThemeService>();
+    private readonly LocalizationService _localizationService = App.Services.GetRequiredService<LocalizationService>();
     private readonly OllamaAccountService _ollamaAccountService = App.Services.GetRequiredService<OllamaAccountService>();
-    private OllamaLoginResultMessage _loginResult;
     private bool _isAddingAccount;
 
     public AddOllamaAccountDialog()
@@ -22,78 +18,46 @@ public sealed partial class AddOllamaAccountDialog : ContentDialog
         InitializeComponent();
         _applicationThemeService.ApplyThemeToElement(this);
         _applicationThemeService.ThemeChanged += OnApplicationThemeServiceThemeChanged;
-        WeakReferenceMessenger.Default.Register<ValueChangedMessage<OllamaLoginResultMessage>>(this, OnLoginResultReceived);
     }
 
-    private void OnSignInButtonClicked(object sender, RoutedEventArgs routedEventArguments)
+    private async void OnAddAccountButtonClicked(object sender, RoutedEventArgs e)
     {
         ErrorInfoBar.IsOpen = false;
-        SignInButton.IsEnabled = false;
-        var webViewWindow = new OllamaWebViewWindow(WindowNative.GetWindowHandle(MainWindow.Instance));
-        webViewWindow.Activate();
-    }
-
-    private void OnLoginResultReceived(object recipient, ValueChangedMessage<OllamaLoginResultMessage> valueChangedMessage)
-    {
-        if (!DispatcherQueue.HasThreadAccess) { DispatcherQueue.TryEnqueue(() => ProcessLoginResult(valueChangedMessage.Value)); return; }
-        ProcessLoginResult(valueChangedMessage.Value);
-    }
-
-    private void ProcessLoginResult(OllamaLoginResultMessage loginResult)
-    {
-        SignInButton.IsEnabled = true;
-        _loginResult = loginResult;
-
-        if (loginResult.IsSuccess)
+        var apiKey = ApiKeyPasswordBox.Password;
+        if (string.IsNullOrWhiteSpace(apiKey))
         {
-            var displayText = string.IsNullOrWhiteSpace(loginResult.EmailAddress) ? (string.IsNullOrWhiteSpace(loginResult.UserName) ? "Ready" : $"Ready: {loginResult.UserName}") : $"Ready: {loginResult.EmailAddress}";
-            StatusTextBlock.Text = displayText;
-            StatusPanel.Visibility = Visibility.Visible;
-            AddAccountButton.IsEnabled = true;
+            ShowError(_localizationService.GetLocalizedString("AddOllamaAccountDialog_ErrorInfoBar.Title"), _localizationService.GetLocalizedString("AddOllamaAccountDialog_ErrorInfoBar.Message"));
             return;
         }
 
-        StatusTextBlock.Text = "";
-        StatusPanel.Visibility = Visibility.Collapsed;
-        AddAccountButton.IsEnabled = false;
-    }
-
-    private async void OnAddAccountButtonClicked(object sender, RoutedEventArgs routedEventArguments)
-    {
-        if (_loginResult is null || !_loginResult.IsSuccess || string.IsNullOrWhiteSpace(_loginResult.AuthCookie)) return;
-
-        ErrorInfoBar.IsOpen = false;
-        StatusProgressRing.IsActive = true;
-        StatusProgressRing.Visibility = Visibility.Visible;
-        AddAccountButton.IsEnabled = false;
+        ValidationProgressRing.IsActive = true;
+        ValidationProgressRing.Visibility = Visibility.Visible;
         IsEnabled = false;
 
         try
         {
-            await _ollamaAccountService.AddAccountFromWebViewAsync(_loginResult.AuthCookie, _loginResult.UserName, _loginResult.EmailAddress, AliasTextBox.Text);
+            await _ollamaAccountService.AddApiKeyAsync(apiKey, AliasTextBox.Text);
             _isAddingAccount = true;
             Hide();
         }
-        catch (Exception exception) { ShowError(exception.Message); }
+        catch (OllamaAuthExpiredException) { ShowError(_localizationService.GetLocalizedString("AddOllamaAccountDialog_ErrorInfoBar_InvalidApiKeyTitle"), _localizationService.GetLocalizedString("AddOllamaAccountDialog_ErrorInfoBar_InvalidApiKeyMessage")); }
+        catch { ShowError(_localizationService.GetLocalizedString("AddOllamaAccountDialog_ErrorInfoBar.Title"), _localizationService.GetLocalizedString("AddOllamaAccountDialog_ErrorInfoBar.Message")); }
         finally
         {
             if (!_isAddingAccount) IsEnabled = true;
-            StatusProgressRing.IsActive = false;
-            StatusProgressRing.Visibility = Visibility.Collapsed;
+            ValidationProgressRing.IsActive = false;
+            ValidationProgressRing.Visibility = Visibility.Collapsed;
         }
     }
 
-    private void ShowError(string message)
+    private void ShowError(string title, string message)
     {
+        ErrorInfoBar.Title = title;
         ErrorInfoBar.Message = message;
         ErrorInfoBar.IsOpen = true;
     }
 
     private void OnApplicationThemeServiceThemeChanged(ElementTheme theme) => _applicationThemeService.ApplyThemeToElement(this);
 
-    private void OnAddOllamaAccountDialogClosing(ContentDialog sender, ContentDialogClosingEventArgs contentDialogClosingEventArguments)
-    {
-        _applicationThemeService.ThemeChanged -= OnApplicationThemeServiceThemeChanged;
-        WeakReferenceMessenger.Default.Unregister<ValueChangedMessage<OllamaLoginResultMessage>>(this);
-    }
+    private void OnAddOllamaAccountDialogClosing(ContentDialog sender, ContentDialogClosingEventArgs e) => _applicationThemeService.ThemeChanged -= OnApplicationThemeServiceThemeChanged;
 }

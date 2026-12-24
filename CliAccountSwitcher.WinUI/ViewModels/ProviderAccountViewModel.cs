@@ -16,6 +16,7 @@ public sealed partial class ProviderAccountViewModel(ProviderAccount providerAcc
     private static readonly TimeSpan s_secondaryUsageAverageUnitDuration = TimeSpan.FromDays(1);
     private static readonly TimeSpan s_monthlyUsageWindowDuration = TimeSpan.FromDays(30);
     private static readonly TimeSpan s_monthlyUsageAverageUnitDuration = TimeSpan.FromDays(1);
+    private const string ApiKeyPlanText = "API";
 
     private readonly ApplicationSettings _applicationSettings = applicationSettings;
     private readonly LocalizationService _localizationService = localizationService;
@@ -38,7 +39,7 @@ public sealed partial class ProviderAccountViewModel(ProviderAccount providerAcc
 
     public bool HasMonthlyOnlyUsage => !IsMonthlyUsdUsage && ProviderUsageSnapshot.Monthly.RemainingPercentage >= 0 && ProviderUsageSnapshot.FiveHour.RemainingPercentage < 0 && ProviderUsageSnapshot.SevenDay.RemainingPercentage < 0;
 
-    public bool HasRemainingCredit => (IsMonthlyUsdUsage || HasMonthlyOnlyUsage) && ProviderAccount.RemainingCreditAmountUsd is not null;
+    public bool HasRemainingCredit => (IsMonthlyUsdUsage || HasMonthlyOnlyUsage || ProviderKind == CliProviderKind.Ollama) && ProviderAccount.RemainingCreditAmountUsd is not null;
 
     public string RemainingCreditText => ProviderAccount.RemainingCreditAmountUsd is { } remainingCreditAmountUsd ? FormatUsdAmount(remainingCreditAmountUsd) : "";
 
@@ -56,7 +57,7 @@ public sealed partial class ProviderAccountViewModel(ProviderAccount providerAcc
 
     public string EmailAddress => ProviderAccount.EmailAddress;
 
-    public bool IsEmailAddressVisible => ProviderKind is not (CliProviderKind.Zai or CliProviderKind.OpenCodeGo or CliProviderKind.Neuralwatt or CliProviderKind.Kimi);
+    public bool IsEmailAddressVisible => ProviderKind is not (CliProviderKind.Zai or CliProviderKind.OpenCodeGo or CliProviderKind.Ollama or CliProviderKind.Neuralwatt or CliProviderKind.Kimi);
 
     public bool IsMonthlyUsageVisible => ProviderKind == CliProviderKind.OpenCodeGo || (ProviderKind == CliProviderKind.Zai || ProviderKind == CliProviderKind.Kimi) && ProviderUsageSnapshot.Monthly.RemainingPercentage >= 0 || HasMonthlyUsdCredits || HasMonthlyOnlyUsage;
 
@@ -64,7 +65,7 @@ public sealed partial class ProviderAccountViewModel(ProviderAccount providerAcc
 
     public string PlanFilterKey => !string.IsNullOrWhiteSpace(PlanType) && !string.Equals(PlanType, "Unknown", StringComparison.OrdinalIgnoreCase) ? PlanType.Trim().ToLowerInvariant() : "";
 
-    public string PlanText => ProviderKind == CliProviderKind.Codex ? FormatCodexPlanText(PlanType) : ProviderKind == CliProviderKind.Zai ? FormatZaiPlanText(PlanType) : ProviderKind == CliProviderKind.OpenCodeGo ? FormatOpenCodeGoPlanText(PlanType) : FormatClaudeCodePlanText(PlanType);
+    public string PlanText => ProviderKind == CliProviderKind.Codex ? FormatCodexPlanText(PlanType) : ProviderKind == CliProviderKind.Zai ? FormatZaiPlanText(PlanType) : ProviderKind is CliProviderKind.OpenCodeGo or CliProviderKind.Ollama ? ApiKeyPlanText : FormatClaudeCodePlanText(PlanType);
 
     public bool IsActive => ProviderAccount.IsActive;
 
@@ -106,11 +107,11 @@ public sealed partial class ProviderAccountViewModel(ProviderAccount providerAcc
 
     public bool IsSecondaryUsageOverAverageRateLimit => SecondaryUsageAverageRateLimitExceededPercentage > 0;
 
-    public int PrimaryUsagePacemakerDisplayPercentage => IsMonthlyUsdUsage ? 0 : HasMonthlyOnlyUsage ? MonthlyUsagePacemakerDisplayPercentage : GetUsagePacemakerDisplayPercentage(PrimaryUsageWindow, s_primaryUsageWindowDuration);
+    public int PrimaryUsagePacemakerDisplayPercentage => IsMonthlyUsdUsage || HasMonthlyOnlyUsage ? MonthlyUsagePacemakerDisplayPercentage : GetUsagePacemakerDisplayPercentage(PrimaryUsageWindow, s_primaryUsageWindowDuration);
 
     public int SecondaryUsagePacemakerDisplayPercentage => GetUsagePacemakerDisplayPercentage(ProviderUsageSnapshot.SevenDay, s_secondaryUsageWindowDuration);
 
-    public int PrimaryUsagePacemakerDifferencePercentage => IsMonthlyUsdUsage ? 0 : HasMonthlyOnlyUsage ? MonthlyUsagePacemakerDifferencePercentage : GetUsagePacemakerDifferencePercentage(PrimaryUsageWindow, s_primaryUsageWindowDuration);
+    public int PrimaryUsagePacemakerDifferencePercentage => IsMonthlyUsdUsage || HasMonthlyOnlyUsage ? MonthlyUsagePacemakerDifferencePercentage : GetUsagePacemakerDifferencePercentage(PrimaryUsageWindow, s_primaryUsageWindowDuration);
 
     public int SecondaryUsagePacemakerDifferencePercentage => GetUsagePacemakerDifferencePercentage(ProviderUsageSnapshot.SevenDay, s_secondaryUsageWindowDuration);
 
@@ -126,15 +127,15 @@ public sealed partial class ProviderAccountViewModel(ProviderAccount providerAcc
 
     public int SecondaryUsagePacemakerProgressBarZIndex => UsagePacemakerHelper.GetPacemakerProgressBarZIndex(SecondaryUsageDisplayPercentage, SecondaryUsagePacemakerDisplayPercentage, SecondaryUsagePacemakerDifferencePercentage, _applicationSettings.UsageDisplayMode);
 
-    public int PrimaryUsageAverageRateLimitExceededPercentage => IsMonthlyUsdUsage ? 0 : HasMonthlyOnlyUsage ? MonthlyUsageAverageRateLimitExceededPercentage : CalculateUsageAverageRateLimitExceededPercentage(PrimaryUsageWindow, s_primaryUsageWindowDuration, s_primaryUsageAverageUnitDuration);
+    public int PrimaryUsageAverageRateLimitExceededPercentage => IsMonthlyUsdUsage || HasMonthlyOnlyUsage ? MonthlyUsageAverageRateLimitExceededPercentage : CalculateUsageAverageRateLimitExceededPercentage(PrimaryUsageWindow, s_primaryUsageWindowDuration, s_primaryUsageAverageUnitDuration);
 
     public int SecondaryUsageAverageRateLimitExceededPercentage => CalculateUsageAverageRateLimitExceededPercentage(ProviderUsageSnapshot.SevenDay, s_secondaryUsageWindowDuration, s_secondaryUsageAverageUnitDuration);
 
-    public int PrimaryUsageAverageRateLimitHeadroomPercentage => IsMonthlyUsdUsage ? 0 : HasMonthlyOnlyUsage ? MonthlyUsageAverageRateLimitHeadroomPercentage : CalculateUsageAverageRateLimitHeadroomPercentage(PrimaryUsageWindow, s_primaryUsageWindowDuration, s_primaryUsageAverageUnitDuration);
+    public int PrimaryUsageAverageRateLimitHeadroomPercentage => IsMonthlyUsdUsage || HasMonthlyOnlyUsage ? MonthlyUsageAverageRateLimitHeadroomPercentage : CalculateUsageAverageRateLimitHeadroomPercentage(PrimaryUsageWindow, s_primaryUsageWindowDuration, s_primaryUsageAverageUnitDuration);
 
     public int SecondaryUsageAverageRateLimitHeadroomPercentage => CalculateUsageAverageRateLimitHeadroomPercentage(ProviderUsageSnapshot.SevenDay, s_secondaryUsageWindowDuration, s_secondaryUsageAverageUnitDuration);
 
-    public bool IsPrimaryUsageAtAverageRateLimit => !IsMonthlyUsdUsage && PrimaryUsageAverageRateLimitExceededPercentage == 0 && PrimaryUsageAverageRateLimitHeadroomPercentage == 0;
+    public bool IsPrimaryUsageAtAverageRateLimit => PrimaryUsageAverageRateLimitExceededPercentage == 0 && PrimaryUsageAverageRateLimitHeadroomPercentage == 0;
 
     public bool IsSecondaryUsageAtAverageRateLimit => SecondaryUsageAverageRateLimitExceededPercentage == 0 && SecondaryUsageAverageRateLimitHeadroomPercentage == 0;
 
@@ -178,7 +179,7 @@ public sealed partial class ProviderAccountViewModel(ProviderAccount providerAcc
 
     public int MonthlyUsageAverageRateLimitHeadroomPercentage => CalculateUsageAverageRateLimitHeadroomPercentage(ProviderUsageSnapshot.Monthly, s_monthlyUsageWindowDuration, s_monthlyUsageAverageUnitDuration);
 
-    public bool IsMonthlyUsageAtAverageRateLimit => !HasMonthlyUsdCredits && MonthlyUsageAverageRateLimitExceededPercentage == 0 && MonthlyUsageAverageRateLimitHeadroomPercentage == 0;
+    public bool IsMonthlyUsageAtAverageRateLimit => MonthlyUsageAverageRateLimitExceededPercentage == 0 && MonthlyUsageAverageRateLimitHeadroomPercentage == 0;
 
     public bool HasMonthlyUsageAverageRateLimitHeadroom => MonthlyUsageAverageRateLimitHeadroomPercentage > 0;
 
@@ -188,7 +189,7 @@ public sealed partial class ProviderAccountViewModel(ProviderAccount providerAcc
 
     public string SearchText => $"{DisplayName} {EmailAddress} {PlanText} {AccountIdentifier} {ProviderAccount.ProviderAccountIdentifier}";
 
-    public bool CanRename => ProviderKind is CliProviderKind.Codex or CliProviderKind.Zai or CliProviderKind.OpenCodeGo or CliProviderKind.Neuralwatt or CliProviderKind.ClaudeDesktop or CliProviderKind.Kimi;
+    public bool CanRename => ProviderKind is CliProviderKind.Codex or CliProviderKind.Zai or CliProviderKind.OpenCodeGo or CliProviderKind.Ollama or CliProviderKind.Neuralwatt or CliProviderKind.ClaudeDesktop or CliProviderKind.Kimi;
 
     public void Update(ProviderAccount providerAccount)
     {
@@ -305,8 +306,6 @@ public sealed partial class ProviderAccountViewModel(ProviderAccount providerAcc
     private string FormatClaudeCodePlanText(string planType) => string.IsNullOrWhiteSpace(planType) ? "Unknown" : string.Equals(planType, "Max 5x", StringComparison.OrdinalIgnoreCase) ? _localizationService.GetLocalizedString("AccountsPage_ClaudeCodeMax5xPlanFilterSelectorBarItem/Text") : string.Equals(planType, "Max 20x", StringComparison.OrdinalIgnoreCase) ? _localizationService.GetLocalizedString("AccountsPage_ClaudeCodeMax20xPlanFilterSelectorBarItem/Text") : planType;
 
     private string FormatZaiPlanText(string planType) => string.IsNullOrWhiteSpace(planType) ? _localizationService.GetLocalizedString("ProviderAccountViewModel_UnknownPlan") : CultureInfo.CurrentCulture.TextInfo.ToTitleCase(planType.ToLowerInvariant());
-
-    private string FormatOpenCodeGoPlanText(string planType) => "API";
 
     private string FormatCodexPlanText(string planType) => string.IsNullOrWhiteSpace(planType) ? _localizationService.GetLocalizedString("ProviderAccountViewModel_UnknownPlan") : string.Equals(planType, "prolite", StringComparison.OrdinalIgnoreCase) ? _localizationService.GetLocalizedString("AccountsPage_ProLitePlanFilterSelectorBarItem/Text") : CultureInfo.CurrentCulture.TextInfo.ToTitleCase(planType.ToLowerInvariant());
 

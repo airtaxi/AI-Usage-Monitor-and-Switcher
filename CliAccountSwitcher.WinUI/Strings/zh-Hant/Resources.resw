@@ -275,7 +275,7 @@
     <value>點擊「新增帳號」新增 Neuralwatt API 金鑰。</value>
   </data>
   <data name="AccountsPage_NoAccountsDescriptionTextBlock_Ollama.Text" xml:space="preserve">
-    <value>使用新增帳號登入 Ollama。</value>
+    <value>點擊「新增帳號」新增 Ollama API 金鑰。</value>
   </data>
   <data name="AccountsPage_NoAccountsDescriptionTextBlock_OpenCodeGo.Text" xml:space="preserve">
     <value>點擊「新增帳號」登入 OpenCode Go 以新增帳號。</value>
@@ -564,6 +564,42 @@
   </data>
   <data name="AddOllamaAccountDialog.Title" xml:space="preserve">
     <value>新增 Ollama 帳號</value>
+  </data>
+  <data name="AddOllamaAccountDialog_AddButtonTextBlock.Text" xml:space="preserve">
+    <value>新增</value>
+  </data>
+  <data name="AddOllamaAccountDialog_AliasHeaderTextBlock.Text" xml:space="preserve">
+    <value>標籤（選用）</value>
+  </data>
+  <data name="AddOllamaAccountDialog_AliasTextBox.PlaceholderText" xml:space="preserve">
+    <value>例如：個人</value>
+  </data>
+  <data name="AddOllamaAccountDialog_ApiKeyHeaderTextBlock.Text" xml:space="preserve">
+    <value>API 金鑰</value>
+  </data>
+  <data name="AddOllamaAccountDialog_ApiKeyNoticeTextBlock.Text" xml:space="preserve">
+    <value>Ollama 使用量透過 API 金鑰讀取。金鑰失效時，帳號將標記為已到期，您需要重新新增。</value>
+  </data>
+  <data name="AddOllamaAccountDialog_ApiKeyPasswordBox.PlaceholderText" xml:space="preserve">
+    <value>貼上您的 Ollama API 金鑰</value>
+  </data>
+  <data name="AddOllamaAccountDialog_CreateApiKeyHyperlinkButton.Content" xml:space="preserve">
+    <value>在 ollama.com 建立 API 金鑰</value>
+  </data>
+  <data name="AddOllamaAccountDialog_DescriptionTextBlock.Text" xml:space="preserve">
+    <value>貼上 API 金鑰以新增 Ollama 帳號。新增帳號時會透過 Ollama 餘額 API 驗證金鑰。</value>
+  </data>
+  <data name="AddOllamaAccountDialog_ErrorInfoBar.Message" xml:space="preserve">
+    <value>無法新增帳號。請檢查 API 金鑰與網路連線後再試一次。</value>
+  </data>
+  <data name="AddOllamaAccountDialog_ErrorInfoBar.Title" xml:space="preserve">
+    <value>新增帳號失敗</value>
+  </data>
+  <data name="AddOllamaAccountDialog_ErrorInfoBar_InvalidApiKeyMessage" xml:space="preserve">
+    <value>Ollama 拒絕了此 API 金鑰。請檢查金鑰後再試一次。</value>
+  </data>
+  <data name="AddOllamaAccountDialog_ErrorInfoBar_InvalidApiKeyTitle" xml:space="preserve">
+    <value>API 金鑰無效</value>
   </data>
   <data name="AddOpenCodeGoAccountDialog.CloseButtonText" xml:space="preserve">
     <value>關閉</value>
@@ -981,30 +1017,6 @@
   </data>
   <data name="OAuthAddAccountPage_WaitingTextBlock.Text" xml:space="preserve">
     <value>正在等待驗證回呼。</value>
-  </data>
-  <data name="OllamaWebViewLoginAddAccountPage_AddButtonTextBlock.Text" xml:space="preserve">
-    <value>新增帳號</value>
-  </data>
-  <data name="OllamaWebViewLoginAddAccountPage_AliasHeaderTextBlock.Text" xml:space="preserve">
-    <value>帳號標籤（選用）</value>
-  </data>
-  <data name="OllamaWebViewLoginAddAccountPage_AliasTextBox.PlaceholderText" xml:space="preserve">
-    <value>輸入標籤以區分此帳號</value>
-  </data>
-  <data name="OllamaWebViewLoginAddAccountPage_CookieExpiryNoticeTextBlock.Text" xml:space="preserve">
-    <value>Ollama 使用量透過工作階段 Cookie 讀取。Cookie 到期時，帳號將標記為已到期，您需要重新登入。</value>
-  </data>
-  <data name="OllamaWebViewLoginAddAccountPage_DescriptionTextBlock.Text" xml:space="preserve">
-    <value>使用您的 Ollama 帳號登入。登入後將自動擷取工作階段 Cookie 與帳號電子郵件。工作階段 Cookie 可能會隨時間到期。</value>
-  </data>
-  <data name="OllamaWebViewLoginAddAccountPage_ExtractingStatusText.Text" xml:space="preserve">
-    <value>偵測到登入。正在擷取帳號資訊...</value>
-  </data>
-  <data name="OllamaWebViewLoginAddAccountPage_InitializingWebViewTextBlock.Text" xml:space="preserve">
-    <value>正在初始化登入視窗...</value>
-  </data>
-  <data name="OllamaWebViewLoginAddAccountPage_TitleTextBlock.Text" xml:space="preserve">
-    <value>登入 Ollama</value>
   </data>
   <data name="OpenCodeGoApiKeyAddAccountPage_AddButtonTextBlock.Text" xml:space="preserve">
     <value>新增</value>

@@ -139,7 +139,6 @@
                                 Canvas.ZIndex="{x:Bind ViewModel.ActiveAccountPrimaryUsagePacemakerProgressBarZIndex, Mode=OneWay}"
                                 Foreground="{x:Bind ViewModel.IsActiveAccountPrimaryUsageBelowPacemaker, Mode=OneWay, Converter={StaticResource UsagePacemakerForegroundBrushConverter}}"
                                 Maximum="100"
-                                Visibility="{x:Bind ViewModel.IsActiveAccountPrimaryUsagePacemakerVisible, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}"
                                 Value="{x:Bind ViewModel.ActiveAccountPrimaryUsagePacemakerDisplayPercentage, Mode=OneWay}" />
                         </Grid>
                         <TextBlock
@@ -260,6 +259,14 @@
                             Visibility="{x:Bind ViewModel.IsActiveAccountRemainingCreditDetailVisible, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}" />
                     </StackPanel>
                 </Grid>
+
+                <StackPanel
+                    Orientation="Horizontal"
+                    Spacing="8"
+                    Visibility="{x:Bind ViewModel.IsActiveAccountLegacyRemainingCreditVisible, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
+                    <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind ViewModel.ActiveAccountRemainingCreditLabelText, Mode=OneWay}" />
+                    <TextBlock FontWeight="SemiBold" Text="{x:Bind ViewModel.ActiveAccountRemainingCreditText, Mode=OneWay}" />
+                </StackPanel>
             </StackPanel>
 
             <StackPanel

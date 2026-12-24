@@ -275,7 +275,7 @@
     <value>アカウント追加から Neuralwatt API キーを追加してください。</value>
   </data>
   <data name="AccountsPage_NoAccountsDescriptionTextBlock_Ollama.Text" xml:space="preserve">
-    <value>アカウント追加で Ollama にログインします。</value>
+    <value>アカウント追加から Ollama API キーを追加してください。</value>
   </data>
   <data name="AccountsPage_NoAccountsDescriptionTextBlock_OpenCodeGo.Text" xml:space="preserve">
     <value>アカウント追加ボタンから OpenCode Go にログインしてアカウントを追加してください。</value>
@@ -564,6 +564,42 @@
   </data>
   <data name="AddOllamaAccountDialog.Title" xml:space="preserve">
     <value>Ollama アカウントを追加</value>
+  </data>
+  <data name="AddOllamaAccountDialog_AddButtonTextBlock.Text" xml:space="preserve">
+    <value>追加</value>
+  </data>
+  <data name="AddOllamaAccountDialog_AliasHeaderTextBlock.Text" xml:space="preserve">
+    <value>ラベル (任意)</value>
+  </data>
+  <data name="AddOllamaAccountDialog_AliasTextBox.PlaceholderText" xml:space="preserve">
+    <value>例: 個人</value>
+  </data>
+  <data name="AddOllamaAccountDialog_ApiKeyHeaderTextBlock.Text" xml:space="preserve">
+    <value>API キー</value>
+  </data>
+  <data name="AddOllamaAccountDialog_ApiKeyNoticeTextBlock.Text" xml:space="preserve">
+    <value>Ollama の使用量は API キーで読み取られます。キーが無効になるとアカウントは期限切れとして表示され、再度追加する必要があります。</value>
+  </data>
+  <data name="AddOllamaAccountDialog_ApiKeyPasswordBox.PlaceholderText" xml:space="preserve">
+    <value>Ollama API キーを貼り付け</value>
+  </data>
+  <data name="AddOllamaAccountDialog_CreateApiKeyHyperlinkButton.Content" xml:space="preserve">
+    <value>ollama.com で API キーを作成</value>
+  </data>
+  <data name="AddOllamaAccountDialog_DescriptionTextBlock.Text" xml:space="preserve">
+    <value>API キーを貼り付けて Ollama アカウントを追加します。アカウント追加時に Ollama 残高 API でキーを検証します。</value>
+  </data>
+  <data name="AddOllamaAccountDialog_ErrorInfoBar.Message" xml:space="preserve">
+    <value>アカウントを追加できませんでした。API キーとネットワーク接続を確認して再試行してください。</value>
+  </data>
+  <data name="AddOllamaAccountDialog_ErrorInfoBar.Title" xml:space="preserve">
+    <value>アカウントの追加に失敗しました</value>
+  </data>
+  <data name="AddOllamaAccountDialog_ErrorInfoBar_InvalidApiKeyMessage" xml:space="preserve">
+    <value>Ollama がこの API キーを拒否しました。キーを確認して再試行してください。</value>
+  </data>
+  <data name="AddOllamaAccountDialog_ErrorInfoBar_InvalidApiKeyTitle" xml:space="preserve">
+    <value>無効な API キー</value>
   </data>
   <data name="AddOpenCodeGoAccountDialog.CloseButtonText" xml:space="preserve">
     <value>閉じる</value>
@@ -981,30 +1017,6 @@
   </data>
   <data name="OAuthAddAccountPage_WaitingTextBlock.Text" xml:space="preserve">
     <value>認証コールバックを待機しています。</value>
-  </data>
-  <data name="OllamaWebViewLoginAddAccountPage_AddButtonTextBlock.Text" xml:space="preserve">
-    <value>アカウント追加</value>
-  </data>
-  <data name="OllamaWebViewLoginAddAccountPage_AliasHeaderTextBlock.Text" xml:space="preserve">
-    <value>アカウントのラベル（任意）</value>
-  </data>
-  <data name="OllamaWebViewLoginAddAccountPage_AliasTextBox.PlaceholderText" xml:space="preserve">
-    <value>このアカウントを区別するためのラベルを入力</value>
-  </data>
-  <data name="OllamaWebViewLoginAddAccountPage_CookieExpiryNoticeTextBlock.Text" xml:space="preserve">
-    <value>Ollama の使用量はセッション Cookie で読み取られます。Cookie の有効期限が切れるとアカウントは期限切れとして表示され、再度ログインする必要があります。</value>
-  </data>
-  <data name="OllamaWebViewLoginAddAccountPage_DescriptionTextBlock.Text" xml:space="preserve">
-    <value>Ollama アカウントでログインしてください。ログイン後、セッション Cookie とアカウントメールが自動的に抽出されます。セッション Cookie は時間の経過とともに期限切れになる場合があります。</value>
-  </data>
-  <data name="OllamaWebViewLoginAddAccountPage_ExtractingStatusText.Text" xml:space="preserve">
-    <value>ログインを検出しました。アカウント情報を抽出中...</value>
-  </data>
-  <data name="OllamaWebViewLoginAddAccountPage_InitializingWebViewTextBlock.Text" xml:space="preserve">
-    <value>ログインウィンドウを初期化中...</value>
-  </data>
-  <data name="OllamaWebViewLoginAddAccountPage_TitleTextBlock.Text" xml:space="preserve">
-    <value>Ollama にログイン</value>
   </data>
   <data name="OpenCodeGoApiKeyAddAccountPage_AddButtonTextBlock.Text" xml:space="preserve">
     <value>追加</value>

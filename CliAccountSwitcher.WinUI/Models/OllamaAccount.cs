@@ -1,16 +1,13 @@
 using CliAccountSwitcher.Api.Providers.Ollama.Models.Usage;
 using System.Security.Cryptography;
 using System.Text;
+using System.Text.Json.Serialization;
 
 namespace CliAccountSwitcher.WinUI.Models;
 
 public sealed class OllamaAccount
 {
-    public string AuthCookie { get; set; } = "";
-
-    public string UserName { get; set; } = "";
-
-    public string EmailAddress { get; set; } = "";
+    public string ApiKey { get; set; } = "";
 
     public bool IsActive { get; set; }
 
@@ -22,29 +19,20 @@ public sealed class OllamaAccount
 
     public DateTimeOffset? LastUsageRefreshTime { get; set; }
 
-    public DateTimeOffset? AuthCookieObtainedTime { get; set; }
+    [JsonIgnore]
+    public string AccountIdentifier => ComputeAccountIdentifier(ApiKey);
 
-    public string AccountIdentifier => ComputeAccountIdentifier(EmailAddress);
-
-    public string PlanType => LastOllamaUsageSnapshot?.PlanLevel ?? "";
-
-    public string DisplayName => string.IsNullOrWhiteSpace(CustomAlias) ? BuildDefaultDisplayName(UserName, EmailAddress) : CustomAlias;
+    [JsonIgnore]
+    public string DisplayName => string.IsNullOrWhiteSpace(CustomAlias) ? "Ollama" : CustomAlias;
 
     public void MarkAsExpired() => IsTokenExpired = true;
 
     public void MarkAsValid() => IsTokenExpired = false;
 
-    public static string ComputeAccountIdentifier(string emailAddress)
+    public static string ComputeAccountIdentifier(string apiKey)
     {
-        if (string.IsNullOrWhiteSpace(emailAddress)) return "";
-        var hashBytes = SHA256.HashData(Encoding.UTF8.GetBytes(emailAddress));
+        if (string.IsNullOrWhiteSpace(apiKey)) return "";
+        var hashBytes = SHA256.HashData(Encoding.UTF8.GetBytes(apiKey));
         return Convert.ToHexStringLower(hashBytes)[..32];
-    }
-
-    private static string BuildDefaultDisplayName(string userName, string emailAddress)
-    {
-        if (!string.IsNullOrWhiteSpace(userName)) return userName;
-        if (!string.IsNullOrWhiteSpace(emailAddress)) return emailAddress;
-        return "Ollama";
     }
 }

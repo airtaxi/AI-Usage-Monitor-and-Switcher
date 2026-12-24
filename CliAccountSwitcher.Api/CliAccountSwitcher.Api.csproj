@@ -5,7 +5,4 @@
     <Nullable>enable</Nullable>
     <RootNamespace>CliAccountSwitcher.Api</RootNamespace>
   </PropertyGroup>
-  <ItemGroup>
-    <PackageReference Include="HtmlAgilityPack" Version="1.13.2" />
-  </ItemGroup>
 </Project>
