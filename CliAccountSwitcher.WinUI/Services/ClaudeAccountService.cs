@@ -250,7 +250,7 @@ public sealed class ClaudeAccountService : AccountServiceBase<StoredProviderAcco
     {
         var storedProviderAccount = await saveAccountTask;
         UpsertAccountState(storedProviderAccount);
-        await RefreshAccountsAsync([storedProviderAccount.StoredAccountIdentifier], cancellationToken);
+        await RefreshAccountsAsync((string[])[storedProviderAccount.StoredAccountIdentifier], cancellationToken);
         return FindAccountState(storedProviderAccount.StoredAccountIdentifier) ?? storedProviderAccount;
     }
 

@@ -84,7 +84,7 @@ public sealed class AccountServiceManager : IDisposable
 
     public async Task RefreshAccountsAsync(CliProviderKind providerKind, IEnumerable<string> accountIdentifiers, CancellationToken cancellationToken = default) => await GetAccountService(providerKind).RefreshAccountsAsync(accountIdentifiers, cancellationToken);
 
-    public async Task RefreshAccountAsync(CliProviderKind providerKind, string accountIdentifier, CancellationToken cancellationToken = default) => await RefreshAccountsAsync(providerKind, [accountIdentifier], cancellationToken);
+    public async Task RefreshAccountAsync(CliProviderKind providerKind, string accountIdentifier, CancellationToken cancellationToken = default) => await RefreshAccountsAsync(providerKind, (string[])[accountIdentifier], cancellationToken);
 
     public async Task RefreshActiveAccountAsync(CliProviderKind providerKind, CancellationToken cancellationToken = default)
     {

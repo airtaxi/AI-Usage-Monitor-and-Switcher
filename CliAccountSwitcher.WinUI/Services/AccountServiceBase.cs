@@ -175,7 +175,7 @@ public abstract class AccountServiceBase<TAccountState>(ApplicationSettingsServi
     {
         lock (_accountsLock)
         {
-            return [.._accounts];
+            return (TAccountState[])[.. _accounts];
         }
     }
 
@@ -272,7 +272,7 @@ public abstract class AccountServiceBase<TAccountState>(ApplicationSettingsServi
 
         if (ApplicationSettingsService.Settings.IsExpiredAccountAutomaticDeletionEnabled)
         {
-            await DeleteAccountStatesCoreAsync([accountState], cancellationToken);
+            await DeleteAccountStatesCoreAsync((TAccountState[])[accountState], cancellationToken);
             RemoveAccountState(GetAccountIdentifier(accountState));
             await SaveAccountStatesAsync(cancellationToken);
             return true;

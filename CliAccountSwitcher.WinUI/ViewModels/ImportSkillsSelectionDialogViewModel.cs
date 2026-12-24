@@ -85,8 +85,7 @@ public sealed partial class ImportSkillsSelectionDialogViewModel : ObservableObj
         RefreshSelectedSkillDirectoryNamesFromSkillItems();
     }
 
-    public IReadOnlyList<string> GetSelectedSkillDirectoryNames() =>
-    [.. _skills.Where(skillItem => skillItem.IsSelected).Select(skillItem => skillItem.DirectoryName)];
+    public IReadOnlyList<string> GetSelectedSkillDirectoryNames() => (string[])[.. _skills.Where(skillItem => skillItem.IsSelected).Select(skillItem => skillItem.DirectoryName)];
 
     private void OnSkillItemPropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs propertyChangedEventArguments)
     {

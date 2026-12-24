@@ -178,7 +178,7 @@ public sealed partial class AccountsPageViewModel : ObservableObject, IDisposabl
         if (string.IsNullOrWhiteSpace(accountIdentifier)) return;
 
         var selectedProviderKind = SelectedProviderKind;
-        await _accountServiceManager.DeleteAccountsAsync(selectedProviderKind, [accountIdentifier]);
+        await _accountServiceManager.DeleteAccountsAsync(selectedProviderKind, (string[])[accountIdentifier]);
         ReloadAccounts();
     }
 
@@ -266,7 +266,7 @@ public sealed partial class AccountsPageViewModel : ObservableObject, IDisposabl
             }
         }
         finally { _isSynchronizingAccountSelection = false; }
-        SelectedAccountIdentifiers = [.. _selectedAccountIdentifiers];
+        SelectedAccountIdentifiers = (string[])[.. _selectedAccountIdentifiers];
         RefreshFilteredAccountsSelectionState();
     }
 
@@ -421,7 +421,7 @@ public sealed partial class AccountsPageViewModel : ObservableObject, IDisposabl
     {
         _selectedAccountIdentifiers.Clear();
         foreach (var accountViewModel in Accounts.Where(accountViewModel => accountViewModel.IsSelected)) _selectedAccountIdentifiers.Add(accountViewModel.AccountIdentifier);
-        SelectedAccountIdentifiers = [.. _selectedAccountIdentifiers];
+        SelectedAccountIdentifiers = (string[])[.. _selectedAccountIdentifiers];
         RefreshFilteredAccountsSelectionState();
     }
 

@@ -407,11 +407,11 @@ public sealed class CodexAccountService : AccountServiceBase<CodexAccount>
             if (jsonDocument.RootElement.TryGetProperty(nameof(CodexAccount.CodexAuthenticationDocument), out _))
             {
                 var codexAccount = JsonSerializer.Deserialize(authenticationDocumentText, CodexAccountJsonSerializerContext.Default.CodexAccount);
-                return codexAccount is null ? [] : [codexAccount];
+                return codexAccount is null ? [] : (CodexAccount[])[codexAccount];
             }
 
             var codexAuthenticationDocument = CodexAuthenticationDocumentSerializer.Parse(authenticationDocumentText);
-            return [new CodexAccount { CodexAuthenticationDocument = codexAuthenticationDocument }];
+            return (CodexAccount[])[new CodexAccount { CodexAuthenticationDocument = codexAuthenticationDocument }];
         }
         catch { return []; }
     }

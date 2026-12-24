@@ -172,7 +172,7 @@ public sealed partial class SkillsPageViewModel : ObservableObject, IDisposable
             }
         }
         finally { _isSynchronizingSkillSelection = false; }
-        SelectedSkillDirectoryNames = [.. _selectedSkillDirectoryNames];
+        SelectedSkillDirectoryNames = (string[])[.. _selectedSkillDirectoryNames];
         RefreshFilteredSkillsSelectionState();
     }
 
@@ -320,7 +320,7 @@ public sealed partial class SkillsPageViewModel : ObservableObject, IDisposable
         _selectedSkillDirectoryNames.Clear();
         foreach (var skillItem in Skills.Where(skillItem => skillItem.ProviderKind == SelectedProviderKind && skillItem.IsSelected)) _selectedSkillDirectoryNames.Add(skillItem.DirectoryName);
 
-        SelectedSkillDirectoryNames = [.. _selectedSkillDirectoryNames];
+        SelectedSkillDirectoryNames = (string[])[.. _selectedSkillDirectoryNames];
         RefreshFilteredSkillsSelectionState();
     }
 
